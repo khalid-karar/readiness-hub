@@ -1,0 +1,37 @@
+name: Deploy
+on: { workflow_dispatch: {}, push: { tags: ["v*"] } }
+permissions: { contents: read, packages: write }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - id: tag
+        run: echo "tag=${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v6
+        with: { context: ., target: app, push: true, tags: "ghcr.io/${{ github.repository }}/app:${{ steps.tag.outputs.tag }},ghcr.io/${{ github.repository }}/app:latest" }
+      - uses: docker/build-push-action@v6
+        with: { context: ., target: worker, push: true, tags: "ghcr.io/${{ github.repository }}/worker:${{ steps.tag.outputs.tag }},ghcr.io/${{ github.repository }}/worker:latest" }
+      - name: Roll out over SSH
+        env:
+          SSH_KEY: ${{ secrets.OCI_SSH_KEY }}
+          HOST: ${{ secrets.OCI_HOST }}
+          GH_USER: ${{ github.actor }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          install -m 600 /dev/null key && printf '%s\n' "$SSH_KEY" > key
+          scp -i key -o StrictHostKeyChecking=accept-new docker-compose.prod.yml deploy/Caddyfile "opc@$HOST:/tmp/"
+          ssh -i key "opc@$HOST" "set -e; cd /opt/readiness-hub; mkdir -p deploy; mv /tmp/docker-compose.prod.yml .; mv /tmp/Caddyfile deploy/;
+            echo '$GH_TOKEN' | docker login ghcr.io -u '$GH_USER' --password-stdin;
+            export GITHUB_REPOSITORY=${REPO,,} IMAGE_TAG=$TAG;
+            echo \"PREVIOUS_TAG=\$(grep -s '^IMAGE_TAG=' .deploy-state | cut -d= -f2)\" > .deploy-prev;
+            docker compose -f docker-compose.prod.yml pull;
+            docker compose -f docker-compose.prod.yml run --rm --no-deps worker pnpm db:migrate;
+            docker compose -f docker-compose.prod.yml up -d;
+            echo IMAGE_TAG=$TAG > .deploy-state;
+            docker logout ghcr.io"

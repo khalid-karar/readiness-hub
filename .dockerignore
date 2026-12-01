@@ -1,0 +1,8 @@
+node_modules
+.next
+.git
+test-results
+.dev-outbox
+.dev-storage
+.e2e-storage
+.env*

@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff !important; }
+  main { padding: 0 !important; }
+  .report-break { break-before: page; }
+  tr, li { break-inside: avoid; }
+}

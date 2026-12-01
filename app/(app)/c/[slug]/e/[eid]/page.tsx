@@ -1,0 +1,17 @@
+import { requireAdmin } from '@/lib/session';
+import { getClientBySlug, getEngagementFor } from '@/lib/queries';
+import Overview from './_parts/Overview';
+import Tracker, { type SP } from './_parts/Tracker';
+import Settings from './_parts/Settings';
+
+export default async function EngagementPage({ params, searchParams }: { params: Promise<{ slug: string; eid: string }>; searchParams: Promise<SP> }) {
+  await requireAdmin();
+  const { slug, eid } = await params;
+  const sp = await searchParams;
+  const client = await getClientBySlug(slug);
+  const engagement = await getEngagementFor(client.id, eid);
+  const tab = typeof sp.tab === 'string' ? sp.tab : 'overview';
+  if (tab === 'tracker') return <Tracker slug={slug} client={client} engagement={engagement} sp={sp} />;
+  if (tab === 'settings') return <Settings engagement={engagement} returnTo={`/c/${slug}/e/${eid}?tab=settings`} />;
+  return <Overview slug={slug} engagement={engagement} />;
+}
