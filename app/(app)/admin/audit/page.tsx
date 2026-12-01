@@ -28,10 +28,10 @@ export default async function Audit({ searchParams }: { searchParams: Promise<SP
     <div className="space-y-4">
       <h1 className="text-xl font-semibold text-navy">Audit log</h1>
       <form method="get" className="flex flex-wrap items-center gap-2">
-        <select name="actor" defaultValue={sp.actor ?? ''} aria-label="Actor" className={`${input} w-44`}><option value="">Any admin</option>{admins.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</select>
-        <select name="client" defaultValue={sp.client ?? ''} aria-label="Client" className={`${input} w-36`}><option value="">Any client</option>{clients.map((c) => <option key={c.id} value={c.id}>{c.code}</option>)}</select>
-        <input name="action" defaultValue={sp.action} placeholder="Action prefix, e.g. auth." aria-label="Action" className={`${input} w-48`} />
-        <input type="date" name="from" defaultValue={sp.from} aria-label="From" className={`${input} w-40`} /><input type="date" name="to" defaultValue={sp.to} aria-label="To" className={`${input} w-40`} />
+        <select name="actor" defaultValue={sp.actor ?? ''} aria-label="Actor" className={`${input} !w-44`}><option value="">Any admin</option>{admins.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</select>
+        <select name="client" defaultValue={sp.client ?? ''} aria-label="Client" className={`${input} !w-36`}><option value="">Any client</option>{clients.map((c) => <option key={c.id} value={c.id}>{c.code}</option>)}</select>
+        <input name="action" defaultValue={sp.action} placeholder="Action prefix, e.g. auth." aria-label="Action" className={`${input} !w-48`} />
+        <input type="date" name="from" defaultValue={sp.from} aria-label="From" className={`${input} !w-40`} /><input type="date" name="to" defaultValue={sp.to} aria-label="To" className={`${input} !w-40`} />
         <button className={btnGhost}>Filter</button>
       </form>
       <Card>

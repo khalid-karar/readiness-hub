@@ -43,9 +43,9 @@ export default async function ClientDocuments({ params, searchParams }: { params
       <div className="flex items-center gap-3"><Link href={`/c/${slug}`} className="text-sm underline">← {client.name}</Link><h1 className="text-xl font-semibold text-navy">Documents</h1></div>
       <Card title="Upload"><DropZone clientId={client.id} label="Drop files here or click to upload (PDF, Office, images, CSV, ZIP up to 50 MB)" /></Card>
       <form method="get" className="flex flex-wrap items-center gap-2">
-        <input name="q" defaultValue={sp.q} placeholder="Search title, file name, tags" aria-label="Search documents" dir="auto" className={`${input} w-72`} />
-        <select name="status" defaultValue={sp.status ?? ''} aria-label="Status" className={`${input} w-40`}><option value="">Any status</option>{DOC_STATUSES.map((s) => <option key={s} value={s}>{s.toLowerCase().replace('_', ' ')}</option>)}</select>
-        <select name="category" defaultValue={sp.category ?? ''} aria-label="Category" className={`${input} w-44`}><option value="">Any category</option>{cats.map((c) => <option key={c}>{c}</option>)}</select>
+        <input name="q" defaultValue={sp.q} placeholder="Search title, file name, tags" aria-label="Search documents" dir="auto" className={`${input} !w-72`} />
+        <select name="status" defaultValue={sp.status ?? ''} aria-label="Status" className={`${input} !w-40`}><option value="">Any status</option>{DOC_STATUSES.map((s) => <option key={s} value={s}>{s.toLowerCase().replace('_', ' ')}</option>)}</select>
+        <select name="category" defaultValue={sp.category ?? ''} aria-label="Category" className={`${input} !w-44`}><option value="">Any category</option>{cats.map((c) => <option key={c}>{c}</option>)}</select>
         <button className={btnGhost}>Filter</button>
       </form>
       <div className="grid gap-4 xl:grid-cols-3">
@@ -61,7 +61,7 @@ export default async function ClientDocuments({ params, searchParams }: { params
             </form>
             <form action={setDocumentStatusAction} className="mt-3 flex items-center gap-2">
               <input type="hidden" name="documentId" value={sel.id} /><input type="hidden" name="returnTo" value={cur} />
-              <select name="status" defaultValue={sel.status} aria-label="Document status" className={`${input} w-44`}>{DOC_STATUSES.map((s) => <option key={s} value={s}>{s.toLowerCase().replace('_', ' ')}</option>)}</select><button className={btnGhost}>Set status</button>
+              <select name="status" defaultValue={sel.status} aria-label="Document status" className={`${input} !w-44`}>{DOC_STATUSES.map((s) => <option key={s} value={s}>{s.toLowerCase().replace('_', ' ')}</option>)}</select><button className={btnGhost}>Set status</button>
             </form>
             <h3 className="mb-1 mt-4 text-sm font-semibold text-navy">Versions</h3>
             <ul className="space-y-1 text-sm">{versions.map((v) => <li key={v.id}><a className="underline" href={`/api/files/${v.id}`} target="_blank" rel="noreferrer">v{v.versionNo}</a> <span dir="auto">{v.fileName}</span> <span className="text-xs text-slate-400">{formatBytes(v.sizeBytes)} · {fmtDateTime(v.uploadedAt)}</span></li>)}</ul>

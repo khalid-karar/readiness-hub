@@ -73,10 +73,10 @@ export default async function Tracker({ slug, client, engagement, sp }: { slug: 
         <form method="get" action={base} className="flex flex-wrap items-center gap-2">
           <input type="hidden" name="tab" value="tracker" />
           {(['status', 'kind', 'overdue', 'ev', 'appr'] as const).map((k) => f[k] && <input key={k} type="hidden" name={k} value={f[k]} />)}
-          <input id="filter-q" name="q" defaultValue={f.q} dir="auto" placeholder="Filter this tracker  ( / )" aria-label="Filter this tracker" className={`${input} w-64`} />
-          <select name="domain" defaultValue={f.domain} aria-label="Domain" className={`${input} w-56`}><option value="">All domains</option>{domains.map(([n, name]) => <option key={n} value={n}>{n} – {name}</option>)}</select>
-          <select name="scope" defaultValue={f.scope} aria-label="IT scope" className={`${input} w-32`}><option value="">All scopes</option>{Object.entries(SCOPE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-          <select name="assignee" defaultValue={f.assignee} aria-label="Assignee" className={`${input} w-40`}><option value="">Anyone</option><option value="none">Unassigned</option>{admins.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</select>
+          <input id="filter-q" name="q" defaultValue={f.q} dir="auto" placeholder="Filter this tracker  ( / )" aria-label="Filter this tracker" className={`${input} !w-64`} />
+          <select name="domain" defaultValue={f.domain} aria-label="Domain" className={`${input} !w-56`}><option value="">All domains</option>{domains.map(([n, name]) => <option key={n} value={n}>{n} – {name}</option>)}</select>
+          <select name="scope" defaultValue={f.scope} aria-label="IT scope" className={`${input} !w-32`}><option value="">All scopes</option>{Object.entries(SCOPE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+          <select name="assignee" defaultValue={f.assignee} aria-label="Assignee" className={`${input} !w-40`}><option value="">Anyone</option><option value="none">Unassigned</option>{admins.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</select>
           <button className={btnGhost}>Apply</button>
           {activeFilters && <Link href={`${base}?tab=tracker`} className="text-sm underline">Clear</Link>}
           <span className="ml-auto text-sm text-slate-500">{rows.length} of {all.length} items</span>

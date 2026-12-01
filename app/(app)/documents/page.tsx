@@ -35,12 +35,12 @@ export default async function AllDocuments({ searchParams }: { searchParams: Pro
     <div className="space-y-4">
       <h1 className="text-xl font-semibold text-navy">All documents</h1>
       <form method="get" className="flex flex-wrap items-center gap-2">
-        <input name="q" defaultValue={sp.q} placeholder="Search title, file name, tags" aria-label="Search documents" dir="auto" className={`${input} w-64`} />
-        <select name="client" defaultValue={sp.client ?? ''} aria-label="Client" className={`${input} w-44`}><option value="">All clients</option>{clients.map((c) => <option key={c.id} value={c.id}>{c.code} · {c.name}</option>)}</select>
-        <select name="framework" defaultValue={sp.framework ?? ''} aria-label="Framework" className={`${input} w-44`}><option value="">All frameworks</option>{frameworks.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}</select>
-        <select name="status" defaultValue={sp.status ?? ''} aria-label="Status" className={`${input} w-36`}><option value="">Any status</option>{DOC_STATUSES.map((s) => <option key={s} value={s}>{s.toLowerCase().replace('_', ' ')}</option>)}</select>
-        <input name="category" defaultValue={sp.category} placeholder="Category" aria-label="Category" className={`${input} w-32`} />
-        <input type="date" name="since" defaultValue={sp.since} aria-label="Updated since" className={`${input} w-40`} />
+        <input name="q" defaultValue={sp.q} placeholder="Search title, file name, tags" aria-label="Search documents" dir="auto" className={`${input} !w-64`} />
+        <select name="client" defaultValue={sp.client ?? ''} aria-label="Client" className={`${input} !w-44`}><option value="">All clients</option>{clients.map((c) => <option key={c.id} value={c.id}>{c.code} · {c.name}</option>)}</select>
+        <select name="framework" defaultValue={sp.framework ?? ''} aria-label="Framework" className={`${input} !w-44`}><option value="">All frameworks</option>{frameworks.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}</select>
+        <select name="status" defaultValue={sp.status ?? ''} aria-label="Status" className={`${input} !w-36`}><option value="">Any status</option>{DOC_STATUSES.map((s) => <option key={s} value={s}>{s.toLowerCase().replace('_', ' ')}</option>)}</select>
+        <input name="category" defaultValue={sp.category} placeholder="Category" aria-label="Category" className={`${input} !w-32`} />
+        <input type="date" name="since" defaultValue={sp.since} aria-label="Updated since" className={`${input} !w-40`} />
         <button className={btnGhost}>Filter</button>
       </form>
       <Card><DocumentTable rows={table} /></Card>

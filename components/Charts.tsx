@@ -33,7 +33,7 @@ export function StackedStatus({ title, counts, hrefFor }: { title: string; count
       <div className="mb-1 flex justify-between text-sm"><span className="font-medium text-slate-700">{title}</span><span className="text-xs text-slate-500">{total} items</span></div>
       <div className="flex h-4 overflow-hidden rounded bg-slate-100" role="img" aria-label={`${title}: ${ORDER.map((s) => `${counts[s]} ${STATUS_LABEL[s]}`).join(', ')}`}>
         {ORDER.map((s) => counts[s] > 0 && (
-          <Link key={s} href={hrefFor(s)} title={`${STATUS_LABEL[s]}: ${counts[s]}`} className={`${STATUS_BAR[s]} hover:opacity-80`} style={{ width: `${(counts[s] / total) * 100}%` }} />
+          <Link key={s} href={hrefFor(s)} title={`${STATUS_LABEL[s]}: ${counts[s]}`} className={`${STATUS_BAR[s]} block h-full hover:opacity-80`} style={{ width: `${(counts[s] / total) * 100}%` }} />
         ))}
       </div>
     </div>
