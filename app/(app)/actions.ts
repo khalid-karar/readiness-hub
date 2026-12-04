@@ -206,7 +206,7 @@ export async function updateEngagementAction(formData: FormData): Promise<void> 
   const date = (k: string) => { const v = String(formData.get(k) ?? ''); return v ? new Date(v) : null; };
   const status = z.enum(schema.engagementStatus.enumValues).parse(formData.get('status'));
   const [e] = await getDb().update(schema.engagements)
-    .set({ status, targetDate: date('targetDate'), auditDate: date('auditDate'), certificationBody: String(formData.get('certificationBody') ?? '') || null })
+    .set({ status, startDate: date('startDate'), targetDate: date('targetDate'), auditDate: date('auditDate'), certificationBody: String(formData.get('certificationBody') ?? '') || null })
     .where(eq(schema.engagements.id, id)).returning({ clientId: schema.engagements.clientId });
   if (e) await audit({ actorId: me.id, clientId: e.clientId, entityType: 'engagement', entityId: id, action: 'engagement.updated' });
   redirect(await safeReturn(formData.get('returnTo')));

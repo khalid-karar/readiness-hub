@@ -43,7 +43,7 @@ export default async function Tracker({ slug, client, engagement, sp }: { slug: 
   const groups = new Map<string, { key: string; title: string; items: typeof rows }>();
   for (const i of rows) {
     const key = i.domainNumber !== null ? `d${i.domainNumber}` : i.kind === 'CERTIFICATE' ? 'certs' : 'other';
-    const title = i.domainNumber !== null ? `${i.domainNumber} – ${i.domainName}` : i.kind === 'CERTIFICATE' ? 'External certificates' : 'Other';
+    const title = i.domainNumber !== null ? `${i.domainNumber} – ${i.domainName}` : i.kind === 'CERTIFICATE' ? 'External certificates' : 'ISO 27001 management system';
     if (!groups.has(key)) groups.set(key, { key, title, items: [] });
     groups.get(key)!.items.push(i);
   }

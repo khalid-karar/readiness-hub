@@ -60,12 +60,12 @@ test('create a client and an engagement, then work the tracker', async ({ page }
 
   // Tracker
   await page.getByRole('link', { name: 'Tracker' }).click();
-  await expect(page.getByText(/of 108 items/)).toBeVisible();
+  await expect(page.getByText(/of 111 items/)).toBeVisible();
   await page.getByLabel('Filter this tracker').fill('mfa');
   await page.getByRole('button', { name: 'Apply', exact: true }).click();
   await expect(page.getByText(/MFA/i).first()).toBeVisible();
   await page.getByRole('link', { name: 'Clear' }).click();
-  await expect(page.getByText('108 of 108 items').or(page.getByText('103 of 108 items'))).toBeVisible();
+  await expect(page.getByText('111 of 111 items').or(page.getByText('106 of 111 items'))).toBeVisible();
   await expect(page).not.toHaveURL(/q=mfa/);
 
   // Quality gate: an item cannot be approved straight from Not started; the reason is shown inline.

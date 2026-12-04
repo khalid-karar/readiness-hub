@@ -12,6 +12,7 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "seed": "tsx scripts/seed.ts",
+    "backfill:items": "tsx scripts/backfill-library-items.ts",
     "seed:perf": "tsx scripts/seed-perf.ts",
     "admin:create": "tsx scripts/admin-create.ts",
     "worker": "tsx worker/index.ts",

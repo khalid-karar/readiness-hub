@@ -88,7 +88,7 @@ describe('dashboards', () => {
     expect(row.readiness).toBe(direct.readiness);
     expect(row.approvedPct).toBe(direct.approvedPct);
     expect(row.overdue).toBe(10);
-    expect(row.applicable).toBe(108);
+    expect(row.applicable).toBe(111);
   });
 
   it('"my queue" groups overdue work', async () => {
