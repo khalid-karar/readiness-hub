@@ -1,3 +1,4 @@
+import { certPrereqs } from '@/lib/cert-prereqs';
 import Link from 'next/link';
 import { and, desc, eq, notInArray } from 'drizzle-orm';
 import { getDb, schema } from '@/lib/db';
@@ -33,6 +34,9 @@ export default async function ItemDrawer({ client, engagement, item, cur, closeH
     db.select().from(schema.comments).where(and(eq(schema.comments.entityType, 'ITEM'), eq(schema.comments.entityId, item.id))).orderBy(desc(schema.comments.createdAt)).limit(30),
     db.select().from(schema.activityLog).where(and(eq(schema.activityLog.entityType, 'item'), eq(schema.activityLog.entityId, item.id))).orderBy(desc(schema.activityLog.createdAt)).limit(12),
   ]);
+  const prereqs = item.kind === 'CERTIFICATE'
+    ? certPrereqs(item, await db.select({ id: schema.items.id, kind: schema.items.kind, title: schema.items.title, status: schema.items.status }).from(schema.items).where(eq(schema.items.engagementId, engagement.id)))
+    : null;
   const yn = (v: boolean | null) => (v === null ? '' : v ? 'yes' : 'no');
 
   return (
@@ -80,6 +84,20 @@ export default async function ItemDrawer({ client, engagement, item, cur, closeH
           <div className="col-span-2"><label className={label} htmlFor="d-notes">Notes</label><textarea id="d-notes" name="notes" rows={2} defaultValue={item.notes ?? ''} dir="auto" className={input} /></div>
           <div className="col-span-2"><button className={btn}>Save changes</button></div>
         </form>
+
+        {prereqs && prereqs.total > 0 && (
+          <section aria-label="Prerequisites">
+            <h3 className="mb-1 text-sm font-semibold text-navy">Prerequisites ({prereqs.done} of {prereqs.total} ready)</h3>
+            <p className="mb-1 text-xs text-slate-500">{prereqs.blockers ? `Blocked by ${prereqs.blockers}. Approve or mark these Not applicable first.` : 'All prerequisites are approved.'}</p>
+            <ul className="space-y-1 text-sm">{prereqs.list.map((p) => (
+              <li key={p.itemId} className="flex items-center gap-2">
+                <span aria-hidden className={p.done ? 'text-green-700' : 'text-amber-700'}>{p.done ? '✓' : '○'}</span>
+                <Link className="min-w-0 flex-1 truncate hover:underline" dir="auto" title={p.label} href={`${closeHref.split('?')[0]}?tab=tracker&item=${p.itemId}`}>{p.label}</Link>
+                <span className="text-xs text-slate-500">{p.status ? STATUS_LABEL[p.status] : ''}</span>
+              </li>
+            ))}</ul>
+          </section>
+        )}
 
         <section aria-label="Evidence">
           <h3 className="mb-1 text-sm font-semibold text-navy">Evidence ({evidence.length})</h3>

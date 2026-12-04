@@ -18,6 +18,7 @@ import { linkEvidence, setDocumentStatus, unlinkEvidence } from '@/lib/services/
 import { parseFrameworkXlsx } from '@/lib/import/framework-xlsx';
 import { commitFramework } from '@/lib/import/commit';
 import { buildSearchText } from '@/lib/search-text';
+import { saveAiSettings, testAiConnection } from '@/lib/services/ai-settings';
 
 /** Only same-site relative paths are allowed as redirect targets. */
 async function safeReturn(raw: FormDataEntryValue | null, fallback = '/'): Promise<string> {
@@ -67,6 +68,23 @@ export async function reactivateAdminAction(formData: FormData): Promise<void> {
   const me = await guard();
   await reactivateAdmin(me.id, String(formData.get('id') ?? ''), await clientIp());
   redirect('/admin/users');
+}
+
+/* ---------- AI settings ---------- */
+export async function saveAiSettingsAction(formData: FormData): Promise<void> {
+  const me = await guard();
+  const res = await saveAiSettings(me.id, {
+    region: String(formData.get('region') ?? ''), model: String(formData.get('model') ?? ''),
+    projectId: String(formData.get('projectId') ?? ''), apiKey: String(formData.get('apiKey') ?? ''),
+  }, await clientIp());
+  revalidatePath('/admin/ai');
+  redirect(withFlash('/admin/ai', res.ok ? 'Settings saved. Run a connection test.' : res.error ?? 'Could not save.'));
+}
+export async function testAiConnectionAction(): Promise<void> {
+  const me = await guard();
+  await testAiConnection(me.id, await clientIp());
+  revalidatePath('/admin/ai');
+  redirect('/admin/ai');
 }
 
 /* ---------- clients ---------- */

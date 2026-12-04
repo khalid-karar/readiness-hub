@@ -1,0 +1,1213 @@
+{
+  "framework": "KSIA-L3-V2",
+  "version": "0.1.0-pilot",
+  "status": "DRAFT",
+  "entries": [
+    {
+      "ref": "DOC-01",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 1,
+      "questionRef": "1.1–1.4",
+      "title": "Approved Cybersecurity Policy",
+      "sourceRequirement": "Approved Cybersecurity Policy.",
+      "intent": "Top management has set the company's cybersecurity direction in writing, formally approved it, and communicated it.",
+      "acceptance": [
+        "Approved and signed by the CEO or board, with the approval date shown on the document",
+        "States scope (entities, sites, systems), objectives, and the commitment to meet applicable requirements",
+        "Consistent with the laws and frameworks in the regulatory register (DOC-08)",
+        "Names the cybersecurity function and who owns this policy",
+        "Has a version number, a change history, and a review cycle of no more than 12 months",
+        "Proof it was communicated to staff (email, intranet post, or acknowledgment records)"
+      ],
+      "evidence": [
+        {
+          "name": "Signed cybersecurity policy",
+          "format": "Signed PDF",
+          "signedBy": "CEO"
+        },
+        {
+          "name": "Proof of communication to staff",
+          "format": "Email or intranet screenshot (PNG/PDF)",
+          "freshness": "Dated after the approval date"
+        }
+      ],
+      "rejectIf": [
+        "Unsigned draft or Word file only",
+        "Generic template with another company's name or placeholders left in",
+        "Review date has passed"
+      ],
+      "dependsOn": [
+        "DOC-08"
+      ],
+      "clientOwner": "CEO / CISO",
+      "ourRole": "DRAFT",
+      "effortDays": 2,
+      "aiChecks": [
+        "Client company name appears and no other company names or placeholders remain",
+        "A signature block with a name, title, and date is present",
+        "Version, approval date, and next review date are present and the review date is in the future",
+        "Scope and objectives sections exist"
+      ],
+      "waitDays": 5,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "performedBy": "US",
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-02",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 1,
+      "questionRef": "1.1–1.4",
+      "title": "Cybersecurity organizational structure",
+      "sourceRequirement": "Approved cybersecurity management organizational structure.",
+      "intent": "Cybersecurity is a defined function with a clear reporting line that is independent of IT operations where possible.",
+      "acceptance": [
+        "Approved org chart showing the cybersecurity function and its reporting line",
+        "Cybersecurity head is named, with a formal appointment letter or decision",
+        "The cybersecurity function does not report to the person it audits (or the conflict is documented and mitigated)",
+        "Approval date and approver are shown"
+      ],
+      "evidence": [
+        {
+          "name": "Approved organizational chart",
+          "format": "Signed PDF",
+          "signedBy": "CEO"
+        },
+        {
+          "name": "Appointment letter for the cybersecurity head",
+          "format": "Signed PDF"
+        }
+      ],
+      "rejectIf": [
+        "Company-wide org chart with no cybersecurity function shown",
+        "No named person in the cybersecurity role"
+      ],
+      "dependsOn": [],
+      "clientOwner": "CEO / HR",
+      "ourRole": "DRAFT",
+      "effortDays": 1,
+      "aiChecks": [
+        "A cybersecurity role or unit appears on the chart",
+        "The named cybersecurity head matches the appointment letter",
+        "Approval signature and date are present"
+      ],
+      "waitDays": 5,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "performedBy": "US",
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-03",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 1,
+      "questionRef": "1.1–1.4",
+      "title": "Roles and Responsibilities Matrix (RACI)",
+      "sourceRequirement": "Roles and Responsibilities Matrix (RACI).",
+      "intent": "Every cybersecurity activity has exactly one accountable owner, and people know their duties.",
+      "acceptance": [
+        "Covers the main cybersecurity processes (at least: policy, risk, access, incidents, backups, vulnerability management, awareness, third parties)",
+        "Exactly one Accountable per activity",
+        "Uses real role titles that match the approved org structure",
+        "Approved and dated"
+      ],
+      "evidence": [
+        {
+          "name": "RACI matrix",
+          "format": "Signed PDF or XLSX with approval page"
+        }
+      ],
+      "rejectIf": [
+        "More than one Accountable on an activity, or none",
+        "Role names that do not exist in the org structure"
+      ],
+      "dependsOn": [
+        "DOC-02"
+      ],
+      "clientOwner": "CISO",
+      "ourRole": "DRAFT",
+      "effortDays": 1,
+      "aiChecks": [
+        "Each activity row has exactly one 'A'",
+        "Role names match those in the organizational structure document",
+        "Approval date is present"
+      ],
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "performedBy": "US",
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-04",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 1,
+      "questionRef": "1.5–1.7",
+      "title": "Cybersecurity Steering Committee meeting minutes",
+      "sourceRequirement": "Cybersecurity Steering Committee meeting minutes, signed by the CEO and department managers.",
+      "intent": "Senior management actively oversees cybersecurity on a regular schedule and acts on it.",
+      "acceptance": [
+        "An approved committee charter or decision defines members, chair, and meeting frequency",
+        "At least two meetings held under the charter before the audit, the latest within the last 3 months",
+        "Signed by the CEO and the attending department managers",
+        "Minutes record decisions and action items with owners and due dates",
+        "Agenda covers cybersecurity status, risks, and the readiness program"
+      ],
+      "evidence": [
+        {
+          "name": "Committee charter or formation decision",
+          "format": "Signed PDF"
+        },
+        {
+          "name": "Signed meeting minutes",
+          "format": "Signed PDF",
+          "freshness": "Latest meeting within the last 3 months",
+          "signedBy": "CEO and department managers"
+        }
+      ],
+      "rejectIf": [
+        "Minutes with no signatures",
+        "A single meeting held only for the audit with no follow-up of earlier actions",
+        "No decisions or action items recorded"
+      ],
+      "dependsOn": [
+        "DOC-02"
+      ],
+      "clientOwner": "CEO",
+      "ourRole": "COORDINATE",
+      "effortDays": 1,
+      "aiChecks": [
+        "Meeting date is within the last 3 months",
+        "Signatures from the CEO and named managers are present",
+        "Action items have owners and due dates",
+        "Attendees match committee members in the charter"
+      ],
+      "notes": "Fast track: meetings in week one and about three weeks later. Start the committee in week one of the engagement.",
+      "waitDays": 5,
+      "vendorDays": 0,
+      "operatingDays": 30,
+      "performedBy": "US",
+      "fast": {
+        "waitDays": 2,
+        "operatingDays": 21
+      }
+    },
+    {
+      "ref": "DOC-05",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 2,
+      "questionRef": "2.1–2.3",
+      "title": "Risk Assessment Methodology",
+      "sourceRequirement": "Risk Assessment Methodology.",
+      "intent": "Risks are identified and rated the same way every time, so results are comparable and defensible.",
+      "acceptance": [
+        "Defines likelihood and impact scales with descriptions for each level",
+        "Defines the risk matrix and the risk acceptance threshold (risk appetite)",
+        "Defines who can accept risk at each level",
+        "Defines how often assessments run and what triggers a new one",
+        "Approved and dated"
+      ],
+      "evidence": [
+        {
+          "name": "Risk assessment methodology",
+          "format": "Signed PDF"
+        }
+      ],
+      "rejectIf": [
+        "No acceptance threshold or risk owner approval rules",
+        "Scales without descriptions (e.g. just 1–5)"
+      ],
+      "dependsOn": [],
+      "clientOwner": "CISO / Risk",
+      "ourRole": "DRAFT",
+      "effortDays": 2,
+      "aiChecks": [
+        "Likelihood and impact scales each have a description per level",
+        "An acceptance threshold is stated",
+        "Approval signature and date are present"
+      ],
+      "waitDays": 5,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "performedBy": "US",
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-06",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 2,
+      "questionRef": "2.1–2.3",
+      "title": "Cybersecurity Risk Register",
+      "sourceRequirement": "Updated cybersecurity risk register.",
+      "intent": "The company knows its real risks, rated with its own methodology, each with an owner.",
+      "acceptance": [
+        "Risks are specific to the company's assets and threats (not a copied generic list)",
+        "Each risk has an owner, inherent rating, treatment decision, and residual rating",
+        "Ratings use the scales from the approved methodology",
+        "Updated within the last 6 months, with a last-reviewed date",
+        "Covers the critical assets in the asset inventory"
+      ],
+      "evidence": [
+        {
+          "name": "Risk register",
+          "format": "XLSX or PDF export",
+          "freshness": "Reviewed within the last 6 months"
+        }
+      ],
+      "rejectIf": [
+        "Generic risks with no link to the company's assets",
+        "Risks without owners or residual ratings",
+        "Rating values that are not on the methodology's scale"
+      ],
+      "dependsOn": [
+        "DOC-05",
+        "DOC-22"
+      ],
+      "clientOwner": "CISO / Risk owners",
+      "ourRole": "DRAFT",
+      "effortDays": 4,
+      "aiChecks": [
+        "Every row has an owner, inherent rating, treatment, and residual rating",
+        "Rating values match the methodology's scale",
+        "Last-reviewed date is within 6 months",
+        "Asset names match entries in the asset inventory"
+      ],
+      "waitDays": 7,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "performedBy": "US",
+      "fast": {
+        "waitDays": 3
+      }
+    },
+    {
+      "ref": "DOC-07",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 2,
+      "questionRef": "2.1–2.3",
+      "title": "Risk Treatment Plan",
+      "sourceRequirement": "Risk treatment plan.",
+      "intent": "Unacceptable risks are being reduced on a schedule, and accepted risks were formally accepted.",
+      "acceptance": [
+        "Every risk above the acceptance threshold has a treatment action, owner, and due date",
+        "Status is tracked and current",
+        "Risks accepted above threshold have signed acceptance by the authorized level",
+        "Consistent with the risk register (same risk IDs)"
+      ],
+      "evidence": [
+        {
+          "name": "Risk treatment plan with status",
+          "format": "XLSX or PDF",
+          "freshness": "Status updated within the last 3 months"
+        },
+        {
+          "name": "Signed risk acceptance forms (if any)",
+          "format": "Signed PDF"
+        }
+      ],
+      "rejectIf": [
+        "Overdue actions with no updated status",
+        "Risk IDs that do not match the register"
+      ],
+      "dependsOn": [
+        "DOC-06"
+      ],
+      "clientOwner": "Risk owners",
+      "ourRole": "DRAFT",
+      "effortDays": 2,
+      "aiChecks": [
+        "Every above-threshold risk ID from the register appears in the plan",
+        "Each action has an owner, due date, and status",
+        "No action is overdue without a status note"
+      ],
+      "waitDays": 5,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "performedBy": "US",
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-08",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 3,
+      "questionRef": "3.1–3.3",
+      "title": "Applicable Laws and Regulations Register",
+      "sourceRequirement": "Applicable laws and regulations register (NCA ECC/OTCC, PDPL).",
+      "intent": "The company knows which laws and regulations apply to it, and why.",
+      "acceptance": [
+        "Lists each law, regulation, and standard with the issuing body and version",
+        "States for each whether it is mandatory or adopted as best practice for this company, with the reason",
+        "Names an owner and the affected processes for each",
+        "Reviewed within the last 12 months"
+      ],
+      "evidence": [
+        {
+          "name": "Legal and regulatory register",
+          "format": "XLSX or PDF",
+          "freshness": "Reviewed within the last 12 months"
+        }
+      ],
+      "rejectIf": [
+        "Claims a framework is mandatory when the company is not in its scope",
+        "Cites article numbers that do not exist in the named law"
+      ],
+      "dependsOn": [],
+      "clientOwner": "Legal / Compliance",
+      "ourRole": "DRAFT",
+      "effortDays": 2,
+      "aiChecks": [
+        "Each entry states mandatory or best practice with a reason",
+        "Article numbers cited exist in the named law (flag for human check)",
+        "Review date is within 12 months"
+      ],
+      "notes": "NCA ECC is mandatory for government entities and critical national infrastructure; for others it is usually adopted as a baseline. State this per client.",
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "performedBy": "US",
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-09",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 3,
+      "questionRef": "3.1–3.3",
+      "title": "Compliance Gap Assessment Reports",
+      "sourceRequirement": "Compliance gap assessment reports.",
+      "intent": "The company has measured itself against its requirements and is closing the gaps.",
+      "acceptance": [
+        "Assessment against each applicable framework in the register, control by control",
+        "Each gap has a remediation action, owner, and target date",
+        "Shows progress since the previous assessment (or is the baseline)",
+        "Dated and signed off by the CISO"
+      ],
+      "evidence": [
+        {
+          "name": "Gap assessment report",
+          "format": "PDF",
+          "freshness": "Within the last 12 months"
+        }
+      ],
+      "rejectIf": [
+        "Summary scores with no control-level findings",
+        "Gaps with no remediation owner or date"
+      ],
+      "dependsOn": [
+        "DOC-08"
+      ],
+      "clientOwner": "CISO",
+      "ourRole": "DRAFT",
+      "effortDays": 3,
+      "aiChecks": [
+        "Findings are listed per control",
+        "Each gap has an action, owner, and target date",
+        "Report date and sign-off are present"
+      ],
+      "notes": "Our own baseline assessment at engagement start can serve as the first report; a second, later report shows progress.",
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "performedBy": "US",
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-10",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 4,
+      "questionRef": "4.1–4.3",
+      "title": "Cybersecurity in the project lifecycle",
+      "sourceRequirement": "Document describing the integration of cybersecurity requirements into the project lifecycle.",
+      "intent": "Security is designed into new projects and changes, not bolted on after go-live.",
+      "acceptance": [
+        "Defines security checkpoints at each project phase (initiation, design, build, test, go-live)",
+        "Requires a security risk assessment before launch",
+        "Defines who signs off security at go-live",
+        "Approved and dated"
+      ],
+      "evidence": [
+        {
+          "name": "Procedure for security in projects",
+          "format": "Signed PDF"
+        }
+      ],
+      "rejectIf": [
+        "General statement with no phase checkpoints or sign-off"
+      ],
+      "dependsOn": [],
+      "clientOwner": "PMO / CISO",
+      "ourRole": "DRAFT",
+      "effortDays": 1,
+      "aiChecks": [
+        "Phase checkpoints are listed",
+        "A pre-launch security risk assessment is required",
+        "Approval signature and date are present"
+      ],
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "performedBy": "US",
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-11",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 4,
+      "questionRef": "4.1–4.3",
+      "title": "Security risk assessment forms for new projects",
+      "sourceRequirement": "Security risk assessment forms for new projects before launch.",
+      "intent": "The project procedure is actually followed: real projects were assessed before launch.",
+      "acceptance": [
+        "At least one completed form for a real project launched or changed in the last 12 months",
+        "Form completed before the launch date",
+        "Findings closed or formally accepted, with sign-off"
+      ],
+      "evidence": [
+        {
+          "name": "Completed project security assessment form(s)",
+          "format": "Signed PDF",
+          "freshness": "Project within the last 12 months"
+        }
+      ],
+      "rejectIf": [
+        "Blank template only",
+        "Form dated after the project went live"
+      ],
+      "dependsOn": [
+        "DOC-10"
+      ],
+      "clientOwner": "PMO",
+      "ourRole": "COORDINATE",
+      "effortDays": 1,
+      "aiChecks": [
+        "The form is filled in (not a blank template)",
+        "Assessment date is before the stated launch date",
+        "Sign-off is present"
+      ],
+      "notes": "If no project ran in the last 12 months, run the form on the readiness program itself or a current change.",
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "performedBy": "US",
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "SUP-01",
+      "origin": "ADDED",
+      "kind": "DOCUMENT",
+      "domain": 0,
+      "title": "ISMS scope and Statement of Applicability",
+      "sourceRequirement": "Not listed in the KSIA index. Required by ISO/IEC 27001 (clauses 4.3 and 6.1.3) to obtain CERT-01.",
+      "intent": "The certification body can see exactly what the ISMS covers and which Annex A controls apply and why.",
+      "acceptance": [
+        "Scope names the organization, locations, processes, and boundaries, with any exclusions justified",
+        "Statement of Applicability lists all 93 Annex A controls of ISO/IEC 27001:2022",
+        "Each control is marked applicable or not, with a justification and implementation status",
+        "Approved and versioned"
+      ],
+      "evidence": [
+        {
+          "name": "ISMS scope document",
+          "format": "Signed PDF"
+        },
+        {
+          "name": "Statement of Applicability",
+          "format": "XLSX or PDF with approval"
+        }
+      ],
+      "rejectIf": [
+        "SoA missing controls or justifications",
+        "Scope too vague to audit"
+      ],
+      "dependsOn": [
+        "DOC-06"
+      ],
+      "clientOwner": "CISO",
+      "ourRole": "DRAFT",
+      "effortDays": 3,
+      "aiChecks": [
+        "SoA contains 93 control rows",
+        "Each row has applicability, justification, and status",
+        "Scope lists locations and exclusions"
+      ],
+      "waitDays": 5,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "performedBy": "US",
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "SUP-02",
+      "origin": "ADDED",
+      "kind": "DOCUMENT",
+      "domain": 0,
+      "title": "ISMS internal audit report",
+      "sourceRequirement": "Not listed in the KSIA index. Required by ISO/IEC 27001 (clause 9.2) before the certification audit.",
+      "intent": "The company has checked its own ISMS before the certification body does.",
+      "acceptance": [
+        "Covers all ISMS clauses and applicable Annex A controls in scope",
+        "Performed by someone independent of the work audited",
+        "Findings recorded with corrective actions, owners, and dates",
+        "Completed before the Stage 1 audit"
+      ],
+      "evidence": [
+        {
+          "name": "Internal audit plan and report",
+          "format": "PDF"
+        },
+        {
+          "name": "Corrective action log",
+          "format": "XLSX or PDF"
+        }
+      ],
+      "rejectIf": [
+        "Auditor audited their own work",
+        "No findings recorded at all (rarely credible)"
+      ],
+      "dependsOn": [
+        "SUP-01"
+      ],
+      "clientOwner": "CISO",
+      "ourRole": "COORDINATE",
+      "effortDays": 4,
+      "aiChecks": [
+        "Report date is before the scheduled Stage 1 date",
+        "Auditor name differs from the process owners audited",
+        "Each finding has an action, owner, and date"
+      ],
+      "notes": "Performed by a contracted vendor so it is independent of our implementation work. The ISMS should run about 60 days and produce records before this audit. The exact running period is fixed per engagement once the certification body confirms it in writing.",
+      "waitDays": 3,
+      "vendorDays": 14,
+      "operatingDays": 60,
+      "performedBy": "VENDOR",
+      "vendorType": "Independent ISMS internal auditor (ISO/IEC 27001 Lead Auditor)",
+      "fast": {
+        "waitDays": 2,
+        "vendorDays": 5,
+        "operatingDays": 30
+      }
+    },
+    {
+      "ref": "SUP-03",
+      "origin": "ADDED",
+      "kind": "DOCUMENT",
+      "domain": 0,
+      "title": "ISMS management review minutes",
+      "sourceRequirement": "Not listed in the KSIA index. Required by ISO/IEC 27001 (clause 9.3) before the certification audit.",
+      "intent": "Top management reviewed the ISMS results and made decisions.",
+      "acceptance": [
+        "Covers the inputs required by clause 9.3 (audit results, risks, objectives, nonconformities, feedback, improvement)",
+        "Held after the internal audit",
+        "Records decisions and actions, signed by top management"
+      ],
+      "evidence": [
+        {
+          "name": "Management review minutes",
+          "format": "Signed PDF",
+          "signedBy": "CEO"
+        }
+      ],
+      "rejectIf": [
+        "Held before the internal audit",
+        "Missing required inputs"
+      ],
+      "dependsOn": [
+        "SUP-02"
+      ],
+      "clientOwner": "CEO",
+      "ourRole": "COORDINATE",
+      "effortDays": 1,
+      "aiChecks": [
+        "Meeting date is after the internal audit report date",
+        "Each clause 9.3 input appears in the agenda or minutes",
+        "Signature and date are present"
+      ],
+      "notes": "Can be combined with a Steering Committee meeting (DOC-04) if the agenda covers all inputs.",
+      "waitDays": 7,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "performedBy": "US",
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "CERT-01",
+      "origin": "SOURCE",
+      "kind": "CERTIFICATE",
+      "domain": 0,
+      "title": "ISO/IEC 27001:2022 certificate",
+      "sourceRequirement": "ISO/IEC 27001:2022 Information Security Management System certificate from an accredited certification body. Related domains: all, especially 1 and 15.",
+      "intent": "An independent accredited body confirms the ISMS is designed and operating.",
+      "acceptance": [
+        "Issued by a certification body accredited by an IAF member accreditation body",
+        "Certificate scope covers the operations relevant to the Level 3 application",
+        "Standard version is ISO/IEC 27001:2022",
+        "Certified legal entity name matches the commercial registration",
+        "Valid on the planned Balady submission date",
+        "Certificate can be verified on the certification body's or accreditation body's register",
+        "No open major nonconformities; minor ones have an accepted corrective action plan"
+      ],
+      "evidence": [
+        {
+          "name": "ISO/IEC 27001:2022 certificate",
+          "format": "PDF",
+          "freshness": "Valid at submission"
+        },
+        {
+          "name": "Stage 2 audit report with closed nonconformities",
+          "format": "PDF"
+        }
+      ],
+      "rejectIf": [
+        "Non-accredited certification body",
+        "Scope narrower than the Level 3 operations",
+        "Certificate against ISO/IEC 27001:2013"
+      ],
+      "dependsOn": [
+        "SUP-01",
+        "SUP-02",
+        "SUP-03",
+        "DOC-01",
+        "DOC-05",
+        "DOC-06",
+        "DOC-07",
+        "DOC-08",
+        "DOC-04"
+      ],
+      "clientOwner": "CEO",
+      "ourRole": "COORDINATE",
+      "effortDays": 5,
+      "aiChecks": [
+        "Certification body and accreditation body names and logo are present",
+        "Standard reads ISO/IEC 27001:2022",
+        "Scope text and certified legal entity match the client",
+        "Issue and expiry dates extracted; expiry is after the planned submission date"
+      ],
+      "notes": "Lead time from ready-to-audit: booking the body, Stage 1, Stage 2, closing nonconformities, and issue. Certification bodies usually expect the ISMS to have operated for some time with records; plan the Stage 1 date early. Fast track: book the body in week one, run Stage 1 and Stage 2 about a week apart, and pay for expedited certificate issue. The required operating period is the body's judgment; agree it in writing before the contract.",
+      "waitDays": 5,
+      "vendorDays": 60,
+      "operatingDays": 0,
+      "performedBy": "VENDOR",
+      "vendorType": "Accredited ISO/IEC 27001 certification body",
+      "fast": {
+        "waitDays": 2,
+        "vendorDays": 30
+      }
+    },
+    {
+      "ref": "CERT-02",
+      "origin": "SOURCE",
+      "kind": "CERTIFICATE",
+      "domain": 0,
+      "title": "ISO 22301 certificate or BCMS conformity report",
+      "sourceRequirement": "ISO 22301 Business Continuity Management System certificate OR conformity report. Related domains: 19 and 20.",
+      "intent": "Business continuity is managed, tested, and independently confirmed.",
+      "acceptance": [
+        "Either an accredited ISO 22301 certificate, or a conformity report from an independent assessor with ISO 22301 Lead Auditor credentials (not our team)",
+        "Scope covers the critical services named in the BIA",
+        "Valid or dated within 12 months of the planned submission",
+        "Shows a tested continuity exercise within the last 12 months"
+      ],
+      "evidence": [
+        {
+          "name": "ISO 22301 certificate or conformity report",
+          "format": "PDF",
+          "freshness": "Valid or within 12 months"
+        }
+      ],
+      "rejectIf": [
+        "Conformity report from the same team that built the BCMS",
+        "No evidence of an exercise"
+      ],
+      "dependsOn": [
+        "DOC-64",
+        "DOC-65",
+        "DOC-66",
+        "DOC-63",
+        "DOC-43"
+      ],
+      "clientOwner": "CEO / BCM owner",
+      "ourRole": "COORDINATE",
+      "effortDays": 4,
+      "aiChecks": [
+        "Document type identified: certificate or conformity report",
+        "Issuer is independent of our team",
+        "Scope lists the critical services",
+        "Dates extracted and within the validity window"
+      ],
+      "notes": "Decide per client early: a conformity report is faster; a certificate carries more weight.",
+      "waitDays": 5,
+      "vendorDays": 45,
+      "operatingDays": 0,
+      "performedBy": "VENDOR",
+      "vendorType": "ISO 22301 certification body or independent BCM assessor",
+      "fast": {
+        "waitDays": 2,
+        "vendorDays": 21
+      }
+    },
+    {
+      "ref": "CERT-03",
+      "origin": "SOURCE",
+      "kind": "CERTIFICATE",
+      "domain": 0,
+      "title": "Vulnerability Assessment & Penetration Testing (VAPT) report",
+      "sourceRequirement": "VAPT report from an external cybersecurity company licensed by NCA, covering external and internal testing with remediation evidence. Related domains: 16 and 18.",
+      "intent": "An independent licensed tester found the weaknesses, and the company fixed them.",
+      "acceptance": [
+        "Tester is licensed by NCA (license number shown and verifiable)",
+        "Scope covers external perimeter, internal network, and critical applications",
+        "Methodology (e.g. OWASP, PTES) and testing dates are stated",
+        "Report dated within the last 12 months",
+        "Testing was done after the last major infrastructure change",
+        "All critical and high findings remediated, confirmed by a retest",
+        "Medium findings remediated or formally accepted with a plan"
+      ],
+      "evidence": [
+        {
+          "name": "VAPT report",
+          "format": "PDF",
+          "freshness": "Within the last 12 months"
+        },
+        {
+          "name": "Retest / remediation verification report",
+          "format": "PDF"
+        },
+        {
+          "name": "Tester's NCA license",
+          "format": "PDF"
+        }
+      ],
+      "rejectIf": [
+        "Automated scan output presented as a penetration test",
+        "Open critical or high findings with no retest",
+        "Tester not licensed by NCA"
+      ],
+      "dependsOn": [
+        "DOC-22",
+        "DOC-29",
+        "DOC-26",
+        "DOC-55",
+        "DOC-57"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "COORDINATE",
+      "effortDays": 3,
+      "aiChecks": [
+        "Tester name and NCA license number present",
+        "Scope section lists external, internal, and applications",
+        "Report date within 12 months",
+        "Count of open critical/high findings after retest equals zero"
+      ],
+      "notes": "Run after hardening and a clean internal scan, or we pay to find known issues.",
+      "waitDays": 3,
+      "vendorDays": 30,
+      "operatingDays": 0,
+      "performedBy": "VENDOR",
+      "vendorType": "NCA-licensed penetration testing firm",
+      "fast": {
+        "waitDays": 2,
+        "vendorDays": 21
+      }
+    },
+    {
+      "ref": "CERT-04",
+      "origin": "SOURCE",
+      "kind": "CERTIFICATE",
+      "domain": 0,
+      "title": "SOC/SIEM managed security service conformity or license",
+      "sourceRequirement": "SOC/SIEM managed security services conformity or license from an MSSP licensed in Saudi Arabia; 24/7 monitoring and SIEM/SOC integration. Related domains: 17 and 19.",
+      "intent": "Security events are monitored around the clock by a licensed provider (or an equivalent in-house SOC).",
+      "acceptance": [
+        "Signed contract with an MSSP licensed in Saudi Arabia, covering 24/7 monitoring, with the license shown",
+        "Critical log sources are onboarded (domain controllers, firewalls, EDR, cloud, critical servers)",
+        "Logs are retained for at least 12 months (confirm against the current NCA ECC text)",
+        "Defined escalation path and response times aligned with the incident response plan",
+        "Evidence of live operation: dashboard screenshots and real alert tickets or a weekly report covering at least 1–2 weeks"
+      ],
+      "evidence": [
+        {
+          "name": "MSSP contract and SLA",
+          "format": "Signed PDF"
+        },
+        {
+          "name": "MSSP license",
+          "format": "PDF"
+        },
+        {
+          "name": "Log source onboarding list",
+          "format": "XLSX or PDF"
+        },
+        {
+          "name": "Proof of live monitoring: SOC dashboard screenshots plus alert tickets or a weekly report",
+          "format": "PNG/PDF",
+          "freshness": "Covering at least the last 1–2 weeks"
+        }
+      ],
+      "rejectIf": [
+        "Contract signed but no log sources connected",
+        "Business-hours monitoring only"
+      ],
+      "dependsOn": [
+        "DOC-52",
+        "DOC-53",
+        "DOC-54",
+        "DOC-58",
+        "DOC-62",
+        "DOC-22"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "COORDINATE",
+      "effortDays": 3,
+      "aiChecks": [
+        "Provider name and license present; contract states 24/7",
+        "Onboarded log source list includes domain controllers, firewalls, and EDR",
+        "Alert tickets or weekly report span at least 7 days and are dated within the last month"
+      ],
+      "waitDays": 5,
+      "vendorDays": 30,
+      "operatingDays": 14,
+      "performedBy": "VENDOR",
+      "vendorType": "MSSP licensed in Saudi Arabia (24/7 SOC)",
+      "notes": "14 operating days: enough real alerts to prove the SOC is live. A monthly report is not required by the source.",
+      "fast": {
+        "waitDays": 2,
+        "vendorDays": 14,
+        "operatingDays": 14
+      }
+    },
+    {
+      "ref": "CERT-05",
+      "origin": "SOURCE",
+      "kind": "CERTIFICATE",
+      "domain": 0,
+      "title": "FM200 / Novec 1230 fire suppression safety certificate",
+      "sourceRequirement": "FM200 / Novec 1230 automatic fire suppression safety certificate from Saudi Civil Defense or an approved safety company. Related domain: 11.",
+      "intent": "Server rooms are protected by a certified, maintained gas suppression system.",
+      "acceptance": [
+        "Applies only if the client operates its own server room or data center; otherwise marked Not Applicable with the hosting provider's evidence",
+        "Certificate issued by Civil Defense or an approved company, naming the site",
+        "Valid on the planned submission date",
+        "Latest maintenance report within the last 12 months"
+      ],
+      "evidence": [
+        {
+          "name": "Fire suppression certificate",
+          "format": "PDF",
+          "freshness": "Valid at submission"
+        },
+        {
+          "name": "Latest maintenance report",
+          "format": "PDF",
+          "freshness": "Within 12 months"
+        }
+      ],
+      "rejectIf": [
+        "Certificate for a different site",
+        "Expired certificate"
+      ],
+      "dependsOn": [
+        "DOC-33",
+        "DOC-35"
+      ],
+      "clientOwner": "Facilities",
+      "ourRole": "COORDINATE",
+      "effortDays": 1,
+      "aiChecks": [
+        "Site address matches the client's server room location",
+        "Issuer is Civil Defense or an approved company",
+        "Expiry date extracted and after the planned submission date"
+      ],
+      "notes": "Confirm scope at onboarding: cloud-only clients mark this Not Applicable.",
+      "waitDays": 3,
+      "vendorDays": 14,
+      "operatingDays": 0,
+      "performedBy": "VENDOR",
+      "vendorType": "Civil Defense–approved fire safety company",
+      "fast": {
+        "waitDays": 2,
+        "vendorDays": 7
+      }
+    },
+    {
+      "ref": "CERT-06",
+      "origin": "SOURCE",
+      "kind": "CERTIFICATE",
+      "domain": 0,
+      "title": "Cloud provider compliance certificates",
+      "sourceRequirement": "Cloud provider compliance certificates or licenses (SOC 2 / ISO 27017 / NCA CCC). Related domains: 12, 13 and 20.",
+      "intent": "Every cloud service holding company data is run by a provider with recognized assurance.",
+      "acceptance": [
+        "One set of current assurance documents per cloud provider in the cloud inventory",
+        "Cloud providers hosting company data are registered with CST, and meet NCA CCC where the client is required to apply it",
+        "Documents are current (not expired) and cover the services and region used",
+        "Data hosting location matches what the client's policy requires"
+      ],
+      "evidence": [
+        {
+          "name": "Provider certificates (ISO 27001/27017, SOC 2 report, CCC registration)",
+          "format": "PDF",
+          "freshness": "Current"
+        }
+      ],
+      "rejectIf": [
+        "Certificates for a different region or service than the one used",
+        "Cloud services in use that are missing from the inventory"
+      ],
+      "dependsOn": [
+        "DOC-40",
+        "DOC-41",
+        "DOC-37",
+        "DOC-38"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "COORDINATE",
+      "effortDays": 1,
+      "aiChecks": [
+        "Provider and region match an entry in the cloud inventory",
+        "Validity dates extracted and current",
+        "Standard named (ISO 27017, SOC 2, CCC)"
+      ],
+      "waitDays": 2,
+      "vendorDays": 3,
+      "operatingDays": 0,
+      "performedBy": "US",
+      "fast": {
+        "waitDays": 1,
+        "vendorDays": 2
+      }
+    },
+    {
+      "ref": "CERT-07",
+      "origin": "SOURCE",
+      "kind": "CERTIFICATE",
+      "domain": 0,
+      "title": "Public SSL/TLS certificates",
+      "sourceRequirement": "Public SSL/TLS certificates from a trusted certificate authority. Related domains: 14 and 15.11.",
+      "intent": "All public services use valid, trusted encryption.",
+      "acceptance": [
+        "Every public domain and subdomain in scope has a valid certificate from a trusted CA",
+        "TLS 1.2 minimum, TLS 1.3 preferred; no weak protocols",
+        "Expiry tracked in the certificates register with renewal owner"
+      ],
+      "evidence": [
+        {
+          "name": "Certificate details per domain",
+          "format": "Screenshot or scan report (PDF/PNG)",
+          "freshness": "Within 30 days"
+        },
+        {
+          "name": "TLS configuration scan (e.g. SSL Labs grade)",
+          "format": "PDF/PNG",
+          "freshness": "Within 30 days"
+        }
+      ],
+      "rejectIf": [
+        "Self-signed certificates on public services",
+        "Certificates expiring before the submission date"
+      ],
+      "dependsOn": [
+        "DOC-44",
+        "DOC-45",
+        "DOC-47"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "VERIFY",
+      "effortDays": 1,
+      "aiChecks": [
+        "Domains listed match the client's public domains",
+        "Issuer is a public CA, not self-signed",
+        "Expiry dates after the planned submission date"
+      ],
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "performedBy": "US",
+      "fast": {
+        "waitDays": 1
+      }
+    },
+    {
+      "ref": "CERT-08",
+      "origin": "SOURCE",
+      "kind": "CERTIFICATE",
+      "domain": 0,
+      "title": "Original software and system vendor licenses",
+      "sourceRequirement": "Original software and system vendor licenses (e.g. Microsoft, Oracle, Fortinet, Claroty, Siemens), showing legitimate licenses and security updates. Related domains: 9.5, 18 and 21.",
+      "intent": "All software is licensed and therefore receives security updates.",
+      "acceptance": [
+        "License proof for every product in the approved software inventory",
+        "Licenses cover the number of users or devices in use",
+        "Support or subscription is active (security updates available)",
+        "No end-of-life products without a documented exception"
+      ],
+      "evidence": [
+        {
+          "name": "License certificates, invoices, or vendor portal screenshots",
+          "format": "PDF/PNG",
+          "freshness": "Current"
+        },
+        {
+          "name": "License reconciliation (licensed vs. in use)",
+          "format": "XLSX"
+        }
+      ],
+      "rejectIf": [
+        "Products in use with no license proof",
+        "Expired support on security products (firewall, EDR)"
+      ],
+      "dependsOn": [
+        "DOC-28",
+        "DOC-22"
+      ],
+      "clientOwner": "IT Manager / Procurement",
+      "ourRole": "VERIFY",
+      "effortDays": 2,
+      "aiChecks": [
+        "Each product in the software inventory has a matching license document",
+        "Licensed quantity is at least the quantity in use",
+        "Support end dates are in the future"
+      ],
+      "waitDays": 7,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "performedBy": "US",
+      "fast": {
+        "waitDays": 3
+      }
+    },
+    {
+      "ref": "CERT-09",
+      "origin": "SOURCE",
+      "kind": "CERTIFICATE",
+      "domain": 0,
+      "title": "Independent external cybersecurity audit report",
+      "sourceRequirement": "Independent external cybersecurity audit report from an independent audit firm. Related domains: 1 and 15; NCA ECC/OTCC controls.",
+      "intent": "An independent firm confirms the controls work, after everything else is in place.",
+      "acceptance": [
+        "Performed by a firm independent of our team and of the client's IT providers",
+        "Covers the applicable framework controls (NCA ECC, and OTCC if OT is in scope)",
+        "Dated within the last 12 months and before submission",
+        "No open major findings; minor findings have a corrective action plan"
+      ],
+      "evidence": [
+        {
+          "name": "Independent audit report",
+          "format": "Signed PDF",
+          "freshness": "Within the last 12 months"
+        },
+        {
+          "name": "Corrective action plan for findings",
+          "format": "PDF/XLSX"
+        }
+      ],
+      "rejectIf": [
+        "Audit performed by the consultant who implemented the controls",
+        "Open major findings"
+      ],
+      "dependsOn": [
+        "SUP-02",
+        "CERT-03",
+        "DOC-46",
+        "DOC-09"
+      ],
+      "clientOwner": "CEO",
+      "ourRole": "COORDINATE",
+      "effortDays": 3,
+      "aiChecks": [
+        "Audit firm name differs from our company and the client's IT providers",
+        "Framework and controls covered are listed",
+        "Count of open major findings equals zero"
+      ],
+      "notes": "Runs in parallel with the ISO 27001 Stage 2 audit: it needs controls implemented and operating (internal audit done, penetration test findings closed), not the ISO certificate itself.",
+      "waitDays": 5,
+      "vendorDays": 30,
+      "operatingDays": 0,
+      "performedBy": "VENDOR",
+      "vendorType": "Independent cybersecurity audit firm",
+      "fast": {
+        "waitDays": 2,
+        "vendorDays": 21
+      }
+    },
+    {
+      "ref": "CERT-10",
+      "origin": "SOURCE",
+      "kind": "CERTIFICATE",
+      "domain": 0,
+      "title": "Background check certificates for sensitive staff",
+      "sourceRequirement": "Security background check or criminal record certificates for sensitive employees, from the relevant security authorities (e.g. Absher). Related domain: 6.",
+      "intent": "People with privileged access have been screened.",
+      "acceptance": [
+        "A defined list of sensitive roles (privileged IT, security, finance) approved by management",
+        "A current check for every person in those roles",
+        "Checks dated within the period the screening policy requires"
+      ],
+      "evidence": [
+        {
+          "name": "List of sensitive roles and holders",
+          "format": "Signed PDF"
+        },
+        {
+          "name": "Background check certificates",
+          "format": "PDF",
+          "freshness": "Per screening policy"
+        }
+      ],
+      "rejectIf": [
+        "Privileged users missing from the sensitive roles list",
+        "Expired or missing checks"
+      ],
+      "dependsOn": [
+        "DOC-15"
+      ],
+      "clientOwner": "HR",
+      "ourRole": "COORDINATE",
+      "effortDays": 1,
+      "aiChecks": [
+        "Every name on the sensitive roles list has a matching certificate",
+        "Certificate dates within the policy period"
+      ],
+      "notes": "HR process, not an IT certificate. Handle personal data per PDPL: store only what the auditor needs.",
+      "waitDays": 21,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "performedBy": "CLIENT",
+      "fast": {
+        "waitDays": 14
+      }
+    }
+  ]
+}

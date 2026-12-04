@@ -1,3 +1,4 @@
+import { certPrereqs } from '@/lib/cert-prereqs';
 import Link from 'next/link';
 import { and, asc, eq, gte } from 'drizzle-orm';
 import { getDb, schema } from '@/lib/db';
@@ -74,7 +75,9 @@ export default async function Overview({ slug, engagement }: { slug: string; eng
             <ul className="space-y-1.5 text-sm">{certs.map((c) => {
               const d = daysUntil(c.expiryDate);
               const badge = c.status === 'NOT_APPLICABLE' ? null : d === null ? null : d < 0 ? <span className="rounded bg-red-100 px-1.5 text-xs text-red-700">Expired</span> : d <= 90 ? <span className="rounded bg-amber-100 px-1.5 text-xs text-amber-800">{d}d left</span> : <span className="rounded bg-green-100 px-1.5 text-xs text-green-700">Valid</span>;
-              return <li key={c.id} className="flex items-center gap-2"><Link href={`${base}?tab=tracker&item=${c.id}`} className="min-w-0 flex-1 truncate hover:underline" title={c.title}>{c.title}</Link>{badge}<StatusBadge status={c.status} /></li>;
+              const pq = c.status === 'NOT_APPLICABLE' || c.status === 'APPROVED' ? null : certPrereqs(c, items);
+              const blocked = pq && pq.blockers > 0 ? <span className="rounded bg-slate-100 px-1.5 text-xs text-slate-600" title="Prerequisites not yet approved">Blocked by {pq.blockers}</span> : null;
+              return <li key={c.id} className="flex items-center gap-2"><Link href={`${base}?tab=tracker&item=${c.id}`} className="min-w-0 flex-1 truncate hover:underline" title={c.title}>{c.title}</Link>{blocked}{badge}<StatusBadge status={c.status} /></li>;
             })}</ul>
           )}
         </Card>

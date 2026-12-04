@@ -30,6 +30,7 @@ export default defineConfig({
       SMTP_FROM: 'Readiness Hub <no-reply@example.com>',
       STORAGE_DRIVER: 'local',
       LOCAL_STORAGE_DIR: '.e2e-storage',
+      SETTINGS_KEY: 'e2e-settings-key-0123456789abcdefghij',
     },
   },
 });

@@ -280,3 +280,12 @@ export const savedViews = pgTable('saved_views', {
   href: text('href').notNull(),
   createdAt: createdAt(),
 });
+
+/** Key/value app settings. Secrets are stored AES-256-GCM encrypted in secretEnc, never in value. */
+export const appSettings = pgTable('app_settings', {
+  key: text('key').primaryKey(),
+  value: jsonb('value').notNull(),
+  secretEnc: text('secret_enc'),
+  updatedById: text('updated_by_id'),
+  updatedAt: ts('updated_at').notNull().defaultNow(),
+});
