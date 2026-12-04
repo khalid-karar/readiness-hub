@@ -9,6 +9,18 @@ export const OUR_ROLES = ['DRAFT', 'CONFIGURE', 'COORDINATE', 'VERIFY'] as const
 export const ORIGINS = ['SOURCE', 'ADDED'] as const;
 /** Who produces the piece: our team, a contracted vendor, or the client itself (e.g. HR records). */
 export const PERFORMERS = ['US', 'VENDOR', 'CLIENT'] as const;
+/** Services we buy from contracted vendors. Each vendor entry in the library names one. */
+export const VENDOR_SERVICES = ['INTERNAL_AUDIT', 'ISO27001_CB', 'ISO22301', 'VAPT', 'MSSP', 'FIRE_SAFETY', 'INDEPENDENT_AUDIT'] as const;
+export type VendorService = (typeof VENDOR_SERVICES)[number];
+export const VENDOR_SERVICE_LABEL: Record<VendorService, string> = {
+  INTERNAL_AUDIT: 'ISMS internal audit',
+  ISO27001_CB: 'ISO/IEC 27001 certification body',
+  ISO22301: 'ISO 22301 certification / BCM assessment',
+  VAPT: 'Penetration testing (VAPT)',
+  MSSP: 'Managed SOC / SIEM (MSSP)',
+  FIRE_SAFETY: 'Fire suppression certification',
+  INDEPENDENT_AUDIT: 'Independent cybersecurity audit',
+};
 export const ENTRY_KINDS = ['DOCUMENT', 'CERTIFICATE', 'TECH_EVIDENCE'] as const;
 
 export const evidenceSpec = z.object({
@@ -34,7 +46,8 @@ export const libraryEntry = z.object({
   clientOwner: z.string().min(2),
   ourRole: z.enum(OUR_ROLES),
   performedBy: z.enum(PERFORMERS),
-  vendorType: z.string().optional(),                 // required when performedBy is VENDOR
+  vendorType: z.string().optional(),                 // human description of the vendor needed
+  vendorService: z.enum(VENDOR_SERVICES).optional(), // required when performedBy is VENDOR; links to vendor setup
   effortDays: z.number().min(0),                     // our hands-on working days
   waitDays: z.number().min(0),                       // client approvals, signatures, meetings
   vendorDays: z.number().min(0),                     // third-party elapsed time (booking, testing, issuing)
@@ -43,7 +56,7 @@ export const libraryEntry = z.object({
   /** VIP fast-track values: pre-contracted vendors with expedite SLAs, 48-hour client sign-off, compressed operating periods. */
   fast: z.object({ waitDays: z.number().min(0), vendorDays: z.number().min(0), operatingDays: z.number().min(0) }).partial().optional(),
   notes: z.string().optional(),
-}).refine((e) => e.performedBy !== 'VENDOR' || Boolean(e.vendorType), { message: 'vendorType is required when performedBy is VENDOR', path: ['vendorType'] });
+}).refine((e) => e.performedBy !== 'VENDOR' || Boolean(e.vendorType && e.vendorService), { message: 'vendorType and vendorService are required when performedBy is VENDOR', path: ['vendorService'] });
 
 /** Calendar days from start to done for one piece, once its prerequisites are done. */
 export type Track = 'STANDARD' | 'FAST';

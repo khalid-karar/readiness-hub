@@ -289,3 +289,43 @@ export const appSettings = pgTable('app_settings', {
   updatedById: text('updated_by_id'),
   updatedAt: ts('updated_at').notNull().defaultNow(),
 });
+
+/** Contracted vendors (certification bodies, auditors, testers, MSSPs). */
+export const vendors = pgTable('vendors', {
+  id: id(),
+  name: text('name').notNull().unique(),
+  contactName: text('contact_name'),
+  email: text('email'),
+  phone: text('phone'),
+  notes: text('notes'),
+  isActive: boolean('is_active').notNull().default(true),
+  createdAt: createdAt(),
+});
+
+/** What a vendor delivers and how long it takes, per track. Service codes come from the requirements library. */
+export const vendorServices = pgTable('vendor_services', {
+  id: id(),
+  vendorId: text('vendor_id').notNull().references(() => vendors.id),
+  service: text('service').notNull(),
+  standardDays: integer('standard_days').notNull(),
+  fastDays: integer('fast_days').notNull(),
+  notes: text('notes'),
+  isActive: boolean('is_active').notNull().default(true),
+  updatedAt: ts('updated_at').notNull().defaultNow(),
+}, (t) => [uniqueIndex('vendor_service_unique').on(t.vendorId, t.service)]);
+
+/** Per-engagement plan settings: track and the ISO running period confirmed by the certification body. */
+export const engagementPlans = pgTable('engagement_plans', {
+  engagementId: text('engagement_id').primaryKey().references(() => engagements.id),
+  track: text('track').notNull().default('STANDARD'),
+  isoOperatingDays: integer('iso_operating_days'),
+  isoConfirmation: text('iso_confirmation'),
+  updatedAt: ts('updated_at').notNull().defaultNow(),
+});
+
+/** Which vendor delivers each service for an engagement. */
+export const engagementVendors = pgTable('engagement_vendors', {
+  engagementId: text('engagement_id').notNull().references(() => engagements.id),
+  service: text('service').notNull(),
+  vendorServiceId: text('vendor_service_id').notNull().references(() => vendorServices.id),
+}, (t) => [primaryKey({ columns: [t.engagementId, t.service] })]);

@@ -616,7 +616,8 @@
         "waitDays": 2,
         "vendorDays": 5,
         "operatingDays": 30
-      }
+      },
+      "vendorService": "INTERNAL_AUDIT"
     },
     {
       "ref": "SUP-03",
@@ -724,7 +725,8 @@
       "fast": {
         "waitDays": 2,
         "vendorDays": 30
-      }
+      },
+      "vendorService": "ISO27001_CB"
     },
     {
       "ref": "CERT-02",
@@ -776,7 +778,8 @@
       "fast": {
         "waitDays": 2,
         "vendorDays": 21
-      }
+      },
+      "vendorService": "ISO22301"
     },
     {
       "ref": "CERT-03",
@@ -840,7 +843,8 @@
       "fast": {
         "waitDays": 2,
         "vendorDays": 21
-      }
+      },
+      "vendorService": "VAPT"
     },
     {
       "ref": "CERT-04",
@@ -906,7 +910,8 @@
         "waitDays": 2,
         "vendorDays": 14,
         "operatingDays": 14
-      }
+      },
+      "vendorService": "MSSP"
     },
     {
       "ref": "CERT-05",
@@ -959,7 +964,8 @@
       "fast": {
         "waitDays": 2,
         "vendorDays": 7
-      }
+      },
+      "vendorService": "FIRE_SAFETY"
     },
     {
       "ref": "CERT-06",
@@ -1160,7 +1166,8 @@
       "fast": {
         "waitDays": 2,
         "vendorDays": 21
-      }
+      },
+      "vendorService": "INDEPENDENT_AUDIT"
     },
     {
       "ref": "CERT-10",
