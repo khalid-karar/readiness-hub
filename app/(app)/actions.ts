@@ -23,6 +23,7 @@ import { createVendor, setVendorActive, setVendorServiceActive, upsertVendorServ
 import { applyPlanDueDates, lockBaseline, savePlanSettings } from '@/lib/services/engagement-plan';
 import { VENDOR_SERVICES } from '@/lib/library/schema';
 import { reviewItemEvidence } from '@/lib/ai/review';
+import { startEngagement } from '@/lib/services/onboarding';
 
 /** Only same-site relative paths are allowed as redirect targets. */
 async function safeReturn(raw: FormDataEntryValue | null, fallback = '/'): Promise<string> {
@@ -137,6 +138,36 @@ export async function lockBaselineAction(fd: FormData): Promise<void> {
   const r = await lockBaseline(me.id, f(fd, 'engagementId'), f(fd, 'reason'), await clientIp());
   revalidatePath(back.split('?')[0]!);
   redirect(withFlash(back, r.ok ? 'Baseline locked. Slip is now measured against it.' : r.error ?? 'Could not lock baseline.'));
+}
+
+/* ---------- new engagement wizard ---------- */
+export async function startEngagementAction(_prev: { error?: string } | null, fd: FormData): Promise<{ error?: string }> {
+  const me = await guard();
+  const r = await startEngagement(me.id, {
+    clientMode: f(fd, 'clientMode') === 'new' ? 'new' : 'existing',
+    clientId: f(fd, 'clientId'),
+    client: { name: f(fd, 'clientName'), nameAr: f(fd, 'clientNameAr'), shortCode: f(fd, 'shortCode'), sector: f(fd, 'sector') },
+    frameworkId: f(fd, 'frameworkId'), engagementName: f(fd, 'engagementName'),
+    startDate: f(fd, 'startDate'), targetDate: f(fd, 'targetDate'), auditDate: f(fd, 'auditDate'), certificationBody: f(fd, 'certificationBody'),
+    noOt: fd.get('noOt') === 'on', noDevelopment: fd.get('noDevelopment') === 'on',
+    track: f(fd, 'track') === 'FAST' ? 'FAST' : 'STANDARD', isoOperatingDays: f(fd, 'isoOperatingDays'),
+    vendors: Object.fromEntries(VENDOR_SERVICES.map((s) => [s, f(fd, `vendor_${s}`)])),
+  }, await clientIp());
+  if (!r.ok) return { error: r.error };
+  revalidatePath('/', 'layout');
+  redirect(`/c/${r.slug}/e/${r.engagementId}?tab=start`);
+}
+
+export async function confirmStartAction(fd: FormData): Promise<void> {
+  const me = await guard();
+  const eid = f(fd, 'engagementId');
+  const back = await safeReturn(fd.get('returnTo'));
+  const ip = await clientIp();
+  const r = await lockBaseline(me.id, eid, '', ip);
+  if (!r.ok) redirect(withFlash(back, r.error ?? 'Could not lock the baseline.'));
+  const d = await applyPlanDueDates(me.id, eid, ip);
+  revalidatePath(back.split('?')[0]!, 'layout');
+  redirect(withFlash(back.replace('tab=start', 'tab=overview'), `Baseline locked and due dates set on ${d.ok ? d.updated : 0} item(s). The engagement is live.`));
 }
 
 /* ---------- AI evidence review ---------- */
