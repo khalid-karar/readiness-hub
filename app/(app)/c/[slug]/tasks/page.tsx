@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { desc, eq } from 'drizzle-orm';
+import { and, asc, desc, eq, isNotNull } from 'drizzle-orm';
 import { getDb, schema } from '@/lib/db';
 import { PRIORITIES } from '@/lib/db/schema';
 import { requireAdmin } from '@/lib/session';
@@ -13,9 +13,12 @@ export default async function ClientTasks({ params, searchParams }: { params: Pr
   const { slug } = await params;
   const sp = await searchParams;
   const client = await getClientBySlug(slug);
-  const [tasks, admins, engs] = await Promise.all([
+  const [tasks, admins, engs, reqRows] = await Promise.all([
     getDb().select().from(schema.tasks).where(eq(schema.tasks.clientId, client.id)).orderBy(desc(schema.tasks.updatedAt)),
     listAdmins(), listEngagements(client.id),
+    getDb().select({ i: schema.items }).from(schema.items)
+      .innerJoin(schema.engagements, eq(schema.engagements.id, schema.items.engagementId))
+      .where(and(eq(schema.engagements.clientId, client.id), isNotNull(schema.items.assigneeAdminId))).orderBy(asc(schema.items.dueDate)).limit(300),
   ]);
   const name = new Map(admins.map((a) => [a.id, a.name]));
   const back = `/c/${slug}/tasks`;
@@ -34,7 +37,7 @@ export default async function ClientTasks({ params, searchParams }: { params: Pr
           <div className="sm:col-span-6"><button className={btn}>Add task</button></div>
         </form>
       </Card>
-      <TaskBoard showClient={false} returnTo={back} rows={tasks.map((t) => ({ t, clientCode: client.shortCode, slug, assignee: t.assigneeAdminId ? name.get(t.assigneeAdminId) : undefined }))} />
+      <TaskBoard showClient={false} returnTo={back} reqs={reqRows.map(({ i }) => ({ id: i.id, title: i.title, status: i.status, dueDate: i.dueDate, ref: i.ref, clientCode: client.shortCode, href: `/c/${slug}/e/${i.engagementId}?tab=tracker&item=${i.id}`, assignee: i.assigneeAdminId ? name.get(i.assigneeAdminId) : undefined }))} rows={tasks.map((t) => ({ t, clientCode: client.shortCode, slug, assignee: t.assigneeAdminId ? name.get(t.assigneeAdminId) : undefined }))} />
     </div>
   );
 }
