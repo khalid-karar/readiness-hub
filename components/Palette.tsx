@@ -7,7 +7,7 @@ type Payload = { groups?: Record<string, Hit[]>; scopedTo?: string | null; pinne
 
 const LABEL: Record<string, string> = { client: 'Clients', engagement: 'Engagements', item: 'Requirements', document: 'Documents', task: 'Tasks', pinned: 'Pinned', recent: 'Recent' };
 const NAV: Hit[] = [
-  { id: 'n1', title: 'Home', subtitle: 'Portfolio and my queue', clientCode: '', href: '/' },
+  { id: 'n1', title: 'Home', subtitle: 'Today: what needs attention', clientCode: '', href: '/' },
   { id: 'n2', title: 'All clients', subtitle: 'Go to', clientCode: '', href: '/clients' },
   { id: 'n3', title: 'All documents', subtitle: 'Go to', clientCode: '', href: '/documents' },
   { id: 'n4', title: 'All tasks', subtitle: 'Go to', clientCode: '', href: '/tasks' },

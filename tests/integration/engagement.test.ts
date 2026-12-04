@@ -39,12 +39,27 @@ describe('clients', () => {
 });
 
 describe('engagements', () => {
-  it('copies all 108 requirements into per-client items grouped by 21 domains', async () => {
+  it('copies 108 framework requirements plus our 3 ISO 27001 items, grouped by 21 domains', async () => {
     const { engagementId, itemCount } = await createEngagement({ clientId, frameworkId, name: 'KSIA L3 V2 – 2026', actorId: adminId });
-    expect(itemCount).toBe(108);
+    expect(itemCount).toBe(111);
     const items = await getDb().select().from(schema.items).where(eq(schema.items.engagementId, engagementId));
     expect(new Set(items.map((i) => i.domainNumber).filter((n) => n !== null)).size).toBe(21);
     expect(items.every((i) => i.status === 'NOT_STARTED')).toBe(true);
+    expect(items.filter((i) => i.ref?.startsWith('SUP-')).map((i) => i.ref).sort()).toEqual(['SUP-01', 'SUP-02', 'SUP-03']);
+  });
+
+  it('maps the added items to their library entries and backfills idempotently', async () => {
+    const { engagementId } = await createEngagement({ clientId, frameworkId, name: 'E' });
+    const { itemsByRef, ensureLibraryItems, libraryEntryForItem } = await import('@/lib/library');
+    const map = await itemsByRef(engagementId);
+    expect(map.get('SUP-02')?.title).toBe('ISMS internal audit report');
+    expect(map.get('DOC-01')?.ref).not.toMatch(/^SUP/);
+    const sup = map.get('SUP-01')!;
+    expect((await libraryEntryForItem(sup))?.ref).toBe('SUP-01');
+    expect((await libraryEntryForItem(map.get('DOC-76')!))?.ref).toBe('DOC-76');
+    await getPool().query("delete from items where engagement_id=$1 and ref='SUP-03'", [engagementId]);
+    expect(await ensureLibraryItems(engagementId)).toBe(1);
+    expect(await ensureLibraryItems(engagementId)).toBe(0);
   });
 
   it('can mark OT items Not Applicable at creation', async () => {

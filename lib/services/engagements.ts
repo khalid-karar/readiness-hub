@@ -14,6 +14,7 @@ export type CreateEngagementInput = {
   clientId: string;
   frameworkId: string;
   name: string;
+  startDate?: Date | null;
   targetDate?: Date | null;
   auditDate?: Date | null;
   /** Mark items in these IT scopes Not Applicable at creation (for example ['OT'] for clients without OT). */
@@ -23,6 +24,13 @@ export type CreateEngagementInput = {
 
 /** Copies a framework's requirement templates into per-client items. Template edits never touch live engagements. */
 export async function createEngagement(input: CreateEngagementInput): Promise<{ engagementId: string; itemCount: number }> {
+  const res = await createEngagementRows(input);
+  const { ensureLibraryItems } = await import('@/lib/library');
+  const added = await ensureLibraryItems(res.engagementId, input.actorId);
+  return { engagementId: res.engagementId, itemCount: res.itemCount + added };
+}
+
+async function createEngagementRows(input: CreateEngagementInput): Promise<{ engagementId: string; itemCount: number }> {
   const db = getDb();
   return db.transaction(async (tx: Tx) => {
     const [client] = await tx.select().from(schema.clients).where(eq(schema.clients.id, input.clientId));
@@ -33,7 +41,7 @@ export async function createEngagement(input: CreateEngagementInput): Promise<{ 
       .insert(schema.engagements)
       .values({
         clientId: input.clientId, frameworkId: input.frameworkId, name: input.name,
-        targetDate: input.targetDate ?? null, auditDate: input.auditDate ?? null,
+        startDate: input.startDate ?? null, targetDate: input.targetDate ?? null, auditDate: input.auditDate ?? null,
         searchText: buildSearchText(input.name, fw.name, fw.code, client.shortCode),
       })
       .returning({ id: schema.engagements.id });

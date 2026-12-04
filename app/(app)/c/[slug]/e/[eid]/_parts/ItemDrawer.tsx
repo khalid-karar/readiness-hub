@@ -10,6 +10,7 @@ import { ITEM_STATUSES, PRIORITIES } from '@/lib/db/schema';
 import { listAdmins } from '@/lib/queries';
 import { PRIORITY_LABEL, STATUS_LABEL, fmtDate, fmtDateTime, formatBytes, inputDate } from '@/lib/ui';
 import { btn, btnGhost, input, label } from '@/components/ui';
+import ItemStepBar from '@/components/ItemStepBar';
 import DropZone from '@/components/DropZone';
 import DrawerKeys from '@/components/DrawerKeys';
 import TaskStatusSelect from '@/components/TaskStatusSelect';
@@ -69,6 +70,8 @@ export default async function ItemDrawer({ client, engagement, item, cur, closeH
           {item.screenshotsRequired && <p className="mt-1 text-xs text-amber-800">Screenshots required — show the company name/domain and a 2026 date.</p>}
         </div>
 
+        <ItemStepBar itemId={item.id} returnTo={cur} s={{ evidence: evidence.length > 0, checklist: !entry || ticked.size >= entry.acceptance.length, ready: item.status === 'READY_FOR_REVIEW', approved: item.status === 'APPROVED', hasChecklist: !!entry, startedByMe: false, status: item.status }} />
+
         {entry && (
           <section aria-label="Standard" className="rounded-md border border-slate-200 bg-slate-50 p-3">
             <div className="mb-1 flex items-center gap-2">
@@ -95,8 +98,6 @@ export default async function ItemDrawer({ client, engagement, item, cur, closeH
 
         <form action={updateItemAction} className="grid grid-cols-2 gap-3">
           <input type="hidden" name="itemId" value={item.id} /><input type="hidden" name="returnTo" value={cur} />
-          <div><label className={label} htmlFor="d-status">Status</label>
-            <select id="d-status" name="status" defaultValue={item.status} className={input}>{ITEM_STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}</select></div>
           <div><label className={label} htmlFor="d-priority">Priority</label>
             <select id="d-priority" name="priority" defaultValue={item.priority} className={input}>{PRIORITIES.map((p) => <option key={p} value={p}>{PRIORITY_LABEL[p]}</option>)}</select></div>
           <div><label className={label} htmlFor="d-assignee">Assignee (our team)</label>
@@ -117,6 +118,12 @@ export default async function ItemDrawer({ client, engagement, item, cur, closeH
           {item.mgmtApprovalRequired && <div className="col-span-2"><label className={label} htmlFor="d-appr">Management approval (signed) on</label><input id="d-appr" type="date" name="mgmtApprovedAt" defaultValue={inputDate(item.mgmtApprovedAt)} className={input} /></div>}
           <div className="col-span-2"><label className={label} htmlFor="d-gap">Gap / action required</label><textarea id="d-gap" name="gapAction" rows={2} defaultValue={item.gapAction ?? ''} dir="auto" className={input} /></div>
           <div className="col-span-2"><label className={label} htmlFor="d-notes">Notes</label><textarea id="d-notes" name="notes" rows={2} defaultValue={item.notes ?? ''} dir="auto" className={input} /></div>
+          <details className="col-span-2 rounded-md border border-slate-200 px-3 py-2 text-sm">
+            <summary className="cursor-pointer text-slate-600">Advanced: set status directly</summary>
+            <div className="mt-2"><label className={label} htmlFor="d-status">Status</label>
+              <select id="d-status" name="status" defaultValue={item.status} className={input}>{ITEM_STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}</select>
+              <p className="mt-1 text-xs text-slate-500">The same rules apply: evidence, every criterion ticked, and a second person to approve. Use this for In progress, Not started or Not applicable.</p></div>
+          </details>
           <div className="col-span-2"><button className={btn}>Save changes</button></div>
         </form>
 

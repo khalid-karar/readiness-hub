@@ -15,11 +15,12 @@ export default async function Clients({ searchParams }: { searchParams: Promise<
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-semibold text-navy">Clients</h1>
-        <Link className="text-sm underline" href={showArchived ? '/clients' : '/clients?archived=1'}>{showArchived ? 'Hide archived' : 'Show archived'}</Link>
+        <Link className={btn} href="/engagements/new">Start a new engagement</Link>
+        <Link className="ml-auto text-sm underline" href={showArchived ? '/clients' : '/clients?archived=1'}>{showArchived ? 'Hide archived' : 'Show archived'}</Link>
       </div>
       <Flash message={sp.flash} />
       <Card>
-        {list.length === 0 ? <Empty>No clients yet.</Empty> : (
+        {list.length === 0 ? <Empty>No clients yet. Use “Start a new engagement” above to add the first client and plan its work in one go.</Empty> : (
           <ul className="divide-y divide-slate-100">
             {list.map((c) => (
               <li key={c.id}>

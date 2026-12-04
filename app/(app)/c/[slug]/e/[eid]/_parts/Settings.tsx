@@ -12,6 +12,7 @@ export default function Settings({ engagement, returnTo }: { engagement: typeof 
         <div><label className={label} htmlFor="s-status">Status</label>
           <select id="s-status" name="status" defaultValue={engagement.status} className={input}>{ENGAGEMENT_STATUSES.map((s) => <option key={s} value={s}>{s.toLowerCase().replace('_', ' ')}</option>)}</select></div>
         <div><label className={label} htmlFor="s-body">Certification body</label><input id="s-body" name="certificationBody" defaultValue={engagement.certificationBody ?? ''} className={input} /></div>
+        <div><label className={label} htmlFor="s-start">Start date</label><input id="s-start" type="date" name="startDate" defaultValue={inputDate(engagement.startDate)} className={input} /></div>
         <div><label className={label} htmlFor="s-target">Readiness target</label><input id="s-target" type="date" name="targetDate" defaultValue={inputDate(engagement.targetDate)} className={input} /></div>
         <div><label className={label} htmlFor="s-audit">External audit date</label><input id="s-audit" type="date" name="auditDate" defaultValue={inputDate(engagement.auditDate)} className={input} /></div>
         <div className="col-span-2"><button className={btn}>Save</button></div>
