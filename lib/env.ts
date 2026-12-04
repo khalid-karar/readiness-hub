@@ -12,7 +12,7 @@ const schema = z.object({
   SMTP_USER: z.string().optional(),
   SMTP_PASS: z.string().optional(),
   SMTP_FROM: z.string().min(1),
-  STORAGE_DRIVER: z.enum(['s3', 'local']).default('s3'),
+  STORAGE_DRIVER: z.enum(['s3', 'local', 'netlify']).default('s3'), // netlify = Netlify Blobs, for the Netlify preview only
   LOCAL_STORAGE_DIR: z.string().default('.dev-storage'),
   S3_ENDPOINT: z.string().optional(),
   S3_REGION: z.string().default('me-riyadh-1'),

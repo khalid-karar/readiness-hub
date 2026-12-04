@@ -4,6 +4,12 @@ import { GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { getEnv } from '@/lib/env';
 
+/** Netlify Blobs store (preview hosting only; production on Oracle uses S3-compatible Object Storage). */
+async function blobs() {
+  const { getStore } = await import('@netlify/blobs');
+  return getStore({ name: 'evidence', consistency: 'strong' });
+}
+
 export type Download = { kind: 'redirect'; url: string } | { kind: 'bytes'; data: Buffer };
 
 let s3: S3Client | undefined;
@@ -32,6 +38,10 @@ export async function putObject(key: string, body: Buffer, mime: string): Promis
     await writeFile(p, body);
     return;
   }
+  if (env.STORAGE_DRIVER === 'netlify') {
+    await (await blobs()).set(key, new Uint8Array(body).buffer as ArrayBuffer, { metadata: { mime } });
+    return;
+  }
   await client().send(new PutObjectCommand({ Bucket: env.S3_BUCKET_EVIDENCE, Key: key, Body: body, ContentType: mime }));
 }
 
@@ -39,6 +49,7 @@ export async function putObject(key: string, body: Buffer, mime: string): Promis
 export async function getDownload(key: string, fileName: string, mime: string): Promise<Download> {
   const env = getEnv();
   if (env.STORAGE_DRIVER === 'local') return { kind: 'bytes', data: await readFile(localPath(key)) };
+  if (env.STORAGE_DRIVER === 'netlify') return { kind: 'bytes', data: await getObjectBytes(key) };
   const url = await getSignedUrl(
     client(),
     new GetObjectCommand({
@@ -56,6 +67,11 @@ export async function getDownload(key: string, fileName: string, mime: string): 
 export async function getObjectBytes(key: string): Promise<Buffer> {
   const env = getEnv();
   if (env.STORAGE_DRIVER === 'local') return readFile(localPath(key));
+  if (env.STORAGE_DRIVER === 'netlify') {
+    const data = await (await blobs()).get(key, { type: 'arrayBuffer' });
+    if (!data) throw new Error('Object not found');
+    return Buffer.from(data);
+  }
   const res = await client().send(new GetObjectCommand({ Bucket: env.S3_BUCKET_EVIDENCE, Key: key }));
   return Buffer.from(await res.Body!.transformToByteArray());
 }
