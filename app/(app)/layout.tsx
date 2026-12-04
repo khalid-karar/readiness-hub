@@ -7,15 +7,17 @@ import Palette from '@/components/Palette';
 import SearchButton from '@/components/SearchButton';
 import { signOutAction } from './actions';
 
-const nav = [
-  { href: '/', label: 'Home' },
+const daily = [
+  { href: '/', label: 'Today' },
   { href: '/clients', label: 'Clients' },
-  { href: '/documents', label: 'Documents' },
   { href: '/tasks', label: 'Tasks' },
+  { href: '/documents', label: 'Documents' },
+];
+const setup = [
   { href: '/frameworks', label: 'Frameworks' },
-  { href: '/admin/users', label: 'Admins' },
   { href: '/admin/vendors', label: 'Vendors' },
   { href: '/admin/ai', label: 'AI settings' },
+  { href: '/admin/users', label: 'Admins' },
   { href: '/admin/audit', label: 'Audit log' },
 ];
 
@@ -33,8 +35,12 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       <aside className="hidden w-56 shrink-0 flex-col bg-navy p-3 text-slate-200 md:flex print:hidden">
         <Link href="/" className="mb-4 px-2 text-lg font-semibold text-white">Readiness <span className="text-gold">Hub</span></Link>
         <nav className="space-y-0.5 text-sm">
-          {nav.map((n) => <Link key={n.href} href={n.href} className="block rounded px-2 py-1.5 hover:bg-white/10">{n.label}</Link>)}
+          {daily.map((n) => <Link key={n.href} href={n.href} className="block rounded px-2 py-1.5 hover:bg-white/10">{n.label}</Link>)}
         </nav>
+        <details className="mt-5 text-sm" open={false}>
+          <summary className="cursor-pointer px-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Setup</summary>
+          <nav className="mt-1 space-y-0.5">{setup.map((n) => <Link key={n.href} href={n.href} className="block rounded px-2 py-1.5 hover:bg-white/10">{n.label}</Link>)}</nav>
+        </details>
         {pinned.length > 0 && (
           <div className="mt-5">
             <div className="px-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Pinned</div>

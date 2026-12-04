@@ -75,6 +75,14 @@ export async function getMyQueue(adminId: string): Promise<{ overdue: QueueItem[
   return out;
 }
 
+/** Items another person marked ready for review: these wait for my approval (the person who marked them ready cannot approve). */
+export async function getAwaitingMyApproval(adminId: string): Promise<QueueItem[]> {
+  const r = await getPool().query(`select i.id, i.title, i.status, i.due_date, c.short_code, c.slug, e.id as eid from items i
+    join engagements e on e.id = i.engagement_id join clients c on c.id = e.client_id and c.status <> 'ARCHIVED'
+    where i.status = 'READY_FOR_REVIEW' and (i.ready_by_id is null or i.ready_by_id <> $1) order by i.ready_at nulls last limit 50`, [adminId]);
+  return r.rows.map((x): QueueItem => ({ kind: 'item', id: x.id, title: x.title, clientCode: x.short_code, href: `/c/${x.slug}/e/${x.eid}?tab=tracker&item=${x.id}`, due: x.due_date, status: x.status }));
+}
+
 export type Alert = { level: 'warn' | 'danger'; text: string; href: string };
 
 export async function getAlerts(): Promise<Alert[]> {

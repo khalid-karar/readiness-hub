@@ -7,7 +7,7 @@ import { and, asc, eq, gte } from 'drizzle-orm';
 import { getDb, schema } from '@/lib/db';
 import type { ItemStatus } from '@/lib/db/schema';
 import { computeReadiness, daysUntil } from '@/lib/readiness';
-import { Card, Empty, StatusBadge, Tile } from '@/components/ui';
+import { Card, Empty, StatusBadge } from '@/components/ui';
 import { DomainBars, StatusLegend, StackedStatus, Trend } from '@/components/Charts';
 import { KIND_LABEL, fmtDate } from '@/lib/ui';
 
@@ -38,7 +38,6 @@ export default async function Overview({ slug, engagement }: { slug: string; eng
   const domainRows = [...r.byDomain].filter((d) => d.applicable > 0).sort((a, b) => a.readiness - b.readiness).map((d) => ({
     key: String(d.number), label: `${d.number} – ${d.name}`, value: d.readiness, approved: d.approvedPct, applicable: d.applicable, href: t(`&domain=${d.number}`),
   }));
-  const certTone = r.certificates.expired ? 'bad' : r.certificates.expiring90 ? 'warn' : 'default';
 
   const ep = await getEngagementPlan(engagement.id);
   const verdicts = await latestVerdicts(engagement.id);
@@ -47,46 +46,62 @@ export default async function Overview({ slug, engagement }: { slug: string; eng
   const slip = ep.available && ep.settings.baseline ? ep.forecast.slipDays : null;
   return (
     <div className="space-y-4">
-      {ep.available && (
-        <Link href={`${base}?tab=plan`} className={`block rounded-md px-3 py-2 text-sm ring-1 ${slip !== null && slip > 0 ? 'bg-red-50 font-medium text-red-800 ring-red-200' : 'bg-white text-slate-700 ring-slate-200'}`}>
-          {slip === null ? <>No baseline locked yet. Forecast finish {fmtDate(ep.forecast.finish)}. Open the Plan tab to choose vendors and lock the promised date.</>
-            : slip > 0 ? <>Behind the promised date by {slip} day{slip === 1 ? '' : 's'}: forecast {fmtDate(ep.forecast.finish)}. {ep.forecast.late.length} step(s) past their date.</>
-            : <>On track: forecast finish {fmtDate(ep.forecast.finish)}{slip < 0 ? `, ${-slip} days ahead of the promised date` : ', on the promised date'}.</>}
-        </Link>
-      )}
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
-        <Tile label="Readiness" value={`${r.readiness}%`} sub="weighted" href={t('')} />
-        <Tile label="Approved" value={`${r.approvedPct}%`} sub={`${r.counts.APPROVED} of ${r.applicable}`} tone="good" href={t('&status=APPROVED')} />
-        <Tile label="Applicable items" value={r.applicable} sub={`${r.counts.NOT_APPLICABLE} not applicable`} href={t('')} />
-        <Tile label="Overdue" value={overdue} tone={overdue ? 'bad' : 'default'} href={t('&overdue=1')} />
-        <Tile label="Ready for review" value={r.counts.READY_FOR_REVIEW} sub="awaiting our sign-off" tone={r.counts.READY_FOR_REVIEW ? 'warn' : 'default'} href={t('&status=READY_FOR_REVIEW')} />
-        <Tile label="Certificates ≤ 90 days" value={r.certificates.expiring90 + r.certificates.expired} sub={`${r.certificates.expired} expired`} tone={certTone} href={t('&kind=CERTIFICATE')} />
-        <Tile label="Days to audit" value={dA === null ? '—' : dA < 0 ? 'passed' : dA} sub={fmtDate(engagement.auditDate)} />
-      </div>
-      <div className="grid gap-4 xl:grid-cols-5">
-        <Card title="Readiness by domain (weakest first)" className="xl:col-span-3"><DomainBars rows={domainRows} /></Card>
-        <div className="space-y-4 xl:col-span-2">
-          <Card title="Status by type">
-            <div className="space-y-3">
-              {(['DOCUMENT', 'CERTIFICATE', 'TECH_EVIDENCE'] as const).map((k) => (
-                <StackedStatus key={k} title={KIND_LABEL[k]} counts={r.byKind[k].counts} hrefFor={(s: ItemStatus) => t(`&kind=${k}&status=${s}`)} />
-              ))}
-              <StatusLegend />
-            </div>
-          </Card>
-          <Card title="Readiness trend (90 days)"><Trend points={snaps.map((s) => ({ date: s.date, readiness: s.readiness, approved: s.approvedPct }))} /></Card>
-        </div>
-      </div>
-      <Card title="Auditor view (approved by a second reviewer and passed AI review)">
-        <div className="flex flex-wrap items-start gap-6">
-          <div><div className={`text-3xl font-semibold ${arTone}`}>{ar.score}%</div><div className={`text-sm font-medium ${arTone}`}>{ar.label}</div><div className="text-xs text-slate-500">of {ar.applicable} applicable items are audit-proof</div></div>
-          <div className="text-sm"><div>AI pass: <b>{ar.pass}</b></div><div>Partial: <b>{ar.partial}</b></div><div>Fail: <b className={ar.fail ? 'text-red-700' : ''}>{ar.fail}</b></div><div className="text-slate-500">Not reviewed: {ar.unreviewed}</div></div>
-          <div className="min-w-[16rem] flex-1">
-            <div className="mb-1 text-xs font-semibold uppercase text-slate-500">Major findings an auditor would raise ({ar.majors.length})</div>
-            {ar.majors.length === 0 ? <p className="text-sm text-green-700">None.</p> : <ul className="space-y-0.5 text-sm">{ar.majors.slice(0, 8).map((m) => <li key={m.id}><Link className="hover:underline" href={`${base}?tab=tracker&item=${m.id}`}>{m.title}</Link> <span className="text-xs text-slate-500">{m.verdict === 'FAIL' ? '· AI review failed' : '· certificate not yet audit-proof'}</span></li>)}{ar.majors.length > 8 && <li className="text-xs text-slate-500">and {ar.majors.length - 8} more</li>}</ul>}
+      <Card>
+        <div className="grid gap-5 lg:grid-cols-3">
+          <div>
+            <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">Audit-proof</div>
+            <div className={`text-5xl font-semibold ${arTone}`}>{ar.score}%</div>
+            <div className={`text-sm font-medium ${arTone}`}>{ar.label}</div>
+            <p className="mt-1 text-xs text-slate-500">{ar.applicable - Math.round((ar.score / 100) * ar.applicable)} of {ar.applicable} applicable items still need approval and a passing AI review. <Link className="underline" href={t('')}>See what is left</Link></p>
+          </div>
+          <div>
+            <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">Schedule</div>
+            {ep.available ? (
+              <Link href={`${base}?tab=plan`} className="block">
+                <div className="text-2xl font-semibold text-navy">{fmtDate(ep.forecast.finish)}</div>
+                <div className="text-xs text-slate-500">forecast finish{slip !== null ? ` · promised ${fmtDate(new Date(ep.settings.baseline!.finish))}` : ''}</div>
+                <div className={`mt-1 text-sm font-medium ${slip !== null && slip > 0 ? 'text-red-700' : slip === null ? 'text-amber-700' : 'text-green-700'}`}>
+                  {slip === null ? 'No baseline locked yet. Open the Plan tab to lock the promised date.' : slip > 0 ? `Behind by ${slip} day${slip === 1 ? '' : 's'}; ${ep.forecast.late.length} step(s) past their date` : slip < 0 ? `${-slip} days ahead of the promise` : 'On time'}
+                </div>
+              </Link>
+            ) : <p className="text-sm text-slate-500">No plan for this framework yet.</p>}
+            <div className="mt-2 text-xs text-slate-500">{dA === null ? 'No audit date set' : dA < 0 ? 'Audit date has passed' : `${dA} days to the external audit (${fmtDate(engagement.auditDate)})`}</div>
+          </div>
+          <div>
+            <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">What is blocking</div>
+            <ul className="mt-1 space-y-1 text-sm">
+              <li><Link className={`hover:underline ${overdue ? 'font-medium text-red-700' : 'text-slate-500'}`} href={t('&overdue=1')}>{overdue} overdue item{overdue === 1 ? '' : 's'}</Link></li>
+              <li><Link className={`hover:underline ${r.counts.READY_FOR_REVIEW ? 'font-medium text-amber-700' : 'text-slate-500'}`} href={t('&status=READY_FOR_REVIEW')}>{r.counts.READY_FOR_REVIEW} waiting for a second approval</Link></li>
+              <li><Link className={`hover:underline ${ar.fail ? 'font-medium text-red-700' : 'text-slate-500'}`} href={t('')}>{ar.fail} failed the AI review</Link></li>
+              <li><Link className={`hover:underline ${r.certificates.expiring90 + r.certificates.expired ? 'font-medium text-amber-700' : 'text-slate-500'}`} href={t('&kind=CERTIFICATE')}>{r.certificates.expiring90 + r.certificates.expired} certificate(s) expired or expiring soon</Link></li>
+            </ul>
           </div>
         </div>
+        {ar.majors.length > 0 && (
+          <details className="mt-4 border-t border-slate-100 pt-3 text-sm">
+            <summary className="cursor-pointer text-slate-600">Findings an auditor would raise ({ar.majors.length})</summary>
+            <ul className="mt-2 space-y-0.5">{ar.majors.slice(0, 12).map((m) => <li key={m.id}><Link className="hover:underline" href={`${base}?tab=tracker&item=${m.id}`}>{m.title}</Link> <span className="text-xs text-slate-500">{m.verdict === 'FAIL' ? '· AI review failed' : '· certificate not yet audit-proof'}</span></li>)}{ar.majors.length > 12 && <li className="text-xs text-slate-500">and {ar.majors.length - 12} more</li>}</ul>
+          </details>
+        )}
+        <p className="mt-3 text-xs text-slate-500">Progress counts work done by status ({r.readiness}%, weighted) and {r.approvedPct}% is approved. Audit-proof is the strict number: approved by a second person and passed the AI review.</p>
       </Card>
+      <details className="rounded-lg border border-slate-200 bg-white" aria-label="Breakdown">
+        <summary className="cursor-pointer px-4 py-2.5 text-sm font-semibold text-navy">Breakdown by domain, type and trend</summary>
+        <div className="grid gap-4 p-4 pt-0 xl:grid-cols-5">
+          <Card title="Progress by domain (weakest first)" className="xl:col-span-3"><DomainBars rows={domainRows} /></Card>
+          <div className="space-y-4 xl:col-span-2">
+            <Card title="Status by type">
+              <div className="space-y-3">
+                {(['DOCUMENT', 'CERTIFICATE', 'TECH_EVIDENCE'] as const).map((k) => (
+                  <StackedStatus key={k} title={KIND_LABEL[k]} counts={r.byKind[k].counts} hrefFor={(st: ItemStatus) => t(`&kind=${k}&status=${st}`)} />
+                ))}
+                <StatusLegend />
+              </div>
+            </Card>
+            <Card title="Progress trend (90 days)"><Trend points={snaps.map((x) => ({ date: x.date, readiness: x.readiness, approved: x.approvedPct }))} /></Card>
+          </div>
+        </div>
+      </details>
       <div className="grid gap-4 lg:grid-cols-3">
         <Card title="Top gaps">
           {gaps.length === 0 ? <Empty>No open gaps recorded. Add a “Gap / action” on an item to see it here.</Empty> : (

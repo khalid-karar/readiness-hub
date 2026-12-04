@@ -150,3 +150,15 @@ export async function slippingEngagements(minDays = 1) {
   }
   return out.sort((a, b) => b.slipDays - a.slipDays);
 }
+
+/** Forecast finish and slip for each open engagement, keyed by engagement id (for the Home table). */
+export async function scheduleSummaries(): Promise<Map<string, { finish: Date; slipDays: number; baselined: boolean }>> {
+  const rows = await getDb().select({ id: schema.engagements.id }).from(schema.engagements)
+    .where(inArray(schema.engagements.status, ['PLANNING', 'ACTIVE', 'AUDIT_SCHEDULED']));
+  const out = new Map<string, { finish: Date; slipDays: number; baselined: boolean }>();
+  for (const r of rows) {
+    const ep = await getEngagementPlan(r.id);
+    if (ep.available) out.set(r.id, { finish: ep.forecast.finish, slipDays: ep.forecast.slipDays, baselined: !!ep.settings.baseline });
+  }
+  return out;
+}

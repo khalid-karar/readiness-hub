@@ -23,7 +23,7 @@ test('wrong code is rejected, correct code signs in', async ({ page }) => {
   await expect(page.getByText('That code is not valid')).toBeVisible();
   await page.getByLabel('6-digit code').fill(good);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page.getByRole('heading', { name: 'Portfolio' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Today' })).toBeVisible();
 });
 
 test('unknown emails get the same screen and no code', async ({ page }) => {
@@ -50,13 +50,12 @@ test('create a client and an engagement, then work the tracker', async ({ page }
   await page.getByLabel(/no operational technology/).check();
   await page.getByRole('button', { name: 'Create engagement' }).click();
 
-  // Overview dashboard: tiles and domain chart are visible without scrolling.
-  await expect(page.getByText('Readiness by domain (weakest first)')).toBeVisible();
-  await expect(page.getByText('Applicable items', { exact: true })).toBeVisible();
+  // Overview: one headline number, the schedule and what is blocking come first; the domain chart is behind a toggle.
+  await expect(page.getByText('Audit-proof', { exact: true })).toBeVisible();
+  await expect(page.getByText('What is blocking')).toBeVisible();
+  await page.getByText('Breakdown by domain, type and trend').click();
   const chart = page.getByLabel('Readiness by domain, weakest first');
   await expect(chart.getByRole('link')).toHaveCount(21);
-  const box = await chart.boundingBox();
-  expect(box!.y).toBeLessThan(900);
 
   // Tracker
   await page.getByRole('link', { name: 'Tracker' }).click();
