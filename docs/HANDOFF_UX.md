@@ -7,7 +7,7 @@ Order of work, one commit per step. Run `pnpm lint && pnpm typecheck && pnpm tes
 2. ISO items SUP-01..03 are now real tracker items (`ensureLibraryItems` in `lib/library/index.ts`, called from `createEngagement`; `libraryEntryForItem` and `itemsByRef` map them by ref). Tests updated to 111 items. Backfill for existing engagements: `pnpm backfill:items` (run it against Neon after deploy).
 
 ## In progress (uncommitted files, not yet wired up or typechecked)
-3. **New engagement wizard.**
+3. **New engagement wizard (DONE, committed).**
    - `lib/services/onboarding.ts`: `startEngagement` (done).
    - `startEngagementAction` and `confirmStartAction` added to `app/(app)/actions.ts`.
    - `components/EngagementWizard.tsx` (4 steps, client component).

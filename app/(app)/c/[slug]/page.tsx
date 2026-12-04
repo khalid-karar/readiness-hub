@@ -52,7 +52,7 @@ export default async function ClientPage({ params, searchParams }: { params: Pro
         {cards.length === 0 && <Card><Empty>No engagement yet. Start one below.</Empty></Card>}
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card title="Start an engagement">
+        <Card title="Start an engagement" action={<Link href={`/engagements/new?client=${client.id}`} className="text-sm underline">Guided setup (recommended)</Link>}>
           <form action={createEngagementAction} className="grid gap-3 sm:grid-cols-2">
             <input type="hidden" name="clientId" value={client.id} /><input type="hidden" name="returnTo" value={back} />
             <div><label className={label} htmlFor="frameworkId">Framework</label>

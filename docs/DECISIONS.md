@@ -30,3 +30,9 @@
 - 2026-12-05: AI evidence review (`lib/ai/review.ts`): extracts text from PDF (unpdf), DOCX (mammoth), XLSX (exceljs) and text files in memory, sends it with the library standard to OCI Generative AI, stores verdict and findings (short quotes only) in `ai_reviews`. Images and scanned PDFs are flagged for human review. The model can never produce a PASS while a criterion is unconfirmed. Advice only: approval stays human. File contents are never logged; the audit log records only the verdict and file count.
 - 2026-12-05: Auditor view (`auditorRating` in lib/readiness.ts): an item is audit-proof only when Approved by a second reviewer AND its latest AI review is PASS; certificates that are not audit-proof and AI FAILs are listed as major findings.
 - 2026-12-05: `STORAGE_DRIVER=netlify` stores evidence in Netlify Blobs so the Netlify preview can accept uploads without S3 credentials. Preview only: Oracle production keeps `STORAGE_DRIVER=s3` (OCI Object Storage, Riyadh). Use fake client data on the preview.
+
+## 2026-12-05: Guided engagement wizard
+- Decision: new engagements start from `/engagements/new` (client, dates, scope, track and vendors), then a preview tab (`?tab=start`) that locks the baseline and sets due dates. The older client and engagement forms stay as a fallback.
+- "No in-house software development" marks controls 16.1–16.7 Not Applicable with a recorded reason; 16.8 (mobile code) still applies.
+- ISO 27001 support items SUP-01..03 are real tracker items (111 per engagement). Existing engagements are backfilled with `pnpm backfill:items`.
+- Reason: starting a client took three tabs and it was easy to skip dates or the baseline.

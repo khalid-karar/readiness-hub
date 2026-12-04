@@ -110,10 +110,10 @@ export default function EngagementWizard({ clients, frameworks, options, presele
       </section>
 
       <div className="flex gap-2 border-t border-slate-200 pt-4">
-        {step > 0 && <button type="button" className={btnGhost} onClick={() => setStep((s) => s - 1)}>Back</button>}
+        {step > 0 && <button key="back" type="button" className={btnGhost} onClick={() => setStep((s) => s - 1)}>Back</button>}
         {step < STEPS.length - 1
-          ? <button type="button" className={btn} onClick={next}>Next</button>
-          : <button className={btn} disabled={pending}>{pending ? 'Creating…' : 'Create and preview the plan'}</button>}
+          ? <button key="next" type="button" className={btn} onClick={next}>Next</button>
+          : <button key="create" type="submit" className={btn} disabled={pending}>{pending ? 'Creating…' : 'Create and preview the plan'}</button>}
       </div>
     </form>
   );
