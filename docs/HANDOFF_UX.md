@@ -18,7 +18,7 @@ Order of work, one commit per step. Run `pnpm lint && pnpm typecheck && pnpm tes
      - Record decisions in `docs/DECISIONS.md` (noDevelopment scope = domain 16 refs starting "16.1").
 
 ## To do
-4. **Item step bar** in `_parts/ItemDrawer.tsx`: Evidence, Checklist, Ready, Approve, with one main button that changes per step. It appears only when `checkGates` allows it. Move the status dropdown under "Advanced".
+4. **Item step bar (DONE)** in `_parts/ItemDrawer.tsx`: Evidence, Checklist, Ready, Approve, with one main button that changes per step. It appears only when `checkGates` allows it. Move the status dropdown under "Advanced".
 5. **Home becomes "Today"** (`app/(app)/page.tsx`): waiting for my approval, overdue items, clients behind baseline (`slippingEngagements()`), then the client list with forecast finish and slip. Remove "My queue" (it duplicates Tasks).
 6. **Overview** (`_parts/Overview.tsx`): one headline "Audit-proof X%" (`auditorRating`) plus the forecast vs. promised date and the top blockers. Move the domain chart and trend lower or behind a toggle.
 7. **Menu split** in `app/(app)/layout.tsx`: daily (Home, Clients, Tasks, Documents) on top, a "Setup" group below (Frameworks, Admins, Vendors, AI settings, Audit log).

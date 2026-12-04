@@ -113,6 +113,11 @@ test('item drawer: edit, keyboard, evidence upload with validation', async ({ pa
   expect(res.ok()).toBeTruthy();
   expect((await res.body()).subarray(0, 5).toString()).toBe('%PDF-');
 
+  // Step bar: evidence is attached, so the next blocker is the checklist (if the item has one) and the button explains it.
+  const steps = drawer.getByLabel('Progress of this item');
+  await expect(steps).toContainText('Evidence');
+  await expect(steps.getByRole('button', { name: 'Mark ready for review' })).toBeVisible();
+
   // Keyboard: j opens the next item, Escape closes the drawer
   const url = page.url();
   await page.locator('body').click({ position: { x: 5, y: 5 } });
