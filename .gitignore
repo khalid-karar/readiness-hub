@@ -7,3 +7,6 @@ node_modules
 test-results
 playwright-report
 .neon
+.dev-outbox
+.dev-storage
+.e2e-storage

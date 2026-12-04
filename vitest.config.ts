@@ -17,6 +17,7 @@ export default defineConfig({
       SMTP_FROM: 'Test <test@example.com>',
       STORAGE_DRIVER: 'local',
       LOCAL_STORAGE_DIR: '.test-storage',
+      SETTINGS_KEY: 'test-settings-key-0123456789abcdefghij',
     },
   },
 });

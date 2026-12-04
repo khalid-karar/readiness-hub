@@ -14,6 +14,8 @@ const nav = [
   { href: '/tasks', label: 'Tasks' },
   { href: '/frameworks', label: 'Frameworks' },
   { href: '/admin/users', label: 'Admins' },
+  { href: '/admin/vendors', label: 'Vendors' },
+  { href: '/admin/ai', label: 'AI settings' },
   { href: '/admin/audit', label: 'Audit log' },
 ];
 

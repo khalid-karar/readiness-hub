@@ -95,3 +95,27 @@ export function daysUntil(date: Date | null | undefined, now: Date = new Date())
   if (!date) return null;
   return Math.ceil((date.getTime() - now.getTime()) / 86_400_000);
 }
+
+/* ---------- Auditor view ---------- */
+
+export type AuditorItem = { id: string; title: string; status: ItemStatus; kind: ItemKind; verdict: string | null };
+export type AuditorRating = {
+  score: number;                 // % of applicable items that would survive an auditor today
+  label: 'Audit-ready' | 'Nearly ready' | 'Significant gaps' | 'Not ready';
+  pass: number; partial: number; fail: number; unreviewed: number; applicable: number;
+  majors: AuditorItem[];         // items an auditor would raise as major findings
+};
+
+/**
+ * An item counts as audit-proof only when it is Approved by our second reviewer AND its latest AI review passed.
+ * Major findings: any certificate not audit-proof, and any item whose latest AI verdict is FAIL.
+ */
+export function auditorRating(items: AuditorItem[]): AuditorRating {
+  const app = items.filter((i) => i.status !== 'NOT_APPLICABLE');
+  const count = (v: string) => app.filter((i) => i.verdict === v).length;
+  const proof = app.filter((i) => i.status === 'APPROVED' && i.verdict === 'PASS').length;
+  const score = app.length ? Math.round((proof / app.length) * 100) : 0;
+  const majors = app.filter((i) => i.verdict === 'FAIL' || (i.kind === 'CERTIFICATE' && !(i.status === 'APPROVED' && i.verdict === 'PASS')));
+  const label = score >= 95 && majors.length === 0 ? 'Audit-ready' : score >= 80 ? 'Nearly ready' : score >= 50 ? 'Significant gaps' : 'Not ready';
+  return { score, label, pass: count('PASS'), partial: count('PARTIAL'), fail: count('FAIL'), unreviewed: app.filter((i) => !i.verdict || i.verdict === 'ERROR').length, applicable: app.length, majors };
+}

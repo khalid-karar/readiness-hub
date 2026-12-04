@@ -20,6 +20,7 @@ const schema = z.object({
   S3_SECRET_ACCESS_KEY: z.string().optional(),
   S3_BUCKET_EVIDENCE: z.string().default('rh-evidence'),
   S3_BUCKET_BACKUPS: z.string().default('rh-backups'),
+  SETTINGS_KEY: z.string().min(32).optional(), // encrypts stored secrets such as the AI API key
 }).superRefine((v, ctx) => {
   if (v.EMAIL_DRIVER === 'smtp' && !v.SMTP_HOST) ctx.addIssue({ code: 'custom', path: ['SMTP_HOST'], message: 'required when EMAIL_DRIVER=smtp' });
   if (v.STORAGE_DRIVER === 's3') {

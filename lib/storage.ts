@@ -51,3 +51,11 @@ export async function getDownload(key: string, fileName: string, mime: string): 
   );
   return { kind: 'redirect', url };
 }
+
+/** Reads an object's bytes (server-side only, e.g. for the AI evidence reviewer). Never log the result. */
+export async function getObjectBytes(key: string): Promise<Buffer> {
+  const env = getEnv();
+  if (env.STORAGE_DRIVER === 'local') return readFile(localPath(key));
+  const res = await client().send(new GetObjectCommand({ Bucket: env.S3_BUCKET_EVIDENCE, Key: key }));
+  return Buffer.from(await res.Body!.transformToByteArray());
+}

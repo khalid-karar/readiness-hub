@@ -12,12 +12,17 @@ import { audit } from '@/lib/audit';
 import { createAdmin, deactivateAdmin, reactivateAdmin } from '@/lib/admins';
 import { addContact, createClient, setClientStatus, togglePin } from '@/lib/services/clients';
 import { createEngagement } from '@/lib/services/engagements';
-import { bulkUpdateItems, updateItem } from '@/lib/services/items';
+import { bulkUpdateItems, setItemCheck, updateItem } from '@/lib/services/items';
 import { createTask, setTaskStatus } from '@/lib/services/tasks';
 import { linkEvidence, setDocumentStatus, unlinkEvidence } from '@/lib/services/documents';
 import { parseFrameworkXlsx } from '@/lib/import/framework-xlsx';
 import { commitFramework } from '@/lib/import/commit';
 import { buildSearchText } from '@/lib/search-text';
+import { saveAiSettings, testAiConnection } from '@/lib/services/ai-settings';
+import { createVendor, setVendorActive, setVendorServiceActive, upsertVendorService } from '@/lib/services/vendors';
+import { applyPlanDueDates, lockBaseline, savePlanSettings } from '@/lib/services/engagement-plan';
+import { VENDOR_SERVICES } from '@/lib/library/schema';
+import { reviewItemEvidence } from '@/lib/ai/review';
 
 /** Only same-site relative paths are allowed as redirect targets. */
 async function safeReturn(raw: FormDataEntryValue | null, fallback = '/'): Promise<string> {
@@ -67,6 +72,79 @@ export async function reactivateAdminAction(formData: FormData): Promise<void> {
   const me = await guard();
   await reactivateAdmin(me.id, String(formData.get('id') ?? ''), await clientIp());
   redirect('/admin/users');
+}
+
+/* ---------- AI settings ---------- */
+export async function saveAiSettingsAction(formData: FormData): Promise<void> {
+  const me = await guard();
+  const res = await saveAiSettings(me.id, {
+    region: String(formData.get('region') ?? ''), model: String(formData.get('model') ?? ''),
+    projectId: String(formData.get('projectId') ?? ''), apiKey: String(formData.get('apiKey') ?? ''),
+  }, await clientIp());
+  revalidatePath('/admin/ai');
+  redirect(withFlash('/admin/ai', res.ok ? 'Settings saved. Run a connection test.' : res.error ?? 'Could not save.'));
+}
+export async function testAiConnectionAction(): Promise<void> {
+  const me = await guard();
+  await testAiConnection(me.id, await clientIp());
+  revalidatePath('/admin/ai');
+  redirect('/admin/ai');
+}
+
+/* ---------- vendors ---------- */
+const f = (fd: FormData, k: string) => String(fd.get(k) ?? '');
+export async function createVendorAction(fd: FormData): Promise<void> {
+  const me = await guard();
+  const r = await createVendor(me.id, { name: f(fd, 'name'), contactName: f(fd, 'contactName'), email: f(fd, 'email'), phone: f(fd, 'phone'), notes: f(fd, 'notes') }, await clientIp());
+  redirect(withFlash('/admin/vendors', r.ok ? 'Vendor added. Now add the services it delivers.' : r.error ?? 'Could not add vendor.'));
+}
+export async function setVendorActiveAction(fd: FormData): Promise<void> {
+  const me = await guard();
+  await setVendorActive(me.id, f(fd, 'vendorId'), f(fd, 'active') === '1', await clientIp());
+  redirect('/admin/vendors');
+}
+export async function saveVendorServiceAction(fd: FormData): Promise<void> {
+  const me = await guard();
+  const r = await upsertVendorService(me.id, { vendorId: f(fd, 'vendorId'), service: f(fd, 'service'), standardDays: f(fd, 'standardDays'), fastDays: f(fd, 'fastDays'), notes: f(fd, 'notes') }, await clientIp());
+  redirect(withFlash('/admin/vendors', r.ok ? 'Service saved. Plans using this vendor now use the new timing.' : r.error ?? 'Could not save service.'));
+}
+export async function setVendorServiceActiveAction(fd: FormData): Promise<void> {
+  const me = await guard();
+  await setVendorServiceActive(me.id, f(fd, 'vendorServiceId'), f(fd, 'active') === '1', await clientIp());
+  redirect('/admin/vendors');
+}
+
+/* ---------- engagement plan ---------- */
+export async function savePlanAction(fd: FormData): Promise<void> {
+  const me = await guard();
+  const back = await safeReturn(fd.get('returnTo'));
+  const vendors = Object.fromEntries(VENDOR_SERVICES.map((s) => [s, f(fd, `vendor_${s}`)]));
+  const r = await savePlanSettings(me.id, f(fd, 'engagementId'), { track: f(fd, 'track'), isoOperatingDays: f(fd, 'isoOperatingDays'), isoConfirmation: f(fd, 'isoConfirmation'), vendors }, await clientIp());
+  revalidatePath(back.split('?')[0]!);
+  redirect(withFlash(back, r.ok ? 'Plan updated.' : r.error ?? 'Could not save plan.'));
+}
+export async function applyPlanDatesAction(fd: FormData): Promise<void> {
+  const me = await guard();
+  const back = await safeReturn(fd.get('returnTo'));
+  const r = await applyPlanDueDates(me.id, f(fd, 'engagementId'), await clientIp());
+  revalidatePath(back.split('?')[0]!);
+  redirect(withFlash(back, r.ok ? `Due dates set on ${r.updated} item(s).` : r.error ?? 'Could not apply dates.'));
+}
+
+export async function lockBaselineAction(fd: FormData): Promise<void> {
+  const me = await guard();
+  const back = await safeReturn(fd.get('returnTo'));
+  const r = await lockBaseline(me.id, f(fd, 'engagementId'), f(fd, 'reason'), await clientIp());
+  revalidatePath(back.split('?')[0]!);
+  redirect(withFlash(back, r.ok ? 'Baseline locked. Slip is now measured against it.' : r.error ?? 'Could not lock baseline.'));
+}
+
+/* ---------- AI evidence review ---------- */
+export async function runAiReviewAction(fd: FormData): Promise<void> {
+  const me = await guard();
+  const back = await safeReturn(fd.get('returnTo'));
+  const r = await reviewItemEvidence(me.id, f(fd, 'itemId'), await clientIp());
+  redirect(withFlash(back, r.ok ? `AI review done: ${r.verdict}. A person still approves.` : r.error ?? 'AI review failed.'));
 }
 
 /* ---------- clients ---------- */
@@ -135,13 +213,20 @@ export async function updateEngagementAction(formData: FormData): Promise<void> 
 }
 
 /* ---------- items ---------- */
-export async function setItemStatusAction(itemId: string, status: string, returnTo: string): Promise<{ ok: boolean }> {
+export async function setItemStatusAction(itemId: string, status: string, returnTo: string): Promise<{ ok: boolean; error?: string }> {
   const me = await guard();
   const parsed = z.enum(ITEM_STATUSES).safeParse(status);
   if (!parsed.success) return { ok: false };
   const res = await updateItem(me.id, itemId, { status: parsed.data }, await clientIp());
   revalidatePath((await safeReturn(returnTo)).split('?')[0], 'layout');
-  return { ok: res.ok };
+  return { ok: res.ok, error: res.error };
+}
+
+export async function setItemCheckAction(itemId: string, criterion: number, checked: boolean): Promise<{ ok: boolean; error?: string }> {
+  const me = await guard();
+  const p = z.object({ itemId: z.string().min(1), criterion: z.number().int().min(0).max(50), checked: z.boolean() }).safeParse({ itemId, criterion, checked });
+  if (!p.success) return { ok: false, error: 'Invalid input' };
+  return setItemCheck(me.id, p.data.itemId, p.data.criterion, p.data.checked, await clientIp());
 }
 
 export async function updateItemAction(formData: FormData): Promise<void> {

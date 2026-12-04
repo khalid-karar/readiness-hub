@@ -9,6 +9,7 @@ export default function EngagementTabs({ base, engagementId }: { base: string; e
     <nav className="flex gap-1" aria-label="Engagement sections">
       <Link href={`${base}?tab=overview`} className={cls('overview')}>Overview</Link>
       <Link href={`${base}?tab=tracker`} className={cls('tracker')}>Tracker</Link>
+      <Link href={`${base}?tab=plan`} className={cls('plan')}>Plan</Link>
       <Link href={`${base}?tab=settings`} className={cls('settings')}>Settings</Link>
       <span className="ml-auto flex gap-3 text-sm">
         <Link href={`/report/${engagementId}`} className="text-slate-600 underline">Report</Link>

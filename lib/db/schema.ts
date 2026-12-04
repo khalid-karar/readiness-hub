@@ -164,6 +164,10 @@ export const items = pgTable('items', {
   system: text('system'),
   companyNameVisible: boolean('company_name_visible'),
   evidenceDateVisible: boolean('evidence_date_visible'),
+  readyById: text('ready_by_id'),           // who marked it Ready for review (the approver must be someone else)
+  readyAt: ts('ready_at'),
+  approvedById: text('approved_by_id'),
+  approvedAt: ts('approved_at'),
   searchText: text('search_text').notNull().default(''),
   sortOrder: integer('sort_order').notNull(),
   createdAt: createdAt(),
@@ -280,3 +284,78 @@ export const savedViews = pgTable('saved_views', {
   href: text('href').notNull(),
   createdAt: createdAt(),
 });
+
+/** Key/value app settings. Secrets are stored AES-256-GCM encrypted in secretEnc, never in value. */
+export const appSettings = pgTable('app_settings', {
+  key: text('key').primaryKey(),
+  value: jsonb('value').notNull(),
+  secretEnc: text('secret_enc'),
+  updatedById: text('updated_by_id'),
+  updatedAt: ts('updated_at').notNull().defaultNow(),
+});
+
+/** Contracted vendors (certification bodies, auditors, testers, MSSPs). */
+export const vendors = pgTable('vendors', {
+  id: id(),
+  name: text('name').notNull().unique(),
+  contactName: text('contact_name'),
+  email: text('email'),
+  phone: text('phone'),
+  notes: text('notes'),
+  isActive: boolean('is_active').notNull().default(true),
+  createdAt: createdAt(),
+});
+
+/** What a vendor delivers and how long it takes, per track. Service codes come from the requirements library. */
+export const vendorServices = pgTable('vendor_services', {
+  id: id(),
+  vendorId: text('vendor_id').notNull().references(() => vendors.id),
+  service: text('service').notNull(),
+  standardDays: integer('standard_days').notNull(),
+  fastDays: integer('fast_days').notNull(),
+  notes: text('notes'),
+  isActive: boolean('is_active').notNull().default(true),
+  updatedAt: ts('updated_at').notNull().defaultNow(),
+}, (t) => [uniqueIndex('vendor_service_unique').on(t.vendorId, t.service)]);
+
+/** Per-engagement plan settings: track and the ISO running period confirmed by the certification body. */
+export const engagementPlans = pgTable('engagement_plans', {
+  engagementId: text('engagement_id').primaryKey().references(() => engagements.id),
+  track: text('track').notNull().default('STANDARD'),
+  isoOperatingDays: integer('iso_operating_days'),
+  isoConfirmation: text('iso_confirmation'),
+  /** Locked plan: { finish: ISO date, ends: { [ref]: ISO date } }. Forecast slip is measured against it. */
+  baseline: jsonb('baseline'),
+  baselineAt: ts('baseline_at'),
+  baselineById: text('baseline_by_id'),
+  updatedAt: ts('updated_at').notNull().defaultNow(),
+});
+
+/** Which vendor delivers each service for an engagement. */
+export const engagementVendors = pgTable('engagement_vendors', {
+  engagementId: text('engagement_id').notNull().references(() => engagements.id),
+  service: text('service').notNull(),
+  vendorServiceId: text('vendor_service_id').notNull().references(() => vendorServices.id),
+}, (t) => [primaryKey({ columns: [t.engagementId, t.service] })]);
+
+/** Acceptance criteria ticked by our team for an item (index into the library entry's acceptance list). */
+export const itemChecks = pgTable('item_checks', {
+  itemId: text('item_id').notNull().references(() => items.id),
+  criterion: integer('criterion').notNull(),
+  checkedById: text('checked_by_id').notNull(),
+  checkedAt: ts('checked_at').notNull().defaultNow(),
+}, (t) => [primaryKey({ columns: [t.itemId, t.criterion] })]);
+
+/** AI auditor review of an item's evidence. Advisory only: a person still approves. */
+export const aiReviews = pgTable('ai_reviews', {
+  id: id(),
+  itemId: text('item_id').notNull().references(() => items.id),
+  engagementId: text('engagement_id').notNull().references(() => engagements.id),
+  verdict: text('verdict').notNull(),           // PASS | PARTIAL | FAIL | ERROR
+  summary: text('summary').notNull(),
+  findings: jsonb('findings').notNull(),         // { criteria: [...], checks: [...], redFlags: [...] }
+  documentVersionIds: jsonb('document_version_ids').notNull(),
+  model: text('model').notNull(),
+  createdById: text('created_by_id').notNull(),
+  createdAt: createdAt(),
+}, (t) => [index('ai_review_item_idx').on(t.itemId, t.createdAt)]);
