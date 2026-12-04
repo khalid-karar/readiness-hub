@@ -9,6 +9,7 @@ import { KIND_LABEL, SCOPE_LABEL, STATUS_LABEL, fmtDate, withParams } from '@/li
 import { Flash, Progress, btn, btnGhost, input } from '@/components/ui';
 import StatusSelect from '@/components/StatusSelect';
 import FocusSlash from '@/components/FocusSlash';
+import { certPrereqs } from '@/lib/cert-prereqs';
 import { bulkItemsAction, saveViewAction } from '@/app/(app)/actions';
 import ItemDrawer from './ItemDrawer';
 
@@ -27,15 +28,17 @@ export default async function Tracker({ slug, client, engagement, sp }: { slug: 
   ]);
   const evMap = new Map(evCounts.map((e) => [e.itemId, e.n]));
 
-  const f = { status: one(sp.status), kind: one(sp.kind), scope: one(sp.scope), domain: one(sp.domain), assignee: one(sp.assignee), q: one(sp.q), overdue: one(sp.overdue), ev: one(sp.ev), appr: one(sp.appr) };
+  const f = { status: one(sp.status), kind: one(sp.kind), scope: one(sp.scope), domain: one(sp.domain), assignee: one(sp.assignee), q: one(sp.q), overdue: one(sp.overdue), blocked: one(sp.blocked), ev: one(sp.ev), appr: one(sp.appr) };
   const now = Date.now();
   const q = normalize(f.q);
+  const blockedIds = new Set(all.filter((i) => i.kind === 'CERTIFICATE' && i.status !== 'APPROVED' && i.status !== 'NOT_APPLICABLE' && (certPrereqs(i, all)?.blockers ?? 0) > 0).map((i) => i.id));
   const rows = all.filter((i) =>
     (!f.status || i.status === f.status) && (!f.kind || i.kind === f.kind) && (!f.scope || i.itScope === f.scope) &&
     (!f.domain || String(i.domainNumber ?? 'none') === f.domain) &&
     (!f.assignee || (f.assignee === 'none' ? !i.assigneeAdminId : i.assigneeAdminId === f.assignee)) &&
     (!q || q.split(' ').every((t) => i.searchText.includes(t))) &&
     (!f.overdue || (i.dueDate && i.dueDate.getTime() < now && i.status !== 'APPROVED' && i.status !== 'NOT_APPLICABLE')) &&
+    (!f.blocked || blockedIds.has(i.id)) &&
     (!f.ev || (f.ev === 'none' ? !evMap.get(i.id) && i.status !== 'NOT_APPLICABLE' : !!evMap.get(i.id))) &&
     (!f.appr || (i.mgmtApprovalRequired && !i.mgmtApprovedAt && i.status !== 'NOT_APPLICABLE')),
   );
@@ -68,11 +71,11 @@ export default async function Tracker({ slug, client, engagement, sp }: { slug: 
           <span className="mr-1 text-xs text-slate-500">Status</span>{ITEM_STATUSES.map((s) => chip(STATUS_LABEL[s], 'status', s))}
           <span className="ml-3 mr-1 text-xs text-slate-500">Type</span>{(['DOCUMENT', 'CERTIFICATE', 'TECH_EVIDENCE'] as const).map((k) => chip(KIND_LABEL[k], 'kind', k))}
           <span className="ml-3 mr-1 text-xs text-slate-500">Quick</span>
-          {chip('Overdue', 'overdue', '1')}{chip('Missing evidence', 'ev', 'none')}{chip('Approval pending', 'appr', '1')}
+          {chip('Overdue', 'overdue', '1')}{chip('Blocked certificates', 'blocked', '1')}{chip('Missing evidence', 'ev', 'none')}{chip('Approval pending', 'appr', '1')}
         </div>
         <form method="get" action={base} className="flex flex-wrap items-center gap-2">
           <input type="hidden" name="tab" value="tracker" />
-          {(['status', 'kind', 'overdue', 'ev', 'appr'] as const).map((k) => f[k] && <input key={k} type="hidden" name={k} value={f[k]} />)}
+          {(['status', 'kind', 'overdue', 'blocked', 'ev', 'appr'] as const).map((k) => f[k] && <input key={k} type="hidden" name={k} value={f[k]} />)}
           <input id="filter-q" name="q" defaultValue={f.q} dir="auto" placeholder="Filter this tracker  ( / )" aria-label="Filter this tracker" className={`${input} !w-64`} />
           <select name="domain" defaultValue={f.domain} aria-label="Domain" className={`${input} !w-56`}><option value="">All domains</option>{domains.map(([n, name]) => <option key={n} value={n}>{n} – {name}</option>)}</select>
           <select name="scope" defaultValue={f.scope} aria-label="IT scope" className={`${input} !w-32`}><option value="">All scopes</option>{Object.entries(SCOPE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
@@ -86,16 +89,17 @@ export default async function Tracker({ slug, client, engagement, sp }: { slug: 
         </form>
       </div>
 
-      <form action={bulkItemsAction}>
+      <form action={bulkItemsAction} className="group">
         <input type="hidden" name="returnTo" value={cur} />
-        <div className="sticky top-[137px] z-10 mb-2 flex flex-wrap items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm">
-          <span className="text-slate-500">Bulk edit selected:</span>
+        <div className="sticky top-[137px] z-10 mb-2 hidden flex-wrap items-center gap-2 rounded-md group-has-[input[name=ids]:checked]:flex border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm">
+          <span className="text-slate-500">Change the ticked items:</span>
           <select name="bulk_status" aria-label="Bulk status" className="rounded border border-slate-300 py-0.5 text-xs"><option value="">Status…</option>{ITEM_STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}</select>
           <select name="bulk_assigneeAdminId" aria-label="Bulk assignee" className="rounded border border-slate-300 py-0.5 text-xs"><option value="">Assignee…</option><option value="__none__">Unassigned</option>{admins.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</select>
           <input type="date" name="bulk_dueDate" aria-label="Bulk due date" className="rounded border border-slate-300 py-0.5 text-xs" />
           <button className={`${btn} !py-0.5 text-xs`}>Apply to selected</button>
         </div>
-        {rows.length === 0 && <p className="py-10 text-center text-sm text-slate-500">No items match these filters.</p>}
+        {rows.length === 0 && <p className="py-10 text-center text-sm text-slate-500">No items match these filters. <Link className="underline" href={`${base}?tab=tracker`}>Clear the filters</Link> to see all {all.length}.</p>}
+        {rows.length > 0 && <p className="mb-2 text-xs text-slate-500">Tick items to change status, assignee or due date for several at once.</p>}
         {[...groups.values()].map((g) => {
           const counts = { NOT_STARTED: 0, IN_PROGRESS: 0, READY_FOR_REVIEW: 0, APPROVED: 0, NOT_APPLICABLE: 0 } as Record<ItemStatus, number>;
           for (const i of g.items) counts[i.status]++;

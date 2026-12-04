@@ -22,7 +22,7 @@ Order of work, one commit per step. Run `pnpm lint && pnpm typecheck && pnpm tes
 5. **Home becomes "Today" (DONE)** (`app/(app)/page.tsx`): waiting for my approval, overdue items, clients behind baseline (`slippingEngagements()`), then the client list with forecast finish and slip. Remove "My queue" (it duplicates Tasks).
 6. **Overview (DONE)** (`_parts/Overview.tsx`): one headline "Audit-proof X%" (`auditorRating`) plus the forecast vs. promised date and the top blockers. Move the domain chart and trend lower or behind a toggle.
 7. **Menu split (DONE)** in `app/(app)/layout.tsx`: daily (Home, Clients, Tasks, Documents) on top, a "Setup" group below (Frameworks, Admins, Vendors, AI settings, Audit log).
-8. **Polish:**
+8. **Polish (mostly DONE: bulk bar appears on ticking, Blocked certificates filter, plain words, empty states; Documents filter collapse not done)**
    - Tracker domain headers on one line with a progress bar.
    - Bulk-edit bar only after ticking items.
    - "Blocked" filter (unfinished prerequisites).
