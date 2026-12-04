@@ -85,13 +85,13 @@ details{margin-top:8px;font-size:13px}summary{cursor:pointer;color:var(--mut)}
 <div class="top"><div><h1>KSIA Level 3 V2 — Requirements Library</h1><p>Review draft ${esc(lib.version)} · the standard every client engagement is measured against · internal use only</p></div></div>
 <main>
 <div class="sum">
-  <div><b>${lib.entries.length}</b>entries written (pilot)</div>
+  <div><b>${lib.entries.length}</b>requirements in the library</div>
   <div><b>${lib.entries.filter((e) => e.kind === 'CERTIFICATE').length} / 10</b>finish-line items</div>
   <div><b>${lib.entries.reduce((s, e) => s + e.acceptance.length, 0)}</b>acceptance criteria</div>
   <div><b>${lib.entries.reduce((s, e) => s + e.effortDays, 0)} d</b>our working days in these entries</div>
   <div><b>${lib.entries.filter((e) => e.performedBy === 'VENDOR').length}</b>pieces needing a contracted vendor</div>
 </div>
 <div class="crit"><b>VIP fast track: ${fastCrit.days} days</b> — ${fastCrit.chain.map(depLink).join(' → ')}.<br><b>Standard track: ${crit.days} days</b> — ${crit.chain.map(depLink).join(' → ')}.
-<br><span class="muted">Counts only entries written so far; the remaining domains can extend it. Our own work is only part of it: client sign-offs, vendor time and record-building make up the rest. Dotted refs are not written yet.</span></div>
+<br><span class="muted">Assumes enough people to run work in parallel and the default vendor days; each engagement's Plan tab recalculates with its chosen vendors. Our own work is only part of it: client sign-offs, vendor time and record-building make up the rest.</span></div>
 ${groups.map(([t, es]) => es.length ? `<h2>${esc(t)}</h2>${es.map(card).join('')}` : '').join('')}
 </main></body></html>`);

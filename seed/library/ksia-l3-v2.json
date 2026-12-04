@@ -1,6 +1,6 @@
 {
   "framework": "KSIA-L3-V2",
-  "version": "0.1.0-pilot",
+  "version": "1.0.0-draft",
   "status": "DRAFT",
   "entries": [
     {
@@ -519,6 +519,2977 @@
       "fast": {
         "waitDays": 2
       }
+    },
+    {
+      "ref": "DOC-12",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 5,
+      "questionRef": "5.1–5.4",
+      "title": "Annual Cybersecurity Awareness Plan",
+      "sourceRequirement": "Annual cybersecurity awareness plan (screenshots required).",
+      "intent": "Staff awareness is planned for the year, targeted by role, and approved, not ad hoc.",
+      "acceptance": [
+        "Covers the current year with topics, audiences (all staff, IT, privileged users, management), and dates",
+        "Includes phishing simulations and onboarding awareness for new joiners",
+        "Defines how completion and effectiveness are measured",
+        "Approved and dated by management"
+      ],
+      "evidence": [
+        {
+          "name": "Annual awareness plan",
+          "format": "Signed PDF",
+          "freshness": "Current year"
+        },
+        {
+          "name": "Awareness platform or LMS showing the plan scheduled",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Plan for a past year",
+        "One generic session for everyone with no role-based content"
+      ],
+      "dependsOn": [
+        "DOC-01"
+      ],
+      "clientOwner": "HR / CISO",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Plan year is the current year",
+        "Audiences and dates are listed per activity",
+        "Approval signature and date present",
+        "Screenshot shows the client domain and a recent date"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-13",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 5,
+      "questionRef": "5.1–5.4",
+      "title": "Cybersecurity training attendance records",
+      "sourceRequirement": "Cybersecurity training attendance records (screenshots required).",
+      "intent": "The awareness plan was delivered and staff actually attended.",
+      "acceptance": [
+        "Attendance or completion records for sessions in the plan, with names, dates, and topics",
+        "Completion rate reported against total staff, with follow-up for those who missed it",
+        "Privileged users completed their role-specific training",
+        "Records dated within the last 12 months"
+      ],
+      "evidence": [
+        {
+          "name": "Attendance sheets or LMS completion export",
+          "format": "XLSX/PDF",
+          "freshness": "Within the last 12 months"
+        },
+        {
+          "name": "LMS completion dashboard",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Attendance list with no dates or topics",
+        "Completion below the plan target with no follow-up"
+      ],
+      "dependsOn": [
+        "DOC-12"
+      ],
+      "clientOwner": "HR",
+      "ourRole": "COORDINATE",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 14,
+      "aiChecks": [
+        "Session dates fall inside the plan period",
+        "Completion rate stated and matches the record count",
+        "Screenshot shows the client domain and a recent date"
+      ],
+      "fast": {
+        "waitDays": 2,
+        "operatingDays": 7
+      },
+      "notes": "Run the first session in week one so records exist early."
+    },
+    {
+      "ref": "DOC-14",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 5,
+      "questionRef": "5.1–5.4",
+      "title": "Phishing simulation report",
+      "sourceRequirement": "Phishing simulation report and awareness platform screenshots.",
+      "intent": "The company tests whether staff fall for phishing, and follows up with those who do.",
+      "acceptance": [
+        "At least one simulation run across all staff within the last 12 months",
+        "Report shows sent, opened, clicked, and reported rates",
+        "Users who clicked received follow-up training",
+        "Platform screenshots show the campaign under the client domain"
+      ],
+      "evidence": [
+        {
+          "name": "Phishing simulation report",
+          "format": "PDF",
+          "freshness": "Within the last 12 months"
+        },
+        {
+          "name": "Awareness platform campaign view",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Matches report dates"
+        }
+      ],
+      "rejectIf": [
+        "Report with no click or report rates",
+        "No follow-up for users who clicked"
+      ],
+      "dependsOn": [
+        "DOC-12"
+      ],
+      "clientOwner": "CISO",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 14,
+      "aiChecks": [
+        "Campaign date within 12 months",
+        "Click and report rates present",
+        "Follow-up training listed for clickers",
+        "Client domain visible in screenshots"
+      ],
+      "fast": {
+        "waitDays": 2,
+        "operatingDays": 7
+      },
+      "notes": "Operating days cover the campaign window and the follow-up training."
+    },
+    {
+      "ref": "DOC-15",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 6,
+      "questionRef": "6.1–6.4",
+      "title": "Employee security background check forms",
+      "sourceRequirement": "Employee security background check forms.",
+      "intent": "People are screened before getting access, proportionate to their role.",
+      "acceptance": [
+        "A screening procedure defines which roles need which checks",
+        "Completed check forms exist for employees in sensitive roles",
+        "Checks were completed before access was granted (or documented exceptions)"
+      ],
+      "evidence": [
+        {
+          "name": "Screening procedure",
+          "format": "Signed PDF"
+        },
+        {
+          "name": "Completed background check forms (sample)",
+          "format": "PDF"
+        }
+      ],
+      "rejectIf": [
+        "Forms for some sensitive staff missing",
+        "Checks dated after access was granted with no exception"
+      ],
+      "dependsOn": [
+        "DOC-03"
+      ],
+      "clientOwner": "HR",
+      "ourRole": "COORDINATE",
+      "performedBy": "CLIENT",
+      "effortDays": 1,
+      "waitDays": 14,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Each sampled employee has a completed form",
+        "Form date is before the access grant date where shown"
+      ],
+      "fast": {
+        "waitDays": 7
+      },
+      "notes": "HR process. Store only what the auditor needs, per PDPL."
+    },
+    {
+      "ref": "DOC-16",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 6,
+      "questionRef": "6.1–6.4",
+      "title": "Signed Non-Disclosure Agreements",
+      "sourceRequirement": "Signed non-disclosure agreements (NDAs).",
+      "intent": "Everyone with access to company information is legally bound to protect it.",
+      "acceptance": [
+        "An approved NDA or confidentiality clause template",
+        "Signed NDAs for all employees and contractors with system access",
+        "Signed before or at access grant"
+      ],
+      "evidence": [
+        {
+          "name": "NDA template",
+          "format": "PDF"
+        },
+        {
+          "name": "Signed NDAs (sample) and a signing register",
+          "format": "PDF/XLSX"
+        }
+      ],
+      "rejectIf": [
+        "Unsigned or undated NDAs",
+        "Contractors with access but no NDA"
+      ],
+      "dependsOn": [],
+      "clientOwner": "HR / Legal",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 7,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "NDAs are signed and dated",
+        "Register count matches the staff list with access"
+      ],
+      "fast": {
+        "waitDays": 3
+      }
+    },
+    {
+      "ref": "DOC-17",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 6,
+      "questionRef": "6.1–6.4",
+      "title": "Employee offboarding checklist",
+      "sourceRequirement": "Employee offboarding checklist including access revocation and asset handover.",
+      "intent": "When people leave, their access is removed promptly and assets come back.",
+      "acceptance": [
+        "A standard checklist covering account disablement, privileged access, remote access, and asset return",
+        "Completed checklists for leavers in the last 12 months",
+        "Access removed on or before the last working day, verified against system records"
+      ],
+      "evidence": [
+        {
+          "name": "Offboarding checklist template",
+          "format": "PDF"
+        },
+        {
+          "name": "Completed checklists (sample)",
+          "format": "PDF",
+          "freshness": "Within the last 12 months"
+        },
+        {
+          "name": "Disabled account evidence for the same leavers",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        }
+      ],
+      "rejectIf": [
+        "Accounts still active after the leaving date",
+        "Checklist with no IT sign-off"
+      ],
+      "dependsOn": [
+        "DOC-18"
+      ],
+      "clientOwner": "HR / IT",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Account disable date is on or before the last working day",
+        "IT and HR sign-offs present"
+      ],
+      "fast": {
+        "waitDays": 2
+      },
+      "notes": "If no one left in the last 12 months, say so in a signed HR statement and provide the template."
+    },
+    {
+      "ref": "DOC-18",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 7,
+      "questionRef": "7.1–7.6",
+      "title": "Identity and Access Management Policy",
+      "sourceRequirement": "Identity and access management policy (screenshots required).",
+      "intent": "Access follows clear rules: least privilege, approval, MFA, review, and removal.",
+      "acceptance": [
+        "Covers joiner, mover, leaver, least privilege, password rules, MFA, privileged access, and access reviews",
+        "Password and lockout rules match what is configured in Active Directory",
+        "Defines review frequency (at least every 6 months for privileged access)",
+        "Approved and dated"
+      ],
+      "evidence": [
+        {
+          "name": "IAM policy",
+          "format": "Signed PDF"
+        },
+        {
+          "name": "Active Directory password policy settings",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Policy password rules differ from the configured ones",
+        "No access review frequency"
+      ],
+      "dependsOn": [
+        "DOC-01"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Password length and lockout values in the policy match the screenshot",
+        "Review frequency stated",
+        "Approval signature present"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-19",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 7,
+      "questionRef": "7.1–7.6",
+      "title": "Periodic User Access Review Report",
+      "sourceRequirement": "Periodic user access review report (screenshots required).",
+      "intent": "Managers confirm who has access, and inappropriate access is removed.",
+      "acceptance": [
+        "Covers all critical systems and privileged accounts",
+        "Each account confirmed or revoked by the system or data owner",
+        "Revocations completed and evidenced",
+        "Dated within the review frequency set in the IAM policy"
+      ],
+      "evidence": [
+        {
+          "name": "Access review report with sign-offs",
+          "format": "PDF/XLSX",
+          "freshness": "Within the policy frequency"
+        },
+        {
+          "name": "Evidence of revoked accounts",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        }
+      ],
+      "rejectIf": [
+        "Review done by IT alone with no owner sign-off",
+        "Revocations decided but not executed"
+      ],
+      "dependsOn": [
+        "DOC-18",
+        "DOC-22"
+      ],
+      "clientOwner": "IT Manager / System owners",
+      "ourRole": "COORDINATE",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 5,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Every critical system appears",
+        "Each account has a keep or revoke decision",
+        "Revoked accounts show as disabled"
+      ],
+      "fast": {
+        "waitDays": 3
+      }
+    },
+    {
+      "ref": "DOC-20",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 7,
+      "questionRef": "7.1–7.6",
+      "title": "MFA activation and configuration evidence",
+      "sourceRequirement": "MFA activation and configuration evidence (screenshots required).",
+      "intent": "Stolen passwords alone cannot open remote, cloud, email, or privileged access.",
+      "acceptance": [
+        "MFA enforced for all remote access, email/cloud services, and privileged accounts",
+        "Enforcement policy shown, not just enrollment",
+        "Exceptions listed and approved"
+      ],
+      "evidence": [
+        {
+          "name": "MFA enforcement policy configuration",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Within the last month"
+        },
+        {
+          "name": "MFA coverage report (users enrolled vs. total)",
+          "format": "PDF/XLSX/PNG"
+        }
+      ],
+      "rejectIf": [
+        "Enrollment optional rather than enforced",
+        "Admin accounts without MFA"
+      ],
+      "dependsOn": [
+        "DOC-18"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Screenshot shows enforcement (not optional)",
+        "Coverage is 100% or exceptions are listed",
+        "Client domain and date visible"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-21",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 7,
+      "questionRef": "7.1–7.6",
+      "title": "Privileged Access Management evidence",
+      "sourceRequirement": "Privileged access management (PAM) evidence (screenshots required).",
+      "intent": "Admin rights are few, named, controlled, and their use is recorded.",
+      "acceptance": [
+        "Inventory of privileged accounts with named owners",
+        "Separate admin accounts from daily-use accounts",
+        "Privileged sessions logged (PAM tool or equivalent logging)",
+        "Privileged accounts reviewed within the last 6 months"
+      ],
+      "evidence": [
+        {
+          "name": "Privileged account inventory",
+          "format": "XLSX/PDF"
+        },
+        {
+          "name": "PAM or admin logging configuration",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Shared admin accounts with no owner",
+        "Daily email used from an admin account"
+      ],
+      "dependsOn": [
+        "DOC-18"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 3,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Each privileged account has a named owner",
+        "Admin and daily accounts are separate",
+        "Logging is enabled in the screenshot"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-22",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 8,
+      "questionRef": "8.1–8.4",
+      "title": "Hardware and data asset inventory",
+      "sourceRequirement": "Comprehensive hardware and data assets inventory.",
+      "intent": "You cannot protect what you do not know you have.",
+      "acceptance": [
+        "Covers hardware, software, cloud services, and information assets in scope",
+        "Each asset has an owner, location, classification, and criticality",
+        "Reconciled with discovery tools (AD, EDR, network scan) within the last 3 months"
+      ],
+      "evidence": [
+        {
+          "name": "Asset inventory",
+          "format": "XLSX",
+          "freshness": "Reconciled within the last 3 months"
+        }
+      ],
+      "rejectIf": [
+        "Assets without owners",
+        "Count far below what the EDR or AD shows"
+      ],
+      "dependsOn": [],
+      "clientOwner": "IT Manager",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 4,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Every row has an owner and classification",
+        "Asset counts are consistent with EDR/AD counts in other evidence"
+      ],
+      "fast": {
+        "waitDays": 2
+      },
+      "notes": "Build early: risk, VAPT, SOC, and licensing all depend on it."
+    },
+    {
+      "ref": "DOC-23",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 8,
+      "questionRef": "8.1–8.4",
+      "title": "Data Classification Policy",
+      "sourceRequirement": "Data classification policy.",
+      "intent": "Information is labeled by sensitivity, and each level has handling rules.",
+      "acceptance": [
+        "Defines classification levels and examples for each",
+        "Handling rules per level (storage, sharing, transfer, disposal)",
+        "Aligned with PDPL personal data categories where relevant",
+        "Approved and dated"
+      ],
+      "evidence": [
+        {
+          "name": "Data classification policy",
+          "format": "Signed PDF"
+        }
+      ],
+      "rejectIf": [
+        "Levels with no handling rules"
+      ],
+      "dependsOn": [
+        "DOC-01",
+        "DOC-08"
+      ],
+      "clientOwner": "CISO / Data owners",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Each level has examples and handling rules",
+        "Approval signature and date present"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-24",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 8,
+      "questionRef": "8.1–8.4",
+      "title": "IT asset handover and receipt forms",
+      "sourceRequirement": "IT asset handover and receipt forms.",
+      "intent": "Every device issued or returned is accounted for and acknowledged by the person.",
+      "acceptance": [
+        "Standard form with asset ID, user, date, and signatures",
+        "Completed forms for a sample of issued devices",
+        "Asset IDs match the asset inventory"
+      ],
+      "evidence": [
+        {
+          "name": "Handover form template",
+          "format": "PDF"
+        },
+        {
+          "name": "Completed handover forms (sample)",
+          "format": "PDF"
+        }
+      ],
+      "rejectIf": [
+        "Asset IDs that do not exist in the inventory"
+      ],
+      "dependsOn": [
+        "DOC-22"
+      ],
+      "clientOwner": "IT",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Forms are signed by the user and IT",
+        "Asset IDs appear in the inventory"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-25",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 9,
+      "questionRef": "9.1–9.4",
+      "title": "EDR / antivirus console reports",
+      "sourceRequirement": "EDR / antivirus console reports (screenshots required).",
+      "intent": "Every endpoint and server is protected, up to date, and detections are handled.",
+      "acceptance": [
+        "EDR covers all endpoints and servers in the asset inventory (coverage gap explained)",
+        "Agents and signatures are current; no stale agents beyond 7 days",
+        "Detections in the period were triaged and closed"
+      ],
+      "evidence": [
+        {
+          "name": "EDR coverage and health report",
+          "format": "PDF",
+          "freshness": "Within the last month"
+        },
+        {
+          "name": "EDR console dashboard",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Coverage below the inventory count with no explanation",
+        "Open critical detections"
+      ],
+      "dependsOn": [
+        "DOC-22"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 14,
+      "aiChecks": [
+        "Protected device count is close to the inventory count",
+        "No open critical detections",
+        "Client domain and date visible"
+      ],
+      "fast": {
+        "waitDays": 2,
+        "operatingDays": 7
+      }
+    },
+    {
+      "ref": "DOC-26",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 9,
+      "questionRef": "9.1–9.4",
+      "title": "System hardening baselines (CIS)",
+      "sourceRequirement": "System hardening baselines (CIS).",
+      "intent": "Systems are configured securely to a known standard, and checked.",
+      "acceptance": [
+        "Approved baselines for each OS and key platform in use (e.g. CIS benchmarks)",
+        "Compliance scan or report showing baseline applied to servers and endpoints",
+        "Deviations documented and approved"
+      ],
+      "evidence": [
+        {
+          "name": "Hardening baseline documents",
+          "format": "Signed PDF"
+        },
+        {
+          "name": "Baseline compliance report",
+          "format": "PDF",
+          "freshness": "Within the last 3 months"
+        }
+      ],
+      "rejectIf": [
+        "Baseline documents with no evidence they were applied"
+      ],
+      "dependsOn": [
+        "DOC-22"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 5,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "A baseline exists for each OS family in the inventory",
+        "Compliance report shows a score per system"
+      ],
+      "fast": {
+        "waitDays": 2
+      },
+      "notes": "Do this before the penetration test."
+    },
+    {
+      "ref": "DOC-27",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 9,
+      "questionRef": "9.1–9.4",
+      "title": "USB blocking policy and GPO evidence",
+      "sourceRequirement": "USB blocking policy and GPO configuration evidence (screenshots required).",
+      "intent": "Data cannot leave, and malware cannot enter, through removable media.",
+      "acceptance": [
+        "Policy states the removable media rule and the exception process",
+        "GPO or EDR device control blocks USB storage on all endpoints",
+        "Approved exceptions are listed"
+      ],
+      "evidence": [
+        {
+          "name": "Removable media policy",
+          "format": "Signed PDF"
+        },
+        {
+          "name": "GPO or device control configuration",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Within the last month"
+        }
+      ],
+      "rejectIf": [
+        "GPO configured but not linked to the computer OU"
+      ],
+      "dependsOn": [
+        "DOC-18"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Screenshot shows the deny setting and the linked scope",
+        "Exceptions list present or stated as none"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-28",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 9,
+      "questionRef": "9.5",
+      "title": "Approved software inventory and license monitoring",
+      "sourceRequirement": "Approved software inventory and license monitoring records (screenshots required).",
+      "intent": "Only approved, licensed software runs, so it keeps receiving security updates.",
+      "acceptance": [
+        "Approved software list with owner, version, and license reference",
+        "Installed software compared with the list; unapproved software removed",
+        "License monitoring shows entitlements vs. installs"
+      ],
+      "evidence": [
+        {
+          "name": "Approved software inventory",
+          "format": "XLSX"
+        },
+        {
+          "name": "Software discovery or license monitoring view",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Unapproved software found and not removed"
+      ],
+      "dependsOn": [
+        "DOC-22"
+      ],
+      "clientOwner": "IT Manager / Procurement",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Every installed product in the discovery view appears on the approved list",
+        "License references present"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-29",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 10,
+      "questionRef": "10.1–10.6",
+      "title": "Enterprise network infrastructure diagram",
+      "sourceRequirement": "Enterprise network infrastructure diagram.",
+      "intent": "The network is understood and segmented; the auditor can see trust boundaries.",
+      "acceptance": [
+        "Shows internet edge, firewalls, DMZ, internal zones, VPN, cloud links, and critical servers",
+        "Zones and IP ranges labeled; matches the asset inventory",
+        "Dated and version-controlled, updated within the last 6 months"
+      ],
+      "evidence": [
+        {
+          "name": "Network diagram",
+          "format": "PDF",
+          "freshness": "Updated within the last 6 months"
+        }
+      ],
+      "rejectIf": [
+        "Diagram that does not show segmentation",
+        "Outdated diagram missing current cloud services"
+      ],
+      "dependsOn": [
+        "DOC-22"
+      ],
+      "clientOwner": "Network admin",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Firewalls and zones are labeled",
+        "Diagram date within 6 months"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-30",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 10,
+      "questionRef": "10.1–10.6",
+      "title": "Firewall ruleset and review records",
+      "sourceRequirement": "Firewall ruleset and review records (screenshots required).",
+      "intent": "Firewall rules allow only what is needed, and someone checks them regularly.",
+      "acceptance": [
+        "Exported ruleset with a business justification per rule",
+        "No any-any rules; unused rules removed",
+        "Rule review signed off within the last 6 months"
+      ],
+      "evidence": [
+        {
+          "name": "Firewall ruleset export with justifications",
+          "format": "XLSX/PDF"
+        },
+        {
+          "name": "Rule review record",
+          "format": "Signed PDF",
+          "freshness": "Within the last 6 months"
+        },
+        {
+          "name": "Firewall policy view",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        }
+      ],
+      "rejectIf": [
+        "Any-any allow rules",
+        "No review record"
+      ],
+      "dependsOn": [
+        "DOC-29"
+      ],
+      "clientOwner": "Network admin",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 3,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "No rule allows any source to any destination on any service",
+        "Review sign-off date within 6 months"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-31",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 10,
+      "questionRef": "10.1–10.6",
+      "title": "Secure wireless configuration (WPA3-Enterprise)",
+      "sourceRequirement": "Secure wireless network configuration (WPA3-Enterprise) (screenshots required).",
+      "intent": "Wireless access is authenticated per user and guests are kept off the internal network.",
+      "acceptance": [
+        "Corporate SSID uses WPA3-Enterprise or WPA2-Enterprise with 802.1X",
+        "Guest network isolated from internal networks",
+        "Rogue access point detection or periodic checks"
+      ],
+      "evidence": [
+        {
+          "name": "Wireless controller configuration",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Shared password (PSK) on the corporate network",
+        "Guest network routed to internal VLANs"
+      ],
+      "dependsOn": [
+        "DOC-29"
+      ],
+      "clientOwner": "Network admin",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Security mode reads Enterprise/802.1X",
+        "Guest isolation setting shown"
+      ],
+      "fast": {
+        "waitDays": 2
+      },
+      "notes": "WPA3 named in the source; accept WPA2-Enterprise only with a documented upgrade plan."
+    },
+    {
+      "ref": "DOC-32",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 10,
+      "questionRef": "10.1–10.6",
+      "title": "Email security configuration (SPF, DKIM, DMARC)",
+      "sourceRequirement": "Email security configuration (SPF, DKIM, DMARC) (screenshots required).",
+      "intent": "Attackers cannot easily spoof the company domain, and inbound mail is filtered.",
+      "acceptance": [
+        "SPF published with a hard or soft fail",
+        "DKIM signing enabled for the sending domains",
+        "DMARC published at quarantine or reject (p=none only with a dated plan)",
+        "Inbound filtering for spam, malware, and malicious links"
+      ],
+      "evidence": [
+        {
+          "name": "DNS records for SPF, DKIM, DMARC",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Within the last month"
+        },
+        {
+          "name": "Email gateway policy configuration",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        }
+      ],
+      "rejectIf": [
+        "DMARC p=none with no plan",
+        "Missing DKIM"
+      ],
+      "dependsOn": [],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "DMARC policy value extracted",
+        "SPF and DKIM records present for each sending domain"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-33",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 11,
+      "questionRef": "11.1–11.6",
+      "title": "Physical Security Policy",
+      "sourceRequirement": "Physical security policy.",
+      "intent": "Offices and server rooms are protected against unauthorized entry and environmental harm.",
+      "acceptance": [
+        "Covers secure areas, access control, visitors, CCTV, environmental controls, and equipment security",
+        "Server room access limited to named people",
+        "Approved and dated"
+      ],
+      "evidence": [
+        {
+          "name": "Physical security policy",
+          "format": "Signed PDF"
+        }
+      ],
+      "rejectIf": [
+        "No rules for the server room or visitors"
+      ],
+      "dependsOn": [
+        "DOC-01"
+      ],
+      "clientOwner": "Facilities / CISO",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Server room and visitor sections present",
+        "Approval signature present"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-34",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 11,
+      "questionRef": "11.1–11.6",
+      "title": "Visitor access logs",
+      "sourceRequirement": "Visitor access logs.",
+      "intent": "Every visitor is recorded, identified, and their visit is traceable.",
+      "acceptance": [
+        "Log shows name, ID checked, host, purpose, time in, time out",
+        "Covers secure areas (server room) separately or flags them",
+        "Continuous records for the last 30 days or more"
+      ],
+      "evidence": [
+        {
+          "name": "Visitor log extract",
+          "format": "PDF/XLSX",
+          "freshness": "Covering at least the last 30 days"
+        }
+      ],
+      "rejectIf": [
+        "Gaps in dates",
+        "Entries without host or time out"
+      ],
+      "dependsOn": [
+        "DOC-33"
+      ],
+      "clientOwner": "Facilities",
+      "ourRole": "COORDINATE",
+      "performedBy": "CLIENT",
+      "effortDays": 1,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 30,
+      "aiChecks": [
+        "Entries have host and time out",
+        "No multi-day gaps on working days"
+      ],
+      "fast": {
+        "waitDays": 2,
+        "operatingDays": 14
+      }
+    },
+    {
+      "ref": "DOC-35",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 11,
+      "questionRef": "11.1–11.6",
+      "title": "Maintenance reports: AC, UPS, FM200",
+      "sourceRequirement": "Maintenance reports for air conditioning, UPS, and FM200 fire suppression.",
+      "intent": "Environmental protection for IT equipment is maintained and works.",
+      "acceptance": [
+        "Latest preventive maintenance report for each: cooling, UPS, fire suppression",
+        "Each within the maintenance interval (typically 6 or 12 months)",
+        "Issues found were corrected"
+      ],
+      "evidence": [
+        {
+          "name": "Maintenance reports",
+          "format": "PDF",
+          "freshness": "Within the maintenance interval"
+        }
+      ],
+      "rejectIf": [
+        "Reports for a different site",
+        "Open defects with no corrective action"
+      ],
+      "dependsOn": [],
+      "clientOwner": "Facilities",
+      "ourRole": "COORDINATE",
+      "performedBy": "CLIENT",
+      "effortDays": 1,
+      "waitDays": 7,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Site address matches",
+        "Report dates within interval",
+        "Defects list closed or actioned"
+      ],
+      "fast": {
+        "waitDays": 3
+      },
+      "notes": "Cloud-only clients: mark Not Applicable and keep the provider evidence (CERT-06)."
+    },
+    {
+      "ref": "DOC-36",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 11,
+      "questionRef": "11.6",
+      "title": "Visitor escort audit logs from CCTV",
+      "sourceRequirement": "Visitor escort audit logs from CCTV surveillance footage (screenshots required).",
+      "intent": "Someone checks, using CCTV, that visitors in secure areas were escorted.",
+      "acceptance": [
+        "Periodic review of CCTV against the visitor log for secure areas",
+        "Review record with date, reviewer, and findings",
+        "CCTV retention meets the policy"
+      ],
+      "evidence": [
+        {
+          "name": "CCTV review log",
+          "format": "PDF/XLSX",
+          "freshness": "Within the last month"
+        },
+        {
+          "name": "CCTV system view",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        }
+      ],
+      "rejectIf": [
+        "No link between CCTV review and visitor log"
+      ],
+      "dependsOn": [
+        "DOC-34"
+      ],
+      "clientOwner": "Facilities / Security",
+      "ourRole": "COORDINATE",
+      "performedBy": "CLIENT",
+      "effortDays": 1,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 30,
+      "aiChecks": [
+        "Review entries reference visitor log entries",
+        "Reviewer name and date present"
+      ],
+      "fast": {
+        "waitDays": 2,
+        "operatingDays": 14
+      }
+    },
+    {
+      "ref": "DOC-37",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 12,
+      "questionRef": "12.1–12.4",
+      "title": "Third-Party Security Policy",
+      "sourceRequirement": "Third-party security policy.",
+      "intent": "Suppliers that touch company data or systems are assessed and bound to security rules.",
+      "acceptance": [
+        "Defines supplier risk tiers and required assessment per tier",
+        "Requires security clauses in contracts and offboarding of supplier access",
+        "Approved and dated"
+      ],
+      "evidence": [
+        {
+          "name": "Third-party security policy",
+          "format": "Signed PDF"
+        }
+      ],
+      "rejectIf": [
+        "No tiering or assessment requirement"
+      ],
+      "dependsOn": [
+        "DOC-01"
+      ],
+      "clientOwner": "Procurement / CISO",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Tiers and assessment rules present",
+        "Approval signature present"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-38",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 12,
+      "questionRef": "12.1–12.4",
+      "title": "Supplier risk assessment register",
+      "sourceRequirement": "Supplier risk assessment register.",
+      "intent": "Critical suppliers have actually been assessed and rated.",
+      "acceptance": [
+        "Lists suppliers with access to data or systems, with tier and risk rating",
+        "Critical suppliers have a completed assessment within 12 months",
+        "Actions for high-risk findings tracked"
+      ],
+      "evidence": [
+        {
+          "name": "Supplier risk register",
+          "format": "XLSX",
+          "freshness": "Reviewed within 12 months"
+        },
+        {
+          "name": "Completed assessments for critical suppliers",
+          "format": "PDF"
+        }
+      ],
+      "rejectIf": [
+        "Cloud or IT providers missing from the register"
+      ],
+      "dependsOn": [
+        "DOC-37",
+        "DOC-41"
+      ],
+      "clientOwner": "Procurement / CISO",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 3,
+      "waitDays": 5,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Every cloud provider in the cloud inventory appears",
+        "Critical suppliers have assessment dates within 12 months"
+      ],
+      "fast": {
+        "waitDays": 3
+      }
+    },
+    {
+      "ref": "DOC-39",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 12,
+      "questionRef": "12.1–12.4",
+      "title": "Contractual security clauses and SLAs",
+      "sourceRequirement": "Contractual security clauses and SLAs.",
+      "intent": "Supplier contracts legally require security, breach notification, and availability.",
+      "acceptance": [
+        "Standard security clause set (confidentiality, data protection, breach notice, audit right, return or destruction of data)",
+        "Signed contracts with critical suppliers include the clauses",
+        "SLAs define availability and incident response times"
+      ],
+      "evidence": [
+        {
+          "name": "Standard security clauses",
+          "format": "PDF"
+        },
+        {
+          "name": "Signed contracts or addenda for critical suppliers",
+          "format": "PDF"
+        }
+      ],
+      "rejectIf": [
+        "Critical supplier contract with no breach notification clause"
+      ],
+      "dependsOn": [
+        "DOC-37"
+      ],
+      "clientOwner": "Legal / Procurement",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 7,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Clauses present in each sampled contract",
+        "Breach notification time stated"
+      ],
+      "fast": {
+        "waitDays": 5
+      },
+      "notes": "Signing addenda with suppliers can take time: start early."
+    },
+    {
+      "ref": "DOC-40",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 13,
+      "questionRef": "13.1–13.5",
+      "title": "Cloud Security Policy",
+      "sourceRequirement": "Cloud security policy.",
+      "intent": "Cloud use is governed: approved providers, data location, access, and encryption.",
+      "acceptance": [
+        "Defines approved providers and how new cloud services are approved",
+        "States data hosting location requirements",
+        "Covers identity, encryption, logging, backup, and exit for cloud services",
+        "Approved and dated"
+      ],
+      "evidence": [
+        {
+          "name": "Cloud security policy",
+          "format": "Signed PDF"
+        }
+      ],
+      "rejectIf": [
+        "No data location rule"
+      ],
+      "dependsOn": [
+        "DOC-01",
+        "DOC-08"
+      ],
+      "clientOwner": "IT Manager / CISO",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Data location rule present",
+        "Approval signature present"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-41",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 13,
+      "questionRef": "13.1–13.5",
+      "title": "Cloud assets and services inventory",
+      "sourceRequirement": "Cloud assets and services inventory.",
+      "intent": "Every cloud service holding company data is known, owned, and located.",
+      "acceptance": [
+        "Lists each cloud service (IaaS, PaaS, SaaS) with provider, region, data held, owner",
+        "Includes SaaS such as email, file sharing, and business apps",
+        "Reconciled with finance or SSO records within 3 months"
+      ],
+      "evidence": [
+        {
+          "name": "Cloud inventory",
+          "format": "XLSX",
+          "freshness": "Reconciled within 3 months"
+        }
+      ],
+      "rejectIf": [
+        "SaaS apps in use but missing"
+      ],
+      "dependsOn": [
+        "DOC-22"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Each row has provider, region, and owner",
+        "Regions extracted for the data location check"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-42",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 13,
+      "questionRef": "13.1–13.5",
+      "title": "Cloud isolation and encryption evidence",
+      "sourceRequirement": "Cloud isolation and encryption configuration evidence (screenshots required).",
+      "intent": "Cloud data is encrypted and tenants/environments are isolated.",
+      "acceptance": [
+        "Encryption at rest enabled for storage and databases holding company data",
+        "Network isolation (VPC/VCN, security groups) restricts access",
+        "Public exposure limited to intended services"
+      ],
+      "evidence": [
+        {
+          "name": "Cloud console encryption settings",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Within the last month"
+        },
+        {
+          "name": "Network isolation configuration",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        }
+      ],
+      "rejectIf": [
+        "Public storage buckets with company data"
+      ],
+      "dependsOn": [
+        "DOC-41"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Encryption shown as enabled",
+        "No storage shown as public unless listed as intended"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-43",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 13,
+      "questionRef": "13.1–13.5",
+      "title": "Backup restoration test logs",
+      "sourceRequirement": "Backup restoration test logs.",
+      "intent": "Backups actually restore, within the time the business needs.",
+      "acceptance": [
+        "Restore test of critical systems performed within the last 6 months",
+        "Records what was restored, time taken, and integrity check result",
+        "Failures have corrective actions"
+      ],
+      "evidence": [
+        {
+          "name": "Restore test log",
+          "format": "PDF",
+          "freshness": "Within the last 6 months"
+        },
+        {
+          "name": "Backup job status",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        }
+      ],
+      "rejectIf": [
+        "Backup success reports only, no restore test"
+      ],
+      "dependsOn": [
+        "DOC-41",
+        "DOC-22"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Restore date within 6 months",
+        "Time taken and integrity result recorded"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-44",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 14,
+      "questionRef": "14.1–14.3",
+      "title": "Cryptography and Key Management Policy",
+      "sourceRequirement": "Approved cryptography and key management policy (AES-256 / RSA-4096 referenced).",
+      "intent": "Encryption uses strong, approved algorithms and keys are managed safely.",
+      "acceptance": [
+        "Approved algorithms and minimum key lengths (e.g. AES-256, RSA ≥ 3072/4096, TLS 1.2+)",
+        "Key lifecycle: generation, storage, rotation, revocation, destruction",
+        "Roles for key custodians",
+        "Approved and dated"
+      ],
+      "evidence": [
+        {
+          "name": "Cryptography and key management policy",
+          "format": "Signed PDF"
+        }
+      ],
+      "rejectIf": [
+        "Allows deprecated algorithms (DES, 3DES, MD5, SHA-1, SSL/TLS 1.0)"
+      ],
+      "dependsOn": [
+        "DOC-01"
+      ],
+      "clientOwner": "CISO",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Algorithms and key lengths listed",
+        "No deprecated algorithm allowed",
+        "Approval signature present"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-45",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 14,
+      "questionRef": "14.1–14.3",
+      "title": "Digital certificates and encryption keys register",
+      "sourceRequirement": "Digital certificates and encryption keys register.",
+      "intent": "Certificates and keys are tracked so none expire unnoticed or go unmanaged.",
+      "acceptance": [
+        "Lists certificates and keys with owner, use, algorithm, and expiry",
+        "Renewal owner and reminder lead time defined",
+        "Nothing listed is expired"
+      ],
+      "evidence": [
+        {
+          "name": "Certificates and keys register",
+          "format": "XLSX",
+          "freshness": "Reviewed within 3 months"
+        }
+      ],
+      "rejectIf": [
+        "Expired certificates on the register",
+        "Public domains missing"
+      ],
+      "dependsOn": [
+        "DOC-44"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "All expiry dates are in the future",
+        "Public domains match the SSL evidence (CERT-07)"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-46",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 15,
+      "questionRef": "15.1–15.10",
+      "title": "Annual audit plan and compliance review reports",
+      "sourceRequirement": "Annual audit plan and compliance review reports.",
+      "intent": "Cybersecurity compliance is checked on a plan, and findings are followed up.",
+      "acceptance": [
+        "Approved annual audit plan covering cybersecurity domains",
+        "Compliance review reports for reviews done so far, with findings and actions",
+        "Actions tracked to closure"
+      ],
+      "evidence": [
+        {
+          "name": "Annual audit plan",
+          "format": "Signed PDF",
+          "freshness": "Current year"
+        },
+        {
+          "name": "Compliance review reports",
+          "format": "PDF",
+          "freshness": "Within the last 12 months"
+        }
+      ],
+      "rejectIf": [
+        "Plan with no completed reviews"
+      ],
+      "dependsOn": [
+        "DOC-09"
+      ],
+      "clientOwner": "CISO / Internal audit",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Plan year is current",
+        "Each report has findings with owners and dates"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-47",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 15,
+      "questionRef": "15.11",
+      "title": "Secure transfer protocols and plaintext blocking",
+      "sourceRequirement": "Secure transfer protocol evidence (HTTPS/TLS 1.3 and SFTP) and evidence of blocking plaintext protocols (screenshots required).",
+      "intent": "Data in transit is encrypted, and insecure protocols are blocked.",
+      "acceptance": [
+        "Public and internal web services use HTTPS with TLS 1.2+ (TLS 1.3 preferred)",
+        "File transfer uses SFTP/FTPS; plain FTP and Telnet blocked at the firewall",
+        "HTTP redirects to HTTPS"
+      ],
+      "evidence": [
+        {
+          "name": "TLS scan results",
+          "format": "PDF/PNG",
+          "freshness": "Within 30 days"
+        },
+        {
+          "name": "Firewall rules blocking FTP/Telnet/HTTP",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        },
+        {
+          "name": "SFTP server configuration",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        }
+      ],
+      "rejectIf": [
+        "FTP or Telnet still open",
+        "TLS 1.0/1.1 enabled"
+      ],
+      "dependsOn": [
+        "DOC-44",
+        "DOC-30"
+      ],
+      "clientOwner": "Network admin",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "TLS versions extracted; none below 1.2",
+        "Deny rules for ports 21 and 23 visible"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-48",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 16,
+      "questionRef": "16.1–16.7",
+      "title": "Secure Software Development Policy",
+      "sourceRequirement": "Secure software development policy.",
+      "intent": "Software the company builds or commissions follows secure coding and testing.",
+      "acceptance": [
+        "Covers secure coding standard (e.g. OWASP), code review, security testing, and release approval",
+        "Applies to in-house and outsourced development",
+        "Approved and dated"
+      ],
+      "evidence": [
+        {
+          "name": "Secure development policy",
+          "format": "Signed PDF"
+        }
+      ],
+      "rejectIf": [
+        "No requirement for security testing before release"
+      ],
+      "dependsOn": [
+        "DOC-10"
+      ],
+      "clientOwner": "Head of Development",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Security testing before release required",
+        "Outsourced development covered"
+      ],
+      "fast": {
+        "waitDays": 2
+      },
+      "notes": "If the client develops no software, mark the domain items Not Applicable with a signed statement."
+    },
+    {
+      "ref": "DOC-49",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 16,
+      "questionRef": "16.1–16.7",
+      "title": "SAST / DAST scanning reports",
+      "sourceRequirement": "Source code and application security scanning reports (SAST / DAST).",
+      "intent": "Applications are scanned for vulnerabilities and high findings are fixed before release.",
+      "acceptance": [
+        "SAST and/or DAST reports for in-scope applications within the last 6 months",
+        "No open critical or high findings, or accepted with a plan"
+      ],
+      "evidence": [
+        {
+          "name": "SAST/DAST reports",
+          "format": "PDF",
+          "freshness": "Within the last 6 months"
+        }
+      ],
+      "rejectIf": [
+        "Open critical findings in production applications"
+      ],
+      "dependsOn": [
+        "DOC-48"
+      ],
+      "clientOwner": "Head of Development",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 3,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Report date within 6 months",
+        "Open critical/high count is zero or accepted"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-50",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 16,
+      "questionRef": "16.1–16.7",
+      "title": "Separation of development, test, and production",
+      "sourceRequirement": "Evidence of separation between development, testing, and production environments.",
+      "intent": "Changes cannot reach production untested, and test data does not leak production data.",
+      "acceptance": [
+        "Separate environments (network, accounts, or subscriptions)",
+        "Developers have no standing write access to production",
+        "Production personal data not used in test, or masked"
+      ],
+      "evidence": [
+        {
+          "name": "Environment architecture",
+          "format": "PDF"
+        },
+        {
+          "name": "Access configuration showing separation",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        }
+      ],
+      "rejectIf": [
+        "Shared database between test and production"
+      ],
+      "dependsOn": [
+        "DOC-48"
+      ],
+      "clientOwner": "DevOps",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Distinct environments shown",
+        "Developer roles lack production write rights"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-51",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 16,
+      "questionRef": "16.8",
+      "title": "Mobile code control records",
+      "sourceRequirement": "Unauthorized mobile code interception and control records (screenshots required).",
+      "intent": "Malicious scripts, macros, and active content are blocked at the browser and email.",
+      "acceptance": [
+        "Office macros from the internet blocked by policy",
+        "Browser policies or isolation control scripts and downloads",
+        "Logs show blocked events"
+      ],
+      "evidence": [
+        {
+          "name": "Macro and browser policy configuration",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        },
+        {
+          "name": "Blocked event log extract",
+          "format": "PDF/PNG",
+          "freshness": "Within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Macros enabled by default"
+      ],
+      "dependsOn": [
+        "DOC-27"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Macro block setting visible",
+        "Blocked events dated within a month"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-52",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 17,
+      "questionRef": "17.1–17.5",
+      "title": "Log Management Policy",
+      "sourceRequirement": "Log management policy.",
+      "intent": "The right events are logged, kept long enough, protected, and reviewed.",
+      "acceptance": [
+        "Defines log sources, events to log, retention (at least 12 months — confirm against current NCA ECC text), protection, and review",
+        "Names who reviews and how often",
+        "Approved and dated"
+      ],
+      "evidence": [
+        {
+          "name": "Log management policy",
+          "format": "Signed PDF"
+        }
+      ],
+      "rejectIf": [
+        "No retention period stated"
+      ],
+      "dependsOn": [
+        "DOC-01"
+      ],
+      "clientOwner": "CISO",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Retention period stated",
+        "Review owner and frequency stated"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-53",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 17,
+      "questionRef": "17.1–17.5",
+      "title": "NTP time synchronization evidence",
+      "sourceRequirement": "NTP time synchronization evidence (screenshots required).",
+      "intent": "All systems share one accurate clock, so logs can be correlated in an investigation.",
+      "acceptance": [
+        "Domain controllers sync with a trusted time source; members sync from them",
+        "Network devices and cloud services use the same source",
+        "Drift check shows systems in sync"
+      ],
+      "evidence": [
+        {
+          "name": "NTP configuration on DC and network devices",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Devices with default or no time source"
+      ],
+      "dependsOn": [
+        "DOC-29"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "NTP source shown",
+        "Configuration dated within a month"
+      ],
+      "fast": {
+        "waitDays": 1
+      }
+    },
+    {
+      "ref": "DOC-54",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 17,
+      "questionRef": "17.1–17.5",
+      "title": "SIEM dashboards and alert rules",
+      "sourceRequirement": "SIEM dashboards and alert rules (screenshots required).",
+      "intent": "Security events are collected centrally and generate alerts that someone acts on.",
+      "acceptance": [
+        "Log sources connected match the log policy (DCs, firewalls, EDR, cloud, critical servers)",
+        "Alert rules for key use cases (failed logins, privilege changes, malware, data exfiltration)",
+        "Alerts handled with tickets"
+      ],
+      "evidence": [
+        {
+          "name": "SIEM data source list",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        },
+        {
+          "name": "Alert rule list",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        },
+        {
+          "name": "Sample alert tickets",
+          "format": "PDF",
+          "freshness": "Within the last month"
+        }
+      ],
+      "rejectIf": [
+        "SIEM receiving logs from only a few sources"
+      ],
+      "dependsOn": [
+        "DOC-52",
+        "DOC-53",
+        "DOC-22"
+      ],
+      "clientOwner": "SOC / IT Manager",
+      "ourRole": "COORDINATE",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 14,
+      "aiChecks": [
+        "Domain controller, firewall, and EDR sources present",
+        "Ticket dates within a month"
+      ],
+      "fast": {
+        "waitDays": 2,
+        "operatingDays": 14
+      },
+      "notes": "Delivered together with the MSSP onboarding (CERT-04)."
+    },
+    {
+      "ref": "DOC-55",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 18,
+      "questionRef": "18.1–18.5",
+      "title": "Periodic vulnerability scan reports",
+      "sourceRequirement": "Periodic vulnerability scan reports.",
+      "intent": "Systems are scanned regularly, so new weaknesses are found quickly.",
+      "acceptance": [
+        "Authenticated scans of internal and external assets at the policy frequency (at least monthly)",
+        "At least two consecutive scan cycles showing trend",
+        "Scan scope matches the asset inventory"
+      ],
+      "evidence": [
+        {
+          "name": "Vulnerability scan reports (two cycles)",
+          "format": "PDF",
+          "freshness": "Latest within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Single scan only",
+        "Unauthenticated scans of internal servers"
+      ],
+      "dependsOn": [
+        "DOC-22",
+        "DOC-26"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 30,
+      "aiChecks": [
+        "Two reports with different dates",
+        "Asset count close to the inventory",
+        "Authenticated scan noted"
+      ],
+      "fast": {
+        "waitDays": 1,
+        "operatingDays": 14
+      }
+    },
+    {
+      "ref": "DOC-56",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 18,
+      "questionRef": "18.1–18.5",
+      "title": "Annual penetration testing report",
+      "sourceRequirement": "Annual penetration testing report.",
+      "intent": "Same as the external VAPT report; filed here as domain 18 evidence.",
+      "acceptance": [
+        "The VAPT report and retest accepted under CERT-03",
+        "Dated within the last 12 months, with all critical and high findings closed by retest"
+      ],
+      "evidence": [
+        {
+          "name": "VAPT report and retest (same files as CERT-03)",
+          "format": "PDF",
+          "freshness": "Within the last 12 months"
+        }
+      ],
+      "rejectIf": [
+        "Different or older report than CERT-03"
+      ],
+      "dependsOn": [
+        "CERT-03"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "VERIFY",
+      "performedBy": "US",
+      "effortDays": 0,
+      "waitDays": 0,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "File matches the report accepted for CERT-03"
+      ],
+      "fast": {
+        "waitDays": 0
+      },
+      "notes": "No extra work: link the CERT-03 evidence."
+    },
+    {
+      "ref": "DOC-57",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 18,
+      "questionRef": "18.1–18.5",
+      "title": "Vulnerability remediation register with SLAs",
+      "sourceRequirement": "Vulnerability remediation tracking register with SLA tracking (screenshots required).",
+      "intent": "Found vulnerabilities are fixed within defined times, and late ones are visible.",
+      "acceptance": [
+        "SLA per severity defined (e.g. critical 7 days, high 30 days)",
+        "Each finding tracked with dates found, due, and fixed",
+        "SLA compliance reported; overdue items have exceptions"
+      ],
+      "evidence": [
+        {
+          "name": "Remediation register",
+          "format": "XLSX",
+          "freshness": "Updated within the last 2 weeks"
+        },
+        {
+          "name": "Vulnerability tool remediation view",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        }
+      ],
+      "rejectIf": [
+        "Critical findings overdue with no exception"
+      ],
+      "dependsOn": [
+        "DOC-55"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 30,
+      "aiChecks": [
+        "SLA per severity stated",
+        "No overdue critical items without an exception"
+      ],
+      "fast": {
+        "waitDays": 1,
+        "operatingDays": 14
+      }
+    },
+    {
+      "ref": "DOC-58",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 19,
+      "questionRef": "19.1",
+      "title": "Cybersecurity Incident Management Policy",
+      "sourceRequirement": "Cybersecurity incident management policy.",
+      "intent": "There is an approved way to detect, report, handle, and learn from incidents.",
+      "acceptance": [
+        "Defines incident, roles, reporting channels, and phases (detect, contain, eradicate, recover, lessons learned)",
+        "Includes regulatory and customer notification duties",
+        "Approved and dated"
+      ],
+      "evidence": [
+        {
+          "name": "Incident management policy",
+          "format": "Signed PDF"
+        }
+      ],
+      "rejectIf": [
+        "No notification duties"
+      ],
+      "dependsOn": [
+        "DOC-01",
+        "DOC-08"
+      ],
+      "clientOwner": "CISO",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Notification section present",
+        "Approval signature present"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-59",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 19,
+      "questionRef": "19.2",
+      "title": "Event and incident classification scheme",
+      "sourceRequirement": "Cybersecurity event and incident classification scheme.",
+      "intent": "Incidents are rated consistently, which drives response time and escalation.",
+      "acceptance": [
+        "Severity levels with criteria and examples",
+        "Response and escalation time per level"
+      ],
+      "evidence": [
+        {
+          "name": "Classification scheme",
+          "format": "Signed PDF"
+        }
+      ],
+      "rejectIf": [
+        "Levels without response times"
+      ],
+      "dependsOn": [
+        "DOC-58"
+      ],
+      "clientOwner": "CISO",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Each level has criteria and a response time"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-60",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 19,
+      "questionRef": "19.3",
+      "title": "Incident notification samples and records (72 hours)",
+      "sourceRequirement": "Customer and authority incident notification samples and records (within 72 hours).",
+      "intent": "The company can notify customers and authorities on time, and has done so when needed.",
+      "acceptance": [
+        "Approved notification templates for customers and authorities (e.g. SDAIA under PDPL, NCA where applicable)",
+        "Contact list for the authorities",
+        "Records of notifications sent, or a signed statement that none were required"
+      ],
+      "evidence": [
+        {
+          "name": "Notification templates and authority contacts",
+          "format": "PDF"
+        },
+        {
+          "name": "Notification records or no-incident statement",
+          "format": "Signed PDF"
+        }
+      ],
+      "rejectIf": [
+        "Templates with no timeline",
+        "Wrong authority named"
+      ],
+      "dependsOn": [
+        "DOC-58"
+      ],
+      "clientOwner": "Legal / CISO",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "72-hour timeline stated",
+        "Authority names match the regulatory register"
+      ],
+      "fast": {
+        "waitDays": 2
+      },
+      "notes": "Verify the current notification deadline per law for each client before finalizing."
+    },
+    {
+      "ref": "DOC-61",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 19,
+      "questionRef": "19.4",
+      "title": "Incident report and root cause analysis",
+      "sourceRequirement": "Recent cybersecurity incident report and root cause analysis (RCA) (screenshots required).",
+      "intent": "Incidents are investigated to the root cause and the cause is fixed.",
+      "acceptance": [
+        "Report for the most recent significant incident with timeline, impact, root cause, and corrective actions",
+        "Corrective actions tracked to closure",
+        "If no real incident: report from a simulated or tabletop exercise, clearly labeled"
+      ],
+      "evidence": [
+        {
+          "name": "Incident report with RCA",
+          "format": "PDF",
+          "freshness": "Within the last 12 months"
+        },
+        {
+          "name": "Supporting SIEM/EDR records",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        }
+      ],
+      "rejectIf": [
+        "No root cause stated",
+        "A fabricated incident presented as real"
+      ],
+      "dependsOn": [
+        "DOC-58",
+        "DOC-62"
+      ],
+      "clientOwner": "CISO",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Root cause and corrective actions present",
+        "Report labeled real or exercise"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-62",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 19,
+      "questionRef": "19.5",
+      "title": "Incident response and escalation plans",
+      "sourceRequirement": "Cybersecurity incident response and escalation plans.",
+      "intent": "People know exactly what to do and whom to call during an incident.",
+      "acceptance": [
+        "Playbooks for key scenarios (ransomware, phishing, data leak, account compromise)",
+        "Escalation matrix with names and 24/7 contacts, including the MSSP",
+        "Tested by an exercise within 12 months"
+      ],
+      "evidence": [
+        {
+          "name": "Incident response plan and playbooks",
+          "format": "Signed PDF"
+        },
+        {
+          "name": "Exercise report",
+          "format": "PDF",
+          "freshness": "Within 12 months"
+        }
+      ],
+      "rejectIf": [
+        "Contact list out of date"
+      ],
+      "dependsOn": [
+        "DOC-58",
+        "DOC-59"
+      ],
+      "clientOwner": "CISO",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 3,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Ransomware playbook present",
+        "Escalation contacts listed",
+        "Exercise date within 12 months"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-63",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 19,
+      "questionRef": "19.7",
+      "title": "Recovery drills with RTO/RPO measurements",
+      "sourceRequirement": "Recent recovery drills summary and records with RTO/RPO measurements (screenshots required).",
+      "intent": "The company has proven it can recover critical services within its targets.",
+      "acceptance": [
+        "Drill covers the critical services in the BIA",
+        "Measured recovery time and data loss compared with RTO/RPO targets",
+        "Gaps have corrective actions"
+      ],
+      "evidence": [
+        {
+          "name": "Recovery drill report",
+          "format": "PDF",
+          "freshness": "Within 12 months"
+        },
+        {
+          "name": "Recovery execution records",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        }
+      ],
+      "rejectIf": [
+        "Targets met only on paper, no measured times"
+      ],
+      "dependsOn": [
+        "DOC-64",
+        "DOC-43"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "COORDINATE",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Measured RTO/RPO values present per service",
+        "Comparison with targets shown"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-64",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 20,
+      "questionRef": "20.1",
+      "title": "BC/DR Policy and approved BIA",
+      "sourceRequirement": "Business continuity and disaster recovery policy and approved business impact analysis.",
+      "intent": "The company knows its critical services, how fast they must come back, and has a plan.",
+      "acceptance": [
+        "Policy approved by top management",
+        "BIA lists critical services with RTO, RPO, and dependencies",
+        "BIA approved and dated within 12 months"
+      ],
+      "evidence": [
+        {
+          "name": "BC/DR policy",
+          "format": "Signed PDF"
+        },
+        {
+          "name": "Business impact analysis",
+          "format": "Signed PDF",
+          "freshness": "Within 12 months"
+        }
+      ],
+      "rejectIf": [
+        "BIA without RTO/RPO"
+      ],
+      "dependsOn": [
+        "DOC-22"
+      ],
+      "clientOwner": "CEO / BCM owner",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 4,
+      "waitDays": 5,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Each critical service has RTO and RPO",
+        "Approval signatures present"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-65",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 20,
+      "questionRef": "20.4",
+      "title": "BC testing exercise plans with providers",
+      "sourceRequirement": "Business continuity testing exercise plans with cloud and external service providers.",
+      "intent": "Continuity plans are tested, including the parts that depend on outside providers.",
+      "acceptance": [
+        "Exercise plan with scenarios, participants (including key providers), and success criteria",
+        "Exercise held and reported within 12 months"
+      ],
+      "evidence": [
+        {
+          "name": "Exercise plan and report",
+          "format": "PDF",
+          "freshness": "Within 12 months"
+        }
+      ],
+      "rejectIf": [
+        "Providers not involved"
+      ],
+      "dependsOn": [
+        "DOC-64"
+      ],
+      "clientOwner": "BCM owner",
+      "ourRole": "COORDINATE",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 5,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Provider participation recorded",
+        "Report date within 12 months"
+      ],
+      "fast": {
+        "waitDays": 3
+      }
+    },
+    {
+      "ref": "DOC-66",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 20,
+      "questionRef": "20.5",
+      "title": "Senior management BC review minutes",
+      "sourceRequirement": "Senior management business continuity and recovery review meeting minutes (management approval required).",
+      "intent": "Top management reviewed continuity results and made decisions.",
+      "acceptance": [
+        "Meeting after the latest exercise reviews results, risks, and resources",
+        "Decisions and actions recorded",
+        "Signed by senior management"
+      ],
+      "evidence": [
+        {
+          "name": "Signed review minutes",
+          "format": "Signed PDF",
+          "freshness": "Within 12 months",
+          "signedBy": "CEO"
+        }
+      ],
+      "rejectIf": [
+        "Unsigned minutes"
+      ],
+      "dependsOn": [
+        "DOC-65"
+      ],
+      "clientOwner": "CEO",
+      "ourRole": "COORDINATE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 5,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Meeting date after the exercise report date",
+        "Signatures present"
+      ],
+      "fast": {
+        "waitDays": 2
+      },
+      "notes": "Can be combined with the steering committee (DOC-04) if the agenda covers it."
+    },
+    {
+      "ref": "DOC-67",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 20,
+      "questionRef": "20.6",
+      "title": "SLAs and availability commitments",
+      "sourceRequirement": "Service level agreements and contractual availability commitments (99.9% stated in source) (screenshots required).",
+      "intent": "Availability is committed contractually and measured against the commitment.",
+      "acceptance": [
+        "SLAs with customers and key providers state availability targets (99.9% per the source)",
+        "Measured availability reported against the target"
+      ],
+      "evidence": [
+        {
+          "name": "SLA documents",
+          "format": "PDF"
+        },
+        {
+          "name": "Availability measurement",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Covering the last month or more"
+        }
+      ],
+      "rejectIf": [
+        "Commitments with no measurement"
+      ],
+      "dependsOn": [
+        "DOC-70"
+      ],
+      "clientOwner": "Service management",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 5,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Availability target extracted",
+        "Measured value shown for the same services"
+      ],
+      "fast": {
+        "waitDays": 3
+      }
+    },
+    {
+      "ref": "DOC-68",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 20,
+      "questionRef": "20.8",
+      "title": "Capacity planning report (N+1 / 2N)",
+      "sourceRequirement": "Recent capacity planning report (N+1 / 2N) (screenshots required).",
+      "intent": "Critical services have spare capacity and redundancy so they do not fail under load.",
+      "acceptance": [
+        "Current utilization and growth for compute, storage, network",
+        "Redundancy level (N+1 or 2N) stated per critical component",
+        "Actions for components near limits"
+      ],
+      "evidence": [
+        {
+          "name": "Capacity planning report",
+          "format": "PDF",
+          "freshness": "Within 6 months"
+        },
+        {
+          "name": "Utilization monitoring",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        }
+      ],
+      "rejectIf": [
+        "No utilization data"
+      ],
+      "dependsOn": [
+        "DOC-70"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 30,
+      "aiChecks": [
+        "Redundancy level per component",
+        "Utilization data period stated"
+      ],
+      "fast": {
+        "waitDays": 2,
+        "operatingDays": 14
+      }
+    },
+    {
+      "ref": "DOC-69",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 20,
+      "questionRef": "20.9",
+      "title": "Stress testing and auto-failover report",
+      "sourceRequirement": "Recent stress testing and auto-failover report (screenshots required).",
+      "intent": "Failover actually works under real conditions.",
+      "acceptance": [
+        "Failover test of critical services with measured switchover time",
+        "Load or stress test results for critical systems",
+        "Issues have corrective actions"
+      ],
+      "evidence": [
+        {
+          "name": "Stress and failover test report",
+          "format": "PDF",
+          "freshness": "Within 12 months"
+        },
+        {
+          "name": "Failover evidence",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        }
+      ],
+      "rejectIf": [
+        "Failover described but not tested"
+      ],
+      "dependsOn": [
+        "DOC-68"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 3,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Measured switchover time present",
+        "Test date within 12 months"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-70",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 20,
+      "questionRef": "20.15",
+      "title": "Critical services catalog and CMDB",
+      "sourceRequirement": "Critical services catalog and CMDB register.",
+      "intent": "Critical services are listed with the components they depend on.",
+      "acceptance": [
+        "Catalog of critical services with owner, criticality, and RTO from the BIA",
+        "CMDB maps each service to its components"
+      ],
+      "evidence": [
+        {
+          "name": "Critical services catalog / CMDB export",
+          "format": "XLSX"
+        }
+      ],
+      "rejectIf": [
+        "Services without component mapping"
+      ],
+      "dependsOn": [
+        "DOC-64",
+        "DOC-22"
+      ],
+      "clientOwner": "Service management",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Each service has components and an owner",
+        "Services match the BIA"
+      ],
+      "fast": {
+        "waitDays": 2
+      }
+    },
+    {
+      "ref": "DOC-71",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 21,
+      "questionRef": "21.1",
+      "title": "Operational Technology Security Policy",
+      "sourceRequirement": "Operational technology security policy.",
+      "intent": "Industrial systems are protected with rules suited to safety and availability.",
+      "acceptance": [
+        "Covers OT asset management, segmentation, remote access, patching, monitoring, and incident response",
+        "Aligned with NCA OTCC / IEC 62443 where applicable",
+        "Approved and dated"
+      ],
+      "evidence": [
+        {
+          "name": "OT security policy",
+          "format": "Signed PDF"
+        }
+      ],
+      "rejectIf": [
+        "IT policy reused without OT specifics"
+      ],
+      "dependsOn": [
+        "DOC-01"
+      ],
+      "clientOwner": "OT Engineering",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "OT-specific sections present",
+        "Approval signature present"
+      ],
+      "fast": {
+        "waitDays": 2
+      },
+      "notes": "Applies only when the client operates OT/industrial systems; otherwise mark Not Applicable at engagement creation."
+    },
+    {
+      "ref": "DOC-72",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 21,
+      "questionRef": "21.2",
+      "title": "OT systems inventory and configuration register",
+      "sourceRequirement": "OT systems inventory and configuration register (screenshots required).",
+      "intent": "Every OT device is known, with its firmware and configuration baseline.",
+      "acceptance": [
+        "Lists PLCs, HMIs, engineering workstations, and network devices with firmware and zone",
+        "Matches passive discovery (e.g. Claroty CTD)"
+      ],
+      "evidence": [
+        {
+          "name": "OT inventory",
+          "format": "XLSX"
+        },
+        {
+          "name": "Passive discovery inventory view",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        }
+      ],
+      "rejectIf": [
+        "Inventory far smaller than discovered devices"
+      ],
+      "dependsOn": [
+        "DOC-71"
+      ],
+      "clientOwner": "OT Engineering",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 3,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Device count consistent with the discovery screenshot",
+        "Firmware recorded per device"
+      ],
+      "fast": {
+        "waitDays": 2
+      },
+      "notes": "Applies only when the client operates OT/industrial systems; otherwise mark Not Applicable at engagement creation."
+    },
+    {
+      "ref": "DOC-73",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 21,
+      "questionRef": "21.3",
+      "title": "Encrypted VPN settings and OT access review",
+      "sourceRequirement": "Encrypted VPN settings and OT access review report (screenshots required).",
+      "intent": "Remote access to OT is encrypted, limited, time-bound, and reviewed.",
+      "acceptance": [
+        "VPN uses strong encryption (IPsec/TLS) with MFA",
+        "Session timeout and session limits configured",
+        "OT remote access accounts reviewed within 6 months"
+      ],
+      "evidence": [
+        {
+          "name": "VPN configuration",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Within the last month"
+        },
+        {
+          "name": "OT access review report",
+          "format": "Signed PDF",
+          "freshness": "Within 6 months"
+        }
+      ],
+      "rejectIf": [
+        "Vendor accounts with permanent access"
+      ],
+      "dependsOn": [
+        "DOC-71",
+        "DOC-20"
+      ],
+      "clientOwner": "OT / IT Network",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Encryption and timeout settings visible",
+        "Review date within 6 months"
+      ],
+      "fast": {
+        "waitDays": 2
+      },
+      "notes": "Applies only when the client operates OT/industrial systems; otherwise mark Not Applicable at engagement creation."
+    },
+    {
+      "ref": "DOC-74",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 21,
+      "questionRef": "21.4",
+      "title": "IT/OT segmentation diagrams (Purdue model)",
+      "sourceRequirement": "IT/OT network segmentation architecture diagrams using the Purdue model (screenshots required).",
+      "intent": "OT is separated from IT, with controlled conduits between levels.",
+      "acceptance": [
+        "Diagram by Purdue levels with zones and conduits",
+        "An industrial DMZ between IT and OT",
+        "Firewall rules match the diagram"
+      ],
+      "evidence": [
+        {
+          "name": "Purdue segmentation diagram",
+          "format": "PDF"
+        },
+        {
+          "name": "Isolation rules",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        }
+      ],
+      "rejectIf": [
+        "Direct routes from IT to Level 1/2"
+      ],
+      "dependsOn": [
+        "DOC-72",
+        "DOC-29"
+      ],
+      "clientOwner": "OT / IT Network",
+      "ourRole": "DRAFT",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Levels and IDMZ labeled",
+        "No direct IT-to-control-level path"
+      ],
+      "fast": {
+        "waitDays": 2
+      },
+      "notes": "Applies only when the client operates OT/industrial systems; otherwise mark Not Applicable at engagement creation."
+    },
+    {
+      "ref": "DOC-75",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 21,
+      "questionRef": "21.5",
+      "title": "Industrial firewalls and passive IDS evidence",
+      "sourceRequirement": "Industrial firewalls and passive IDS specifications and configuration evidence (screenshots required).",
+      "intent": "OT traffic is filtered and monitored without disturbing operations.",
+      "acceptance": [
+        "Industrial firewall rules enforce the segmentation design",
+        "Passive IDS sensors cover OT networks and send alerts to the SOC"
+      ],
+      "evidence": [
+        {
+          "name": "Industrial firewall status and rules",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        },
+        {
+          "name": "IDS sensor coverage",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date"
+        }
+      ],
+      "rejectIf": [
+        "Sensors deployed but alerts not reaching the SOC"
+      ],
+      "dependsOn": [
+        "DOC-74"
+      ],
+      "clientOwner": "OT Security",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 2,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Sensor status online",
+        "Alert forwarding configured"
+      ],
+      "fast": {
+        "waitDays": 2
+      },
+      "notes": "Applies only when the client operates OT/industrial systems; otherwise mark Not Applicable at engagement creation."
+    },
+    {
+      "ref": "DOC-76",
+      "origin": "SOURCE",
+      "kind": "DOCUMENT",
+      "domain": 21,
+      "questionRef": "21.6",
+      "title": "OT vulnerability management and patch records",
+      "sourceRequirement": "OT vulnerability management procedures, records, and patch deployment records (screenshots required).",
+      "intent": "OT vulnerabilities are tracked and patched safely, or compensated when patching is impossible.",
+      "acceptance": [
+        "Procedure covering vendor advisories, testing, and maintenance windows",
+        "Passive scan results and patch deployment records",
+        "Compensating controls documented for unpatchable systems"
+      ],
+      "evidence": [
+        {
+          "name": "OT vulnerability procedure",
+          "format": "Signed PDF"
+        },
+        {
+          "name": "Scan and patch records",
+          "format": "PDF/PNG",
+          "freshness": "Within 6 months"
+        }
+      ],
+      "rejectIf": [
+        "Unpatched critical OT vulnerabilities with no compensating control"
+      ],
+      "dependsOn": [
+        "DOC-72"
+      ],
+      "clientOwner": "OT Engineering",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 2,
+      "waitDays": 3,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Patch records dated within 6 months",
+        "Compensating controls listed for exceptions"
+      ],
+      "fast": {
+        "waitDays": 2
+      },
+      "notes": "Applies only when the client operates OT/industrial systems; otherwise mark Not Applicable at engagement creation."
     },
     {
       "ref": "SUP-01",
@@ -1215,6 +4186,967 @@
       "fast": {
         "waitDays": 14
       }
+    },
+    {
+      "ref": "TECH-01",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 7,
+      "questionRef": "7.1–7.6",
+      "title": "Active Directory IAM settings",
+      "sourceRequirement": "Active Directory IAM settings (screenshot evidence).",
+      "intent": "Shows the IAM policy is enforced in the directory.",
+      "acceptance": [
+        "Password, lockout, and Kerberos policy settings",
+        "Privileged groups and their members",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "Active Directory IAM settings",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Default domain policy unchanged"
+      ],
+      "dependsOn": [
+        "DOC-18"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Password length and lockout values match DOC-18",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1
+      }
+    },
+    {
+      "ref": "TECH-02",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 7,
+      "questionRef": "7.1–7.6",
+      "title": "MFA and privileged account configuration",
+      "sourceRequirement": "MFA and privileged account configuration (screenshot evidence).",
+      "intent": "Shows MFA is enforced and privileged accounts are controlled.",
+      "acceptance": [
+        "Conditional access or MFA enforcement rule",
+        "PAM vault or admin account settings",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "MFA and privileged account configuration",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "MFA shown as optional"
+      ],
+      "dependsOn": [
+        "DOC-20",
+        "DOC-21"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Enforcement state reads enabled/required",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1
+      }
+    },
+    {
+      "ref": "TECH-03",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 9,
+      "questionRef": "9.1–9.4",
+      "title": "EDR console dashboard and reports",
+      "sourceRequirement": "EDR console dashboard and reports (screenshot evidence).",
+      "intent": "Shows endpoint protection is deployed and healthy.",
+      "acceptance": [
+        "Dashboard with protected device count and health",
+        "Recent detection summary",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "EDR console dashboard and reports",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Many devices offline or outdated"
+      ],
+      "dependsOn": [
+        "DOC-25"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 7,
+      "aiChecks": [
+        "Protected count shown",
+        "Outdated agent count low",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1,
+        "operatingDays": 7
+      }
+    },
+    {
+      "ref": "TECH-04",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 9,
+      "questionRef": "9.1–9.4",
+      "title": "USB blocking GPO configuration",
+      "sourceRequirement": "USB blocking GPO configuration (screenshot evidence).",
+      "intent": "Shows removable storage is blocked by policy.",
+      "acceptance": [
+        "GPO setting for removable storage deny",
+        "GPO link scope",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "USB blocking GPO configuration",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Setting in a GPO that is not linked"
+      ],
+      "dependsOn": [
+        "DOC-27"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Deny setting visible",
+        "Linked OU shown",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1
+      }
+    },
+    {
+      "ref": "TECH-05",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 10,
+      "questionRef": "10.1–10.6",
+      "title": "Firewall, WAF and email gateway configuration",
+      "sourceRequirement": "Firewall, WAF and email gateway configuration (screenshot evidence).",
+      "intent": "Shows perimeter controls are configured.",
+      "acceptance": [
+        "Firewall policy overview",
+        "WAF policy for public applications",
+        "Email gateway filtering policy",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "Firewall, WAF and email gateway configuration",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "WAF in monitor-only mode with no plan"
+      ],
+      "dependsOn": [
+        "DOC-30",
+        "DOC-32"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "WAF mode shows blocking",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1
+      }
+    },
+    {
+      "ref": "TECH-06",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 11,
+      "questionRef": "11.6",
+      "title": "CCTV system screenshots",
+      "sourceRequirement": "CCTV system screenshots (screenshot evidence).",
+      "intent": "Supports the visitor escort reviews with CCTV coverage evidence.",
+      "acceptance": [
+        "Camera coverage of entrances and server room",
+        "Recording retention setting",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "CCTV system screenshots",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "No camera on the server room door"
+      ],
+      "dependsOn": [
+        "DOC-36"
+      ],
+      "clientOwner": "Facilities",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Retention period visible",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1
+      }
+    },
+    {
+      "ref": "TECH-07",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 13,
+      "questionRef": "13.1–13.5",
+      "title": "Cloud console and backup configuration",
+      "sourceRequirement": "Cloud console and backup configuration (screenshot evidence).",
+      "intent": "Shows cloud security and backup settings in place.",
+      "acceptance": [
+        "Backup policy and schedule for critical workloads",
+        "Cloud security settings (encryption, access)",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "Cloud console and backup configuration",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Backups not covering critical systems"
+      ],
+      "dependsOn": [
+        "DOC-42",
+        "DOC-43"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Backup schedule and retention visible",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1
+      }
+    },
+    {
+      "ref": "TECH-08",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 15,
+      "questionRef": "15.11",
+      "title": "HTTPS/TLS and SFTP settings",
+      "sourceRequirement": "HTTPS/TLS and SFTP settings (screenshot evidence).",
+      "intent": "Shows encrypted transfer is configured.",
+      "acceptance": [
+        "TLS protocol settings on web servers or load balancers",
+        "SFTP server settings",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "HTTPS/TLS and SFTP settings",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "TLS 1.0/1.1 enabled"
+      ],
+      "dependsOn": [
+        "DOC-47"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Minimum TLS version 1.2 or higher",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1
+      }
+    },
+    {
+      "ref": "TECH-09",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 16,
+      "questionRef": "16.8",
+      "title": "WAF and browser isolation GPO settings",
+      "sourceRequirement": "WAF and browser isolation GPO settings (screenshot evidence).",
+      "intent": "Shows mobile code and web threats are controlled.",
+      "acceptance": [
+        "WAF rules for applications",
+        "Browser policy or isolation GPO",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "WAF and browser isolation GPO settings",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Policy present but not applied"
+      ],
+      "dependsOn": [
+        "DOC-51"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Policy applied scope visible",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1
+      }
+    },
+    {
+      "ref": "TECH-10",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 17,
+      "questionRef": "17.1–17.5",
+      "title": "SIEM dashboards, alert rules and NTP configuration",
+      "sourceRequirement": "SIEM dashboards, alert rules and NTP configuration (screenshot evidence).",
+      "intent": "Shows centralized monitoring and synchronized time.",
+      "acceptance": [
+        "SIEM dashboard with active sources",
+        "Alert rules list",
+        "NTP configuration",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "SIEM dashboards, alert rules and NTP configuration",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Sources showing no recent events"
+      ],
+      "dependsOn": [
+        "DOC-54",
+        "DOC-53"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 14,
+      "aiChecks": [
+        "Recent event timestamps on sources",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1,
+        "operatingDays": 14
+      }
+    },
+    {
+      "ref": "TECH-11",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 18,
+      "questionRef": "18.1–18.5",
+      "title": "Vulnerability management tool screenshots",
+      "sourceRequirement": "Vulnerability management tool screenshots (screenshot evidence).",
+      "intent": "Shows scanning and remediation tracking are live.",
+      "acceptance": [
+        "Scan schedule and last scan date",
+        "Open vulnerabilities by severity and age",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "Vulnerability management tool screenshots",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Last scan older than the policy frequency"
+      ],
+      "dependsOn": [
+        "DOC-55",
+        "DOC-57"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Last scan date within a month",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1
+      }
+    },
+    {
+      "ref": "TECH-12",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 19,
+      "questionRef": "19.4",
+      "title": "Incident containment and RCA records from SIEM/EDR",
+      "sourceRequirement": "Incident containment and RCA records from SIEM/EDR (screenshot evidence).",
+      "intent": "Supports the incident report with system records.",
+      "acceptance": [
+        "Alert-to-containment timeline in SIEM/EDR",
+        "Containment action (isolation, block) recorded",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "Incident containment and RCA records from SIEM/EDR",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Records that do not match the incident report"
+      ],
+      "dependsOn": [
+        "DOC-61"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Timestamps consistent with DOC-61",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1
+      }
+    },
+    {
+      "ref": "TECH-13",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 19,
+      "questionRef": "19.7",
+      "title": "Recovery exercise execution records",
+      "sourceRequirement": "Recovery exercise execution records (screenshot evidence).",
+      "intent": "Supports the recovery drill with system records.",
+      "acceptance": [
+        "Restore or failover job records with start and end times",
+        "Measured RTO/RPO",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "Recovery exercise execution records",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "No timestamps"
+      ],
+      "dependsOn": [
+        "DOC-63"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Start/end times present and match DOC-63",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1
+      }
+    },
+    {
+      "ref": "TECH-14",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 20,
+      "questionRef": "20.6",
+      "title": "Uptime and SLA monitoring dashboard",
+      "sourceRequirement": "Uptime and SLA monitoring dashboard (screenshot evidence).",
+      "intent": "Shows availability is measured against the 99.9% commitment.",
+      "acceptance": [
+        "Uptime per critical service over at least 30 days",
+        "SLA target shown",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "Uptime and SLA monitoring dashboard",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Monitoring period too short to be meaningful"
+      ],
+      "dependsOn": [
+        "DOC-67"
+      ],
+      "clientOwner": "Service management",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 30,
+      "aiChecks": [
+        "Availability percentage and period visible",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1,
+        "operatingDays": 14
+      }
+    },
+    {
+      "ref": "TECH-15",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 20,
+      "questionRef": "20.8",
+      "title": "Capacity monitoring and utilization",
+      "sourceRequirement": "Capacity monitoring and utilization (screenshot evidence).",
+      "intent": "Supports the capacity plan with real utilization data.",
+      "acceptance": [
+        "CPU, memory, storage utilization trends for critical systems",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "Capacity monitoring and utilization",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Point-in-time view only"
+      ],
+      "dependsOn": [
+        "DOC-68"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 30,
+      "aiChecks": [
+        "Trend period visible",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1,
+        "operatingDays": 14
+      }
+    },
+    {
+      "ref": "TECH-16",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 20,
+      "questionRef": "20.9",
+      "title": "Stress test and failover evidence",
+      "sourceRequirement": "Stress test and failover evidence (screenshot evidence).",
+      "intent": "Supports the failover report with system records.",
+      "acceptance": [
+        "Failover event records",
+        "Load test results",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "Stress test and failover evidence",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Evidence from a different environment"
+      ],
+      "dependsOn": [
+        "DOC-69"
+      ],
+      "clientOwner": "IT Manager",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Dates match DOC-69",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1
+      }
+    },
+    {
+      "ref": "TECH-17",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 20,
+      "questionRef": "20.15",
+      "title": "Critical services register in CMDB",
+      "sourceRequirement": "Critical services register in CMDB (screenshot evidence).",
+      "intent": "Shows the CMDB is a live tool, not just a spreadsheet.",
+      "acceptance": [
+        "CMDB view of critical services and relationships",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "Critical services register in CMDB",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Services missing relationships"
+      ],
+      "dependsOn": [
+        "DOC-70"
+      ],
+      "clientOwner": "Service management",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Service names match DOC-70",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1
+      }
+    },
+    {
+      "ref": "TECH-18",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 21,
+      "questionRef": "21.2",
+      "title": "OT asset inventory from Claroty CTD",
+      "sourceRequirement": "OT asset inventory from Claroty CTD (screenshot evidence).",
+      "intent": "Shows passive OT asset discovery.",
+      "acceptance": [
+        "Asset list with device types and firmware",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "OT asset inventory from Claroty CTD",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Discovery not covering all OT zones"
+      ],
+      "dependsOn": [
+        "DOC-72"
+      ],
+      "clientOwner": "OT Engineering",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Device count visible",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1
+      },
+      "notes": "Applies only when the client operates OT/industrial systems; otherwise mark Not Applicable at engagement creation."
+    },
+    {
+      "ref": "TECH-19",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 21,
+      "questionRef": "21.3",
+      "title": "Encrypted VPN settings, timeout and session limits",
+      "sourceRequirement": "Encrypted VPN settings, timeout and session limits (screenshot evidence).",
+      "intent": "Shows OT remote access is encrypted and limited.",
+      "acceptance": [
+        "Encryption settings (IPsec/TLS)",
+        "Session timeout and concurrent session limit",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "Encrypted VPN settings, timeout and session limits",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "No timeout"
+      ],
+      "dependsOn": [
+        "DOC-73"
+      ],
+      "clientOwner": "OT / IT Network",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Timeout value visible",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1
+      },
+      "notes": "Applies only when the client operates OT/industrial systems; otherwise mark Not Applicable at engagement creation."
+    },
+    {
+      "ref": "TECH-20",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 21,
+      "questionRef": "21.4",
+      "title": "OT isolation rules and approved architecture",
+      "sourceRequirement": "OT isolation rules and approved architecture (screenshot evidence).",
+      "intent": "Shows segmentation is enforced as designed.",
+      "acceptance": [
+        "Industrial firewall rules between zones",
+        "Approved architecture reference",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "OT isolation rules and approved architecture",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Any-any rules between IT and OT"
+      ],
+      "dependsOn": [
+        "DOC-74"
+      ],
+      "clientOwner": "OT / IT Network",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "No any-any rule between IT and OT",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1
+      },
+      "notes": "Applies only when the client operates OT/industrial systems; otherwise mark Not Applicable at engagement creation."
+    },
+    {
+      "ref": "TECH-21",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 21,
+      "questionRef": "21.5",
+      "title": "Industrial firewall and Claroty CTD sensor status",
+      "sourceRequirement": "Industrial firewall and Claroty CTD sensor status (screenshot evidence).",
+      "intent": "Shows OT security controls are running.",
+      "acceptance": [
+        "Firewall health status",
+        "Sensor online status",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "Industrial firewall and Claroty CTD sensor status",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Sensors offline"
+      ],
+      "dependsOn": [
+        "DOC-75"
+      ],
+      "clientOwner": "OT Security",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Status shows online",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1
+      },
+      "notes": "Applies only when the client operates OT/industrial systems; otherwise mark Not Applicable at engagement creation."
+    },
+    {
+      "ref": "TECH-22",
+      "origin": "SOURCE",
+      "kind": "TECH_EVIDENCE",
+      "domain": 21,
+      "questionRef": "21.6",
+      "title": "Passive vulnerability scan and patch deployment records",
+      "sourceRequirement": "Passive vulnerability scan and patch deployment records (screenshot evidence).",
+      "intent": "Shows OT vulnerabilities are tracked and patched.",
+      "acceptance": [
+        "Passive vulnerability findings view",
+        "Patch deployment records",
+        "Each screenshot shows the client name or domain and a 2026 capture date"
+      ],
+      "evidence": [
+        {
+          "name": "Passive vulnerability scan and patch deployment records",
+          "format": "Screenshot (PNG/PDF) showing company name or domain and the capture date",
+          "freshness": "Captured within the last month"
+        }
+      ],
+      "rejectIf": [
+        "Findings with no status"
+      ],
+      "dependsOn": [
+        "DOC-76"
+      ],
+      "clientOwner": "OT Engineering",
+      "ourRole": "CONFIGURE",
+      "performedBy": "US",
+      "effortDays": 1,
+      "waitDays": 1,
+      "vendorDays": 0,
+      "operatingDays": 0,
+      "aiChecks": [
+        "Finding statuses visible",
+        "Client name or domain visible",
+        "Capture date visible and within the last month"
+      ],
+      "fast": {
+        "waitDays": 1
+      },
+      "notes": "Applies only when the client operates OT/industrial systems; otherwise mark Not Applicable at engagement creation."
     }
   ]
 }
