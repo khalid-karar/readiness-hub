@@ -68,19 +68,20 @@ test('create a client and an engagement, then work the tracker', async ({ page }
   await expect(page.getByText('108 of 108 items').or(page.getByText('103 of 108 items'))).toBeVisible();
   await expect(page).not.toHaveURL(/q=mfa/);
 
-  // Inline status change persists and moves the header readiness figure.
+  // Quality gate: an item cannot be approved straight from Not started; the reason is shown inline.
   const first = page.getByLabel('Status', { exact: true }).first();
   // In dev the select can be used before React hydrates; retry until the action actually lands.
   await expect(async () => {
-    await first.selectOption('NOT_STARTED');
     await first.selectOption('APPROVED');
-    await expect(page.getByText('1%', { exact: true })).toHaveCount(2, { timeout: 4000 });
+    await expect(page.getByRole('alert').first()).toContainText('Only items that are Ready for review can be approved', { timeout: 4000 });
   }).toPass({ timeout: 40000 });
-  // The sticky header (Readiness and Approved) updates without a manual reload: 1 of 103 applicable items.
-  await expect(page.getByText('1%', { exact: true })).toHaveCount(2);
-  await page.reload();
-  await expect(page.getByLabel('Status', { exact: true }).first()).toHaveValue('APPROVED');
-  await expect(page.locator('header, div').filter({ hasText: /^Approved/ }).first()).toBeVisible();
+  await expect(first).toHaveValue('NOT_STARTED');
+  // A permitted change persists across reload.
+  await expect(async () => {
+    await first.selectOption('IN_PROGRESS');
+    await page.reload();
+    await expect(page.getByLabel('Status', { exact: true }).first()).toHaveValue('IN_PROGRESS', { timeout: 4000 });
+  }).toPass({ timeout: 40000 });
 });
 
 test('item drawer: edit, keyboard, evidence upload with validation', async ({ page }) => {

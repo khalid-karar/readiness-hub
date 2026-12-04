@@ -85,7 +85,7 @@ describe('item updates', () => {
   it('bulk updates several items and logs each', async () => {
     const { engagementId } = await createEngagement({ clientId, frameworkId, name: 'E' });
     const ids = (await getDb().select({ id: schema.items.id }).from(schema.items).where(eq(schema.items.engagementId, engagementId)).limit(5)).map((r) => r.id);
-    expect(await bulkUpdateItems(adminId, ids, { status: 'READY_FOR_REVIEW', priority: 'HIGH' })).toBe(5);
+    expect(await bulkUpdateItems(adminId, ids, { status: 'IN_PROGRESS', priority: 'HIGH' })).toBe(5);
     const { rows } = await getPool().query("select count(*)::int n from activity_log where action='item.status_changed'");
     expect(rows[0].n).toBe(5);
   });

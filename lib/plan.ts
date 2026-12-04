@@ -66,3 +66,64 @@ export function buildPlan(input: PlanInput): Plan {
   const finishDay = last?.endDay ?? 0;
   return { entries, finishDay, finish: at(finishDay), criticalPath, unassigned: [...unassigned] };
 }
+
+/* ---------- Forecast and slip ---------- */
+
+export type ItemState = { status: string; approvedAt?: Date | null };
+export type Baseline = { finish: string; ends: Record<string, string> };
+export type Forecast = {
+  ends: Map<string, Date>;
+  finish: Date;
+  /** Calendar days the forecast finish is behind the baseline (or the plan if no baseline). Negative = ahead. */
+  slipDays: number;
+  slipByRef: Map<string, number>;
+  late: string[]; // refs whose planned/baseline end is already past and are not done
+};
+
+/** Share of work left by status. Approved and not-applicable count as done. */
+const REMAINING: Record<string, number> = { NOT_STARTED: 1, IN_PROGRESS: 0.5, READY_FOR_REVIEW: 0.1 };
+
+/**
+ * Forecast: done items end when they were approved (or as planned); open items cannot finish
+ * before their prerequisites, nor before today plus the share of work left.
+ */
+export function buildForecast(input: PlanInput, plan: Plan, states: Map<string, ItemState>, today: Date, baseline?: Baseline | null): Forecast {
+  const byRef = new Map(input.entries.map((e) => [e.ref, e]));
+  const planned = new Map(plan.entries.map((p) => [p.ref, p]));
+  const day = (d: Date) => Math.round((d.getTime() - input.start.getTime()) / DAY);
+  const todayDay = Math.max(0, day(today));
+  const memo = new Map<string, number>();
+  const visit = (ref: string): number => {
+    const hit = memo.get(ref); if (hit !== undefined) return hit;
+    const e = byRef.get(ref); const p = planned.get(ref);
+    if (!e || !p) return 0;
+    const st = states.get(ref);
+    let end: number;
+    if (st && (st.status === 'APPROVED' || st.status === 'NOT_APPLICABLE')) {
+      end = st.status === 'APPROVED' && st.approvedAt ? day(st.approvedAt) : Math.min(p.endDay, todayDay);
+    } else {
+      const earliest = Math.max(0, ...e.dependsOn.map(visit));
+      const remaining = Math.ceil(p.durationDays * (REMAINING[st?.status ?? 'NOT_STARTED'] ?? 1));
+      end = Math.max(earliest + p.durationDays, todayDay + remaining);
+    }
+    memo.set(ref, end); return end;
+  };
+  for (const e of input.entries) visit(e.ref);
+  const at = (d: number) => new Date(input.start.getTime() + d * DAY);
+  const certRefs = plan.entries.filter((p) => p.kind === 'CERTIFICATE').map((p) => p.ref);
+  const finishDay = Math.max(0, ...(certRefs.length ? certRefs : [...memo.keys()]).map((r) => memo.get(r) ?? 0));
+  const target = (ref: string) => (baseline?.ends[ref] ? day(new Date(baseline.ends[ref]!)) : planned.get(ref)?.endDay ?? 0);
+  const slipByRef = new Map<string, number>();
+  const late: string[] = [];
+  for (const [ref, end] of memo) {
+    slipByRef.set(ref, end - target(ref));
+    const st = states.get(ref)?.status;
+    if (st !== 'APPROVED' && st !== 'NOT_APPLICABLE' && target(ref) < todayDay) late.push(ref);
+  }
+  const targetFinish = baseline ? day(new Date(baseline.finish)) : plan.finishDay;
+  return { ends: new Map([...memo].map(([r, d]) => [r, at(d)])), finish: at(finishDay), slipDays: finishDay - targetFinish, slipByRef, late };
+}
+
+export function baselineOf(plan: Plan): Baseline {
+  return { finish: plan.finish.toISOString(), ends: Object.fromEntries(plan.entries.map((p) => [p.ref, p.end.toISOString()])) };
+}

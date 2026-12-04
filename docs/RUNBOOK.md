@@ -35,3 +35,10 @@ Evidence files live in the `rh-evidence` bucket (versioned); the DB only holds m
 - CSP allows `'unsafe-inline'` scripts because Next injects inline bootstrap scripts; tighten with nonces later.
 - Backups are logical dumps once a day (RPO up to 24 h).
 - Single VM, no HA. Acceptable for an internal tool; the restore drill is the safety net.
+
+
+## December 2026 additions
+- Migrations 0002–0004 add app settings, vendors and plans, quality gates, baselines and AI reviews. Run `pnpm db:migrate` after deploying.
+- Add `SETTINGS_KEY` (32+ random characters) to `.env`. It encrypts the AI API key stored in the database. Changing it means re-entering the key.
+- AI: Admins → AI settings. Region `me-riyadh-1`, the model or dedicated endpoint ID, the API key, then "Test connection". Disable cross-region routing in the OCI tenancy so evidence stays in the Kingdom.
+- Vendors: Admins → Vendors. Each engagement's Plan tab picks vendors and locks the baseline.

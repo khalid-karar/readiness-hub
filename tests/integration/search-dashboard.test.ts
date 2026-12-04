@@ -81,7 +81,7 @@ describe('search', () => {
 describe('dashboards', () => {
   it('portfolio reflects status changes and matches the item-level calculation', async () => {
     const items = await getDb().select().from(schema.items).where(eq(schema.items.engagementId, acme.eng));
-    for (const i of items.slice(0, 10)) await updateItem(adminId, i.id, { status: 'APPROVED' });
+    for (const i of items.slice(0, 10)) await updateItem(adminId, i.id, { status: 'APPROVED' }, null, { enforceGates: false }); // dashboard math only; gates tested in gates.test.ts
     for (const i of items.slice(10, 20)) await updateItem(adminId, i.id, { status: 'IN_PROGRESS', dueDate: '2020-01-01' });
     const row = (await getPortfolio()).find((p) => p.clientCode === 'ACME')!;
     const direct = computeReadiness(await loadReadinessItems(acme.eng));
@@ -93,7 +93,7 @@ describe('dashboards', () => {
 
   it('"my queue" groups overdue work', async () => {
     const [it] = await getDb().select().from(schema.items).where(eq(schema.items.engagementId, beta.eng)).limit(1);
-    await updateItem(adminId, it.id, { assigneeAdminId: adminId, status: 'READY_FOR_REVIEW' });
+    await updateItem(adminId, it.id, { assigneeAdminId: adminId, status: 'READY_FOR_REVIEW' }, null, { enforceGates: false });
     const q = await getMyQueue(adminId);
     expect(q.overdue.some((x) => x.kind === 'task')).toBe(true);
     expect(q.review).toHaveLength(1);

@@ -99,3 +99,29 @@ export async function testAiConnection(actorId: string, ip: string | null, f: Fe
   await audit({ actorId, entityType: 'settings', entityId: KEY, action: 'ai.connection_tested', ip, diff: { ok: result.ok, ms: result.ms, region: s.region, model: s.model } });
   return result;
 }
+
+export type ChatMessage = { role: 'system' | 'user'; content: string };
+
+/** One chat completion against the configured OCI model. Content is never logged. */
+export async function aiChat(messages: ChatMessage[], maxTokens: number, f: Fetch = fetch): Promise<{ ok: true; content: string; model: string } | { ok: false; error: string }> {
+  const s = await getAiSettings();
+  if (!s.model) return { ok: false, error: 'AI is not configured. Set it up in Admins → AI settings.' };
+  const key = await getApiKey();
+  if (!key) return { ok: false, error: 'No AI API key saved (or SETTINGS_KEY changed).' };
+  try {
+    const res = await f(`${baseUrl(s.region)}/chat/completions`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${key}`, ...(s.projectId ? { 'OpenAI-Project': s.projectId } : {}) },
+      body: JSON.stringify({ model: s.model, messages, max_tokens: maxTokens, temperature: 0 }),
+      signal: AbortSignal.timeout(120_000),
+    });
+    const text = await res.text();
+    let body: { error?: { message?: string }; choices?: { message?: { content?: string } }[] } = {};
+    try { body = JSON.parse(text); } catch { /* ignore */ }
+    if (!res.ok) return { ok: false, error: `AI service error HTTP ${res.status}: ${(body.error?.message ?? '').split(key).join('[key]').slice(0, 200)}` };
+    const content = body.choices?.[0]?.message?.content;
+    return content ? { ok: true, content, model: s.model } : { ok: false, error: 'The AI returned an empty answer.' };
+  } catch (e) {
+    return { ok: false, error: e instanceof Error && e.name === 'TimeoutError' ? 'The AI did not answer within 2 minutes.' : 'Could not reach the AI service.' };
+  }
+}

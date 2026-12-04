@@ -164,6 +164,10 @@ export const items = pgTable('items', {
   system: text('system'),
   companyNameVisible: boolean('company_name_visible'),
   evidenceDateVisible: boolean('evidence_date_visible'),
+  readyById: text('ready_by_id'),           // who marked it Ready for review (the approver must be someone else)
+  readyAt: ts('ready_at'),
+  approvedById: text('approved_by_id'),
+  approvedAt: ts('approved_at'),
   searchText: text('search_text').notNull().default(''),
   sortOrder: integer('sort_order').notNull(),
   createdAt: createdAt(),
@@ -320,6 +324,10 @@ export const engagementPlans = pgTable('engagement_plans', {
   track: text('track').notNull().default('STANDARD'),
   isoOperatingDays: integer('iso_operating_days'),
   isoConfirmation: text('iso_confirmation'),
+  /** Locked plan: { finish: ISO date, ends: { [ref]: ISO date } }. Forecast slip is measured against it. */
+  baseline: jsonb('baseline'),
+  baselineAt: ts('baseline_at'),
+  baselineById: text('baseline_by_id'),
   updatedAt: ts('updated_at').notNull().defaultNow(),
 });
 
@@ -329,3 +337,25 @@ export const engagementVendors = pgTable('engagement_vendors', {
   service: text('service').notNull(),
   vendorServiceId: text('vendor_service_id').notNull().references(() => vendorServices.id),
 }, (t) => [primaryKey({ columns: [t.engagementId, t.service] })]);
+
+/** Acceptance criteria ticked by our team for an item (index into the library entry's acceptance list). */
+export const itemChecks = pgTable('item_checks', {
+  itemId: text('item_id').notNull().references(() => items.id),
+  criterion: integer('criterion').notNull(),
+  checkedById: text('checked_by_id').notNull(),
+  checkedAt: ts('checked_at').notNull().defaultNow(),
+}, (t) => [primaryKey({ columns: [t.itemId, t.criterion] })]);
+
+/** AI auditor review of an item's evidence. Advisory only: a person still approves. */
+export const aiReviews = pgTable('ai_reviews', {
+  id: id(),
+  itemId: text('item_id').notNull().references(() => items.id),
+  engagementId: text('engagement_id').notNull().references(() => engagements.id),
+  verdict: text('verdict').notNull(),           // PASS | PARTIAL | FAIL | ERROR
+  summary: text('summary').notNull(),
+  findings: jsonb('findings').notNull(),         // { criteria: [...], checks: [...], redFlags: [...] }
+  documentVersionIds: jsonb('document_version_ids').notNull(),
+  model: text('model').notNull(),
+  createdById: text('created_by_id').notNull(),
+  createdAt: createdAt(),
+}, (t) => [index('ai_review_item_idx').on(t.itemId, t.createdAt)]);

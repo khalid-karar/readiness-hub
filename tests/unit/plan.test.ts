@@ -40,3 +40,34 @@ describe('buildPlan', () => {
     expect(p.entries).toHaveLength(lib.entries.length);
   });
 });
+
+import { baselineOf, buildForecast } from '@/lib/plan';
+describe('buildForecast', () => {
+  const entries = [
+    e('DOC-01', { effortDays: 10 }),
+    e('CERT-01', { kind: 'CERTIFICATE', domain: 0, dependsOn: ['DOC-01'], effortDays: 20 }),
+  ];
+  const input = { entries, track: 'STANDARD' as const, start };
+  const plan = buildPlan(input);
+  const day = (n: number) => new Date(start.getTime() + n * 86_400_000);
+
+  it('is on time when work keeps pace', () => {
+    const f = buildForecast(input, plan, new Map([['DOC-01', { status: 'APPROVED', approvedAt: day(10) }]]), day(10), baselineOf(plan));
+    expect(f.slipDays).toBe(0);
+    expect(f.late).toEqual([]);
+  });
+
+  it('slips when an open item is past its date, and pushes dependents', () => {
+    const f = buildForecast(input, plan, new Map([['DOC-01', { status: 'IN_PROGRESS' }]]), day(15), baselineOf(plan));
+    expect(f.late).toEqual(['DOC-01']);
+    expect(f.slipByRef.get('DOC-01')).toBe(15 + 5 - 10);
+    expect(f.slipDays).toBe(15 + 5 + 20 - 30);
+  });
+
+  it('measures against the locked baseline, not the latest plan', () => {
+    const base = baselineOf(plan);
+    const faster = buildPlan({ ...input, entries: [e('DOC-01', { effortDays: 5 }), entries[1]!] });
+    const f = buildForecast({ ...input, entries: [e('DOC-01', { effortDays: 5 }), entries[1]!] }, faster, new Map(), day(0), base);
+    expect(f.slipDays).toBe(25 - 30);
+  });
+});

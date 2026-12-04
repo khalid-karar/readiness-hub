@@ -5,7 +5,7 @@ import { createAdmin } from '@/lib/admins';
 import { createClient } from '@/lib/services/clients';
 import { createEngagement } from '@/lib/services/engagements';
 import { createVendor, listVendors, setVendorServiceActive, upsertVendorService } from '@/lib/services/vendors';
-import { applyPlanDueDates, getEngagementPlan, savePlanSettings } from '@/lib/services/engagement-plan';
+import { applyPlanDueDates, getEngagementPlan, lockBaseline, savePlanSettings, slippingEngagements } from '@/lib/services/engagement-plan';
 import { resetDb, seedKsia } from '../helpers/db';
 
 let adminId: string; let engagementId: string;
@@ -70,5 +70,21 @@ describe('vendors and engagement plan', () => {
     expect(cert1?.dueDate).not.toBeNull();
     const again = await applyPlanDueDates(adminId, engagementId, null);
     expect(again.updated).toBe(0);
+  });
+
+  it('locks a baseline, requires a reason to re-baseline, and reports slip', async () => {
+    // Started 60 days ago with nothing done: well behind.
+    await getDb().update(schema.engagements).set({ startDate: new Date(Date.now() - 60 * 86_400_000) }).where(eq(schema.engagements.id, engagementId));
+    expect((await lockBaseline(adminId, engagementId, '', null)).ok).toBe(true);
+    expect((await lockBaseline(adminId, engagementId, '', null)).ok).toBe(false);
+    expect((await lockBaseline(adminId, engagementId, 'Client-approved scope change', null)).ok).toBe(true);
+    const ep = await getEngagementPlan(engagementId);
+    if (!ep.available) throw new Error('no plan');
+    expect(ep.forecast.slipDays).toBeGreaterThan(30);
+    expect(ep.forecast.late.length).toBeGreaterThan(0);
+    const slipping = await slippingEngagements();
+    expect(slipping[0]?.clientCode).toBe('VIP');
+    const { rows } = await (await import('@/lib/db')).getPool().query("select count(*)::int n from activity_log where action in ('engagement.baseline_locked','engagement.rebaselined')");
+    expect(rows[0].n).toBe(2);
   });
 });

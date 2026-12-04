@@ -1,15 +1,13 @@
 // Engagement plan: track, confirmed ISO running period, a vendor per service, and the computed timeline.
-import { and, asc, eq, inArray } from 'drizzle-orm';
+import { and, asc, eq, inArray, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { getDb, schema } from '@/lib/db';
 import { audit } from '@/lib/audit';
-import { library, VENDOR_SERVICES, type Library, type Track, type VendorService } from '@/lib/library/schema';
-import { buildPlan, type Plan } from '@/lib/plan';
+import { VENDOR_SERVICES, type Track, type VendorService } from '@/lib/library/schema';
+import { LIBRARIES, itemsByRef } from '@/lib/library';
+import { baselineOf, buildForecast, buildPlan, type Baseline, type Forecast, type ItemState, type Plan } from '@/lib/plan';
 import { updateItem } from '@/lib/services/items';
-import ksiaL3 from '@/seed/library/ksia-l3-v2.json';
 
-/** Libraries by framework code. Only frameworks with a reviewed library can be planned. */
-const LIBRARIES: Record<string, Library> = { 'KSIA-L3-V2': library.parse(ksiaL3) };
 
 export const planSettingsInput = z.object({
   track: z.enum(['STANDARD', 'FAST']),
@@ -38,6 +36,8 @@ export async function getPlanSettings(engagementId: string) {
     isoOperatingDays: p?.isoOperatingDays ?? null,
     isoConfirmation: p?.isoConfirmation ?? null,
     vendors: Object.fromEntries(chosen.map((c) => [c.service, c.vendorServiceId])) as Partial<Record<VendorService, string>>,
+    baseline: (p?.baseline ?? null) as Baseline | null,
+    baselineAt: p?.baselineAt ?? null,
   };
 }
 
@@ -81,20 +81,10 @@ export async function savePlanSettings(actorId: string, engagementId: string, ra
   return { ok: true };
 }
 
-/** Maps engagement items to library refs: DOC-nn / CERT-nn / TECH-nn by order within kind (same order as the source workbook). */
-async function itemsByRef(engagementId: string) {
-  const rows = await getDb().select({ id: schema.items.id, kind: schema.items.kind, status: schema.items.status, dueDate: schema.items.dueDate })
-    .from(schema.items).where(eq(schema.items.engagementId, engagementId)).orderBy(asc(schema.items.sortOrder));
-  const prefix = { DOCUMENT: 'DOC', CERTIFICATE: 'CERT', TECH_EVIDENCE: 'TECH' } as const;
-  const n: Record<string, number> = {};
-  const map = new Map<string, (typeof rows)[number]>();
-  for (const r of rows) { const p = prefix[r.kind]; n[p] = (n[p] ?? 0) + 1; map.set(`${p}-${String(n[p]).padStart(2, '0')}`, r); }
-  return map;
-}
-
 export type EngagementPlan = { available: false } | {
   available: true; plan: Plan; settings: Awaited<ReturnType<typeof getPlanSettings>>; options: Record<VendorService, VendorOption[]>;
   start: Date; startAssumed: boolean; items: Map<string, { id: string; status: string; dueDate: Date | null }>;
+  forecast: Forecast;
 };
 
 export async function getEngagementPlan(engagementId: string): Promise<EngagementPlan> {
@@ -107,8 +97,11 @@ export async function getEngagementPlan(engagementId: string): Promise<Engagemen
     if (o) vendorDays[svc] = { days: settings.track === 'FAST' ? o.fastDays : o.standardDays, vendorName: o.vendorName };
   }
   const start = engagement.startDate ?? new Date();
-  const plan = buildPlan({ entries: lib.entries, track: settings.track, start, isoOperatingDays: settings.isoOperatingDays, vendorDays });
-  return { available: true, plan, settings, options, start, startAssumed: !engagement.startDate, items };
+  const input = { entries: lib.entries, track: settings.track, start, isoOperatingDays: settings.isoOperatingDays, vendorDays };
+  const plan = buildPlan(input);
+  const states = new Map<string, ItemState>([...items].map(([ref, i]) => [ref, { status: i.status, approvedAt: i.approvedAt }]));
+  const forecast = buildForecast(input, plan, states, new Date(), settings.baseline);
+  return { available: true, plan, settings, options, start, startAssumed: !engagement.startDate, items, forecast };
 }
 
 /** Sets each open item's due date to its planned finish. Approved and not-applicable items are left alone. */
@@ -124,4 +117,36 @@ export async function applyPlanDueDates(actorId: string, engagementId: string, i
     if (r.ok) updated++;
   }
   return { ok: true, updated };
+}
+
+/** Locks the current plan as the baseline that slip is measured against. Re-baselining needs a reason (audited). */
+export async function lockBaseline(actorId: string, engagementId: string, reason: string, ip: string | null): Promise<{ ok: boolean; error?: string }> {
+  const ep = await getEngagementPlan(engagementId);
+  if (!ep.available) return { ok: false, error: 'No requirements library for this framework yet.' };
+  const r = z.string().trim().max(300).parse(reason ?? '');
+  if (ep.settings.baseline && r.length < 5) return { ok: false, error: 'Give a reason for re-baselining (for example, client-approved scope change).' };
+  const { engagement } = await engagementContext(engagementId);
+  const baseline = baselineOf(ep.plan);
+  const db = getDb();
+  const now = new Date();
+  await db.insert(schema.engagementPlans).values({ engagementId, track: ep.settings.track, isoOperatingDays: ep.settings.isoOperatingDays, isoConfirmation: ep.settings.isoConfirmation, baseline, baselineAt: now, baselineById: actorId, updatedAt: now })
+    .onConflictDoUpdate({ target: schema.engagementPlans.engagementId, set: { baseline, baselineAt: now, baselineById: actorId, updatedAt: now } });
+  await audit({ actorId, clientId: engagement.clientId, entityType: 'engagement', entityId: engagementId, action: ep.settings.baseline ? 'engagement.rebaselined' : 'engagement.baseline_locked', ip,
+    diff: { finish: { from: ep.settings.baseline?.finish ?? null, to: baseline.finish }, reason: r || null } });
+  return { ok: true };
+}
+
+/** Engagements behind their baseline, for the Overview and the daily digest. */
+export async function slippingEngagements(minDays = 1) {
+  const rows = await getDb().select({ id: schema.engagements.id, name: schema.engagements.name, slug: schema.clients.slug, code: schema.clients.shortCode })
+    .from(schema.engagementPlans)
+    .innerJoin(schema.engagements, eq(schema.engagements.id, schema.engagementPlans.engagementId))
+    .innerJoin(schema.clients, eq(schema.clients.id, schema.engagements.clientId))
+    .where(and(inArray(schema.engagements.status, ['PLANNING', 'ACTIVE', 'AUDIT_SCHEDULED']), sql`${schema.engagementPlans.baseline} is not null`));
+  const out: { clientCode: string; engagement: string; slipDays: number; finish: Date; late: number; href: string }[] = [];
+  for (const r of rows) {
+    const ep = await getEngagementPlan(r.id);
+    if (ep.available && ep.forecast.slipDays >= minDays) out.push({ clientCode: r.code, engagement: r.name, slipDays: ep.forecast.slipDays, finish: ep.forecast.finish, late: ep.forecast.late.length, href: `/c/${r.slug}/e/${r.id}?tab=plan` });
+  }
+  return out.sort((a, b) => b.slipDays - a.slipDays);
 }

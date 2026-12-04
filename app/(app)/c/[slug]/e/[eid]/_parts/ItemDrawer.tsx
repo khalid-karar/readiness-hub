@@ -1,5 +1,9 @@
 import { certPrereqs } from '@/lib/cert-prereqs';
 import Link from 'next/link';
+import { libraryEntryForItem } from '@/lib/library';
+import CriterionCheck from '@/components/CriterionCheck';
+import { latestReview } from '@/lib/ai/review';
+import type { ReviewOutput } from '@/lib/ai/review';
 import { and, desc, eq, notInArray } from 'drizzle-orm';
 import { getDb, schema } from '@/lib/db';
 import { ITEM_STATUSES, PRIORITIES } from '@/lib/db/schema';
@@ -9,7 +13,7 @@ import { btn, btnGhost, input, label } from '@/components/ui';
 import DropZone from '@/components/DropZone';
 import DrawerKeys from '@/components/DrawerKeys';
 import TaskStatusSelect from '@/components/TaskStatusSelect';
-import { addCommentAction, createTaskAction, linkEvidenceAction, unlinkEvidenceAction, updateItemAction } from '@/app/(app)/actions';
+import { runAiReviewAction, addCommentAction, createTaskAction, linkEvidenceAction, unlinkEvidenceAction, updateItemAction } from '@/app/(app)/actions';
 
 type Item = typeof schema.items.$inferSelect;
 
@@ -37,6 +41,13 @@ export default async function ItemDrawer({ client, engagement, item, cur, closeH
   const prereqs = item.kind === 'CERTIFICATE'
     ? certPrereqs(item, await db.select({ id: schema.items.id, kind: schema.items.kind, title: schema.items.title, status: schema.items.status }).from(schema.items).where(eq(schema.items.engagementId, engagement.id)))
     : null;
+  const entry = await libraryEntryForItem(item);
+  const ticked = new Set((await db.select({ c: schema.itemChecks.criterion }).from(schema.itemChecks).where(eq(schema.itemChecks.itemId, item.id))).map((r) => r.c));
+  const locked = item.status === 'READY_FOR_REVIEW' || item.status === 'APPROVED';
+  const review = entry ? await latestReview(item.id) : null;
+  const rf = review?.findings as (Partial<ReviewOutput> & { files?: { fileName: string; note: string | null }[] }) | undefined;
+  const vTone: Record<string, string> = { PASS: 'bg-green-100 text-green-800', PARTIAL: 'bg-amber-100 text-amber-900', FAIL: 'bg-red-100 text-red-800', ERROR: 'bg-slate-200 text-slate-700' };
+  const sTone: Record<string, string> = { met: 'text-green-700', not_met: 'text-red-700', unclear: 'text-amber-700' };
   const yn = (v: boolean | null) => (v === null ? '' : v ? 'yes' : 'no');
 
   return (
@@ -57,6 +68,30 @@ export default async function ItemDrawer({ client, engagement, item, cur, closeH
           {item.system && <p className="text-xs text-slate-500">System: {item.system}</p>}
           {item.screenshotsRequired && <p className="mt-1 text-xs text-amber-800">Screenshots required — show the company name/domain and a 2026 date.</p>}
         </div>
+
+        {entry && (
+          <section aria-label="Standard" className="rounded-md border border-slate-200 bg-slate-50 p-3">
+            <div className="mb-1 flex items-center gap-2">
+              <span className="rounded bg-navy px-1.5 text-[11px] font-semibold text-amber-300">{entry.ref}</span>
+              <h3 className="text-sm font-semibold text-navy">Our standard</h3>
+              <span className="ml-auto text-xs text-slate-500">{ticked.size} of {entry.acceptance.length} criteria met</span>
+            </div>
+            <p className="mb-2 text-xs text-slate-600"><b>Auditor is testing:</b> {entry.intent}</p>
+            <h4 className="text-xs font-semibold uppercase text-slate-500">Acceptance criteria (all must pass)</h4>
+            <ul className="mb-2 mt-1 space-y-1">{entry.acceptance.map((a, i) => <CriterionCheck key={i} itemId={item.id} index={i} text={a} checked={ticked.has(i)} locked={locked} />)}</ul>
+            {locked && <p className="mb-2 text-xs text-slate-500">Checklist locked while the item is {item.status === 'APPROVED' ? 'approved' : 'in review'}.</p>}
+            <h4 className="text-xs font-semibold uppercase text-slate-500">Evidence required</h4>
+            <ul className="mb-2 mt-1 list-disc pl-5 text-xs text-slate-700">{entry.evidence.map((v, i) => <li key={i}><b>{v.name}</b> — {v.format}{v.signedBy ? `; signed by ${v.signedBy}` : ''}{v.freshness ? `; ${v.freshness}` : ''}</li>)}</ul>
+            <details className="text-xs"><summary className="cursor-pointer text-slate-500">Rejected if… / notes</summary>
+              <ul className="mt-1 list-disc pl-5 text-red-800">{entry.rejectIf.map((r, i) => <li key={i}>{r}</li>)}</ul>
+              {entry.notes && <p className="mt-1 text-slate-600">{entry.notes}</p>}
+            </details>
+          </section>
+        )}
+        <p className="text-xs text-slate-500">
+          {item.readyById ? <>Marked ready by {adminName.get(item.readyById) ?? 'unknown'} on {fmtDate(item.readyAt)}. </> : null}
+          {item.approvedById ? <>Approved by {adminName.get(item.approvedById) ?? 'unknown'} on {fmtDate(item.approvedAt)}.</> : item.status === 'READY_FOR_REVIEW' ? 'Waiting for a second person to approve.' : 'Ready for review needs all criteria ticked and evidence attached; a different person approves.'}
+        </p>
 
         <form action={updateItemAction} className="grid grid-cols-2 gap-3">
           <input type="hidden" name="itemId" value={item.id} /><input type="hidden" name="returnTo" value={cur} />
@@ -96,6 +131,26 @@ export default async function ItemDrawer({ client, engagement, item, cur, closeH
                 <span className="text-xs text-slate-500">{p.status ? STATUS_LABEL[p.status] : ''}</span>
               </li>
             ))}</ul>
+          </section>
+        )}
+
+        {entry && (
+          <section aria-label="AI auditor review" className="rounded-md border border-slate-200 p-3">
+            <div className="mb-1 flex items-center gap-2">
+              <h3 className="text-sm font-semibold text-navy">AI auditor review</h3>
+              {review && <span className={`rounded px-1.5 text-xs font-semibold ${vTone[review.verdict] ?? ''}`}>{review.verdict}</span>}
+              <form action={runAiReviewAction} className="ml-auto"><input type="hidden" name="itemId" value={item.id} /><input type="hidden" name="returnTo" value={cur} />
+                <button className={btnGhost} disabled={evidence.length === 0}>{review ? 'Review again' : 'Run AI review'}</button></form>
+            </div>
+            {!review ? <p className="text-xs text-slate-500">{evidence.length ? 'Checks the attached evidence against our standard, like an auditor would. Advice only: a person still approves.' : 'Attach evidence first.'}</p> : (
+              <div className="space-y-2 text-xs">
+                <p className="text-slate-700">{review.summary}</p>
+                {rf?.criteria && <ul className="space-y-1">{rf.criteria.map((c) => <li key={c.index}><span className={`font-semibold ${sTone[c.status] ?? ''}`}>{c.status === 'met' ? '✓' : c.status === 'not_met' ? '✗' : '?'}</span> {entry.acceptance[c.index] ?? `Criterion ${c.index}`}<div className="pl-4 text-slate-500">{c.reason}{c.quote ? <> — <q dir="auto">{c.quote}</q></> : null}</div></li>)}</ul>}
+                {!!rf?.redFlags?.length && <ul className="list-disc pl-5 text-red-800">{rf.redFlags.map((x, i) => <li key={i}>{x}</li>)}</ul>}
+                {rf?.files?.filter((x) => x.note).map((x, i) => <p key={i} className="text-amber-800">{x.fileName}: {x.note}</p>)}
+                <p className="text-slate-400">{fmtDateTime(review.createdAt)} · {review.model} · advice only</p>
+              </div>
+            )}
           </section>
         )}
 

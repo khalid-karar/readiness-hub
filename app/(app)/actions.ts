@@ -12,7 +12,7 @@ import { audit } from '@/lib/audit';
 import { createAdmin, deactivateAdmin, reactivateAdmin } from '@/lib/admins';
 import { addContact, createClient, setClientStatus, togglePin } from '@/lib/services/clients';
 import { createEngagement } from '@/lib/services/engagements';
-import { bulkUpdateItems, updateItem } from '@/lib/services/items';
+import { bulkUpdateItems, setItemCheck, updateItem } from '@/lib/services/items';
 import { createTask, setTaskStatus } from '@/lib/services/tasks';
 import { linkEvidence, setDocumentStatus, unlinkEvidence } from '@/lib/services/documents';
 import { parseFrameworkXlsx } from '@/lib/import/framework-xlsx';
@@ -20,8 +20,9 @@ import { commitFramework } from '@/lib/import/commit';
 import { buildSearchText } from '@/lib/search-text';
 import { saveAiSettings, testAiConnection } from '@/lib/services/ai-settings';
 import { createVendor, setVendorActive, setVendorServiceActive, upsertVendorService } from '@/lib/services/vendors';
-import { applyPlanDueDates, savePlanSettings } from '@/lib/services/engagement-plan';
+import { applyPlanDueDates, lockBaseline, savePlanSettings } from '@/lib/services/engagement-plan';
 import { VENDOR_SERVICES } from '@/lib/library/schema';
+import { reviewItemEvidence } from '@/lib/ai/review';
 
 /** Only same-site relative paths are allowed as redirect targets. */
 async function safeReturn(raw: FormDataEntryValue | null, fallback = '/'): Promise<string> {
@@ -130,6 +131,22 @@ export async function applyPlanDatesAction(fd: FormData): Promise<void> {
   redirect(withFlash(back, r.ok ? `Due dates set on ${r.updated} item(s).` : r.error ?? 'Could not apply dates.'));
 }
 
+export async function lockBaselineAction(fd: FormData): Promise<void> {
+  const me = await guard();
+  const back = await safeReturn(fd.get('returnTo'));
+  const r = await lockBaseline(me.id, f(fd, 'engagementId'), f(fd, 'reason'), await clientIp());
+  revalidatePath(back.split('?')[0]!);
+  redirect(withFlash(back, r.ok ? 'Baseline locked. Slip is now measured against it.' : r.error ?? 'Could not lock baseline.'));
+}
+
+/* ---------- AI evidence review ---------- */
+export async function runAiReviewAction(fd: FormData): Promise<void> {
+  const me = await guard();
+  const back = await safeReturn(fd.get('returnTo'));
+  const r = await reviewItemEvidence(me.id, f(fd, 'itemId'), await clientIp());
+  redirect(withFlash(back, r.ok ? `AI review done: ${r.verdict}. A person still approves.` : r.error ?? 'AI review failed.'));
+}
+
 /* ---------- clients ---------- */
 export async function createClientAction(formData: FormData): Promise<void> {
   const me = await guard();
@@ -196,13 +213,20 @@ export async function updateEngagementAction(formData: FormData): Promise<void> 
 }
 
 /* ---------- items ---------- */
-export async function setItemStatusAction(itemId: string, status: string, returnTo: string): Promise<{ ok: boolean }> {
+export async function setItemStatusAction(itemId: string, status: string, returnTo: string): Promise<{ ok: boolean; error?: string }> {
   const me = await guard();
   const parsed = z.enum(ITEM_STATUSES).safeParse(status);
   if (!parsed.success) return { ok: false };
   const res = await updateItem(me.id, itemId, { status: parsed.data }, await clientIp());
   revalidatePath((await safeReturn(returnTo)).split('?')[0], 'layout');
-  return { ok: res.ok };
+  return { ok: res.ok, error: res.error };
+}
+
+export async function setItemCheckAction(itemId: string, criterion: number, checked: boolean): Promise<{ ok: boolean; error?: string }> {
+  const me = await guard();
+  const p = z.object({ itemId: z.string().min(1), criterion: z.number().int().min(0).max(50), checked: z.boolean() }).safeParse({ itemId, criterion, checked });
+  if (!p.success) return { ok: false, error: 'Invalid input' };
+  return setItemCheck(me.id, p.data.itemId, p.data.criterion, p.data.checked, await clientIp());
 }
 
 export async function updateItemAction(formData: FormData): Promise<void> {
